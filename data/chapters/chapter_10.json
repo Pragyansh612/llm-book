@@ -1,0 +1,41 @@
+{
+  "chapter_number": 10,
+  "title": "Token Embeddings: Representing Meaning Numerically",
+  "content": "In this chapter, we explore token embeddings. Building on the concepts of tokenization and the overall LLM workflow, we will cover:\n\n*   The necessity of token embeddings beyond simple token IDs.\n*   How token embeddings capture semantic relationships in language.\n*   The mechanics of creating and using token embeddings in LLMs.\n\nToken embeddings, also referred to as vector embeddings or word embeddings, are a crucial step in processing text for large language models [v10_c001]. While calling them vector embeddings is acceptable, the term \"word embeddings\" is not entirely accurate because tokens can represent words, subwords, or even individual characters, making \"token\" a broader and more precise term [v10_c001]. The typical workflow for LLMs involves several stages: first, the input text is broken down into tokens through a process called tokenization [v10_c001, v10_c002]. Subsequently, these tokens are converted into numerical representations known as token IDs [v10_c002]. The critical third step involves transforming these token IDs into token embeddings, which then serve as the input for training the LLM [v10_c002].\n\nSimply assigning random numbers or token IDs to each word fails to capture the inherent semantic meaning and relationships between words [v10_c004]. For instance, while \"cat\" and \"kitten\" are semantically related, their assigned token IDs do not reflect this connection [v10_c004]. This is analogous to how convolutional neural networks excel in image processing by encoding the spatial relationships between pixels, rather than just treating pixel values as a flat vector [v10_c005]. Similarly, for text, we need to exploit the fact that words carry meanings and that some words are closer in meaning to others, such as \"cat\" and \"kitten\" or \"dog\" and \"puppy\" [v10_c005, v10_c006].\n\nOne-hot encoding, another method for representing words numerically, also falls short in capturing semantic relationships [v10_c006]. The question then arises: what if every word could be encoded as a vector, where the dimensions of these vectors are determined by features [v10_c007]? This approach allows for the transformation of each word into a vector, for example, a 300-dimensional vector [v10_c013]. Such vector representations can indeed capture semantic meaning [v10_c010]. A compelling illustration of this is the concept of vector arithmetic, where operations like \"king\" + \"woman\" - \"man\" should ideally result in \"queen\" [v10_c015]. Furthermore, vector similarity can indicate relatedness, as seen with pairs like \"woman\" and \"man,\" \"king\" and \"queen,\" or \"uncle\" and \"aunt\" [v10_c016]. The magnitude of the difference between two vectors can serve as an indicator of how close or distant the words are in their meaning [v10_c018].\n\nIn practice, an embedding layer is used to create these token embeddings [v10_c026]. This layer's weights are typically initialized with random values [v10_c022]. The embedding layer functions as a lookup table, storing embeddings for a fixed dictionary size [v10_c027]. When a token ID is provided, the embedding layer retrieves the corresponding row from its weight matrix, effectively performing a lookup operation [v10_c030]. This weight matrix is referred to as the embedding layer weight matrix [v10_c021]. While a standard neural network linear layer (torch.nn.linear) could theoretically perform the same function, an embedding layer is significantly more computationally efficient because it avoids unnecessary multiplications with zeros that would occur in a linear layer [v10_c037]. The embedding layer's weight matrix can be accessed using `embedding_layer.weight` [v10_c028]. It is also important to note that the positioning of tokens within a sentence, or positional embeddings, also matters significantly for understanding context [v10_c041].",
+  "citations_used": [
+    "v10_c001",
+    "v10_c002",
+    "v10_c004",
+    "v10_c005",
+    "v10_c006",
+    "v10_c007",
+    "v10_c010",
+    "v10_c013",
+    "v10_c015",
+    "v10_c016",
+    "v10_c018",
+    "v10_c021",
+    "v10_c022",
+    "v10_c026",
+    "v10_c027",
+    "v10_c028",
+    "v10_c030",
+    "v10_c037",
+    "v10_c041"
+  ],
+  "new_terms_defined": [
+    "token embeddings",
+    "token IDs",
+    "vector embeddings",
+    "embedding layer weight Matrix",
+    "lookup table"
+  ],
+  "_meta": {
+    "video_id": "ghCSGRgVB_o",
+    "citation_coverage": 0.7857,
+    "cited_sentences": 22,
+    "total_sentences": 28,
+    "generated_at": "2026-04-18T13:15:27.178901",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

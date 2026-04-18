@@ -1,0 +1,238 @@
+{
+  "video_id": "NLn4eetGmf8",
+  "definitions": {
+    "pre-training": {
+      "text": "pre-training involves training on a large diverse data set",
+      "source_chunks": [
+        "v04_c001"
+      ]
+    },
+    "fine-tuning": {
+      "text": "fine-tuning is basically refinement by training on a narrower data set specific to a particular task or a particular domain",
+      "source_chunks": [
+        "v04_c001"
+      ]
+    },
+    "Transformer architecture": {
+      "text": "it's a deep neural network architecture",
+      "source_chunks": [
+        "v04_c002"
+      ]
+    },
+    "tokenization": {
+      "text": "we have used sentences right which might be let's say we have input data from billions of data sets as we saw in the previous lecture such transform perers are usually trained on huge amounts of data and let's say the input data is in the form of documents and documents have sentences right so the entire sentence cannot be fed into the model the sentence needs to be broken down into simpler words or tokens this process is called as the process of tokenization",
+      "source_chunks": [
+        "v04_c005",
+        "v04_c006"
+      ]
+    },
+    "Vector embedding": {
+      "text": "words are taken and they are converted into vectorized representations",
+      "source_chunks": [
+        "v04_c007",
+        "v04_c008"
+      ]
+    },
+    "self-attention mechanism": {
+      "text": "it allows the model to weigh the importance of different words and tokens relative to each other",
+      "source_chunks": [
+        "v04_c015",
+        "v04_c016"
+      ]
+    },
+    "BERT": {
+      "text": "by directional encoder representations from Transformers",
+      "source_chunks": [
+        "v04_c018"
+      ]
+    },
+    "GPT": {
+      "text": "generative pre-trained Transformers",
+      "source_chunks": [
+        "v04_c018"
+      ]
+    },
+    "bidirectional": {
+      "text": "it looks at the sentence from both directions",
+      "source_chunks": [
+        "v04_c021"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Transformer Architecture Schematic",
+      "description": "A simplified Transformer architecture with eight steps: 1. Input text, 2. Pre-processing (tokenization), 3. Encoder (vector embedding), 4. Vector embeddings generated, 5. Partial output text (for decoder), 6. Decoder receives embeddings and partial text, 7. Decoder generates translated text one word at a time, 8. Final output.",
+      "source_chunks": [
+        "v04_c004",
+        "v04_c005",
+        "v04_c012",
+        "v04_c013",
+        "v04_c025"
+      ]
+    },
+    {
+      "name": "Encoder and Decoder Blocks",
+      "description": "The Transformer architecture predominantly consists of two main blocks: the encoder block and the decoder block. The main purpose of the encoder is to convert the input text into embedding vectors. The main purpose of the decoder is to generate the output text from the embedding vectors and from the partial output which it has received.",
+      "source_chunks": [
+        "v04_c014",
+        "v04_c025"
+      ]
+    },
+    {
+      "name": "Self-Attention Mechanism Intuition",
+      "description": "The self-attention mechanism allows the model to weigh the importance of different words or tokens relative to each other, enabling it to capture long-range dependencies and predict the next word more accurately by considering the context from previous words or sentences.",
+      "source_chunks": [
+        "v04_c016",
+        "v04_c017",
+        "v04_c026"
+      ]
+    },
+    {
+      "name": "BERT vs. GPT",
+      "description": "BERT predicts hidden words in a given sentence by masking some words randomly and trying to predict them, looking at the sentence from both directions (bidirectional). GPT generates a new word by predicting the next word in a sequence, processing from left to right.",
+      "source_chunks": [
+        "v04_c019",
+        "v04_c020",
+        "v04_c026",
+        "v04_c027"
+      ]
+    },
+    {
+      "name": "Transformer vs. LLM",
+      "description": "Not all Transformers are LLMs; Transformers can also be used for computer vision tasks. Not all LLMs are Transformers; LLMs can be based on recurrent or convolutional architectures.",
+      "source_chunks": [
+        "v04_c022",
+        "v04_c023",
+        "v04_c024",
+        "v04_c027"
+      ]
+    }
+  ],
+  "code_snippets": [],
+  "key_points": [
+    {
+      "point": "Most modern large language models rely on the Transformer architecture.",
+      "source_chunks": [
+        "v04_c002"
+      ]
+    },
+    {
+      "point": "The Transformer architecture was introduced in the 2017 paper 'Attention Is All You Need'.",
+      "source_chunks": [
+        "v04_c002",
+        "v04_c025"
+      ]
+    },
+    {
+      "point": "The original Transformer was developed for machine translation tasks.",
+      "source_chunks": [
+        "v04_c004",
+        "v04_c025"
+      ]
+    },
+    {
+      "point": "Tokenization breaks down sentences into words or tokens and assigns a unique ID to each.",
+      "source_chunks": [
+        "v04_c006",
+        "v04_c012",
+        "v04_c013"
+      ]
+    },
+    {
+      "point": "Vector embedding converts tokens into a vectorized representation that captures semantic meaning between words.",
+      "source_chunks": [
+        "v04_c007",
+        "v04_c008",
+        "v04_c009",
+        "v04_c013",
+        "v04_c025"
+      ]
+    },
+    {
+      "point": "The Transformer architecture consists of an encoder and a decoder.",
+      "source_chunks": [
+        "v04_c014",
+        "v04_c025",
+        "v04_c026"
+      ]
+    },
+    {
+      "point": "GPT models do not have an encoder; they only have a decoder.",
+      "source_chunks": [
+        "v04_c014",
+        "v04_c022",
+        "v04_c027"
+      ]
+    },
+    {
+      "point": "BERT models only have the encoder.",
+      "source_chunks": [
+        "v04_c022"
+      ]
+    },
+    {
+      "point": "The attention mechanism allows modeling dependencies without regard to the distance between words in sequences.",
+      "source_chunks": [
+        "v04_c015"
+      ]
+    },
+    {
+      "point": "Self-attention relates different positions of a single sequence to compute a representation of that sequence.",
+      "source_chunks": [
+        "v04_c015"
+      ]
+    },
+    {
+      "point": "Self-attention allows the model to capture long-range dependencies.",
+      "source_chunks": [
+        "v04_c016",
+        "v04_c017",
+        "v04_c026"
+      ]
+    },
+    {
+      "point": "Transformers are not only used for language tasks; they are also used for vision tasks such as image recognition.",
+      "source_chunks": [
+        "v04_c022"
+      ]
+    },
+    {
+      "point": "LLMs can be based on recurrent or convolutional architectures.",
+      "source_chunks": [
+        "v04_c023",
+        "v04_c024",
+        "v04_c027"
+      ]
+    },
+    {
+      "point": "RNNs maintain a feedback loop to incorporate memory.",
+      "source_chunks": [
+        "v04_c024"
+      ]
+    },
+    {
+      "point": "LSTMs incorporate two separate paths for short-term and long-term memories.",
+      "source_chunks": [
+        "v04_c024"
+      ]
+    },
+    {
+      "point": "BERT is called bidirectional because it looks at the sentence from both directions.",
+      "source_chunks": [
+        "v04_c021",
+        "v04_c026"
+      ]
+    },
+    {
+      "point": "GPT models learn to generate one word at a time.",
+      "source_chunks": [
+        "v04_c020",
+        "v04_c027"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:21:47.402424",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 28
+}

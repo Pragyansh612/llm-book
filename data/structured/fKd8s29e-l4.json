@@ -1,0 +1,223 @@
+{
+  "video_id": "fKd8s29e-l4",
+  "definitions": {
+    "out of vocabulary words": {
+      "text": "words which are not present in the vocabulary",
+      "source_chunks": [
+        "v08_c003"
+      ]
+    },
+    "vocabulary": {
+      "text": "a dictionary with a collection of tokens arranged in ascending order and every token corresponds to a token ID",
+      "source_chunks": [
+        "v08_c004"
+      ]
+    },
+    "encoding": {
+      "text": "the process of replacing common bite pairs with another variable",
+      "source_chunks": [
+        "v08_c014"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Bite Pair Encoding (BPE)",
+      "description": "a subword tokenization algorithm that is used to train large language models such as gpt2, gpt3 and the original model used in Chad GPT.",
+      "source_chunks": [
+        "v08_c002",
+        "v08_c011"
+      ]
+    },
+    {
+      "name": "Tokenization Algorithms",
+      "description": "There are essentially three types of tokenization algorithms: word based tokenizer, subword based tokenizer, and character based tokenizer.",
+      "source_chunks": [
+        "v08_c002",
+        "v08_c003"
+      ]
+    },
+    {
+      "name": "Word Based Tokenizer",
+      "description": "Every word in the sentence is usually one token.",
+      "source_chunks": [
+        "v08_c003"
+      ]
+    },
+    {
+      "name": "Character Based Tokenizer",
+      "description": "Individual characters are considered as tokens.",
+      "source_chunks": [
+        "v08_c005"
+      ]
+    },
+    {
+      "name": "Subword Based Tokenization",
+      "description": "It captures some root words which come in many other words. It has two rules: 1. Do not split frequently used words into smaller subwords. 2. If there are some words which are very rare, split these words into smaller meaningful subwords.",
+      "source_chunks": [
+        "v08_c008",
+        "v08_c009"
+      ]
+    },
+    {
+      "name": "Bite Pair Encoding Algorithm (Data Compression)",
+      "description": "Scan the data and replace the most common pair of consecutive bytes with a byte that does not occur in data. Keep doing this iteratively.",
+      "source_chunks": [
+        "v08_c012"
+      ]
+    },
+    {
+      "name": "BPE for LLMs",
+      "description": "Ensures that the most common words in the vocabulary are represented as a single token and rare words are broken down into two or more subword tokens.",
+      "source_chunks": [
+        "v08_c016"
+      ]
+    },
+    {
+      "name": "End of Text Token",
+      "description": "A special token used to separate entire documents or indicate the end of a text. It is part of the GPT-2 vocabulary.",
+      "source_chunks": [
+        "v08_c030",
+        "v08_c031",
+        "v08_c033"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "tokenizer = ticktoken.get_encoding(\"gpt2\")",
+      "language": "python",
+      "complete": true,
+      "description": "Instantiates the bite pair encoding tokenizer from the tick token library for GPT-2.",
+      "source_chunks": [
+        "v08_c029"
+      ]
+    },
+    {
+      "code": "token_ids = tokenizer.encode(text)",
+      "language": "python",
+      "complete": true,
+      "description": "Converts text into token IDs using the instantiated tokenizer.",
+      "source_chunks": [
+        "v08_c030"
+      ]
+    },
+    {
+      "code": "decoded_text = tokenizer.decode(token_ids)",
+      "language": "python",
+      "complete": true,
+      "description": "Decodes token IDs back into text using the instantiated tokenizer.",
+      "source_chunks": [
+        "v08_c030",
+        "v08_c033"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Bite Pair Encoding (BPE) is a subword tokenization algorithm that is rarely explained but is crucial for modern LLMs like GPT-2 and GPT-3.",
+      "source_chunks": [
+        "v08_c001",
+        "v08_c002"
+      ]
+    },
+    {
+      "point": "Word-based tokenization faces issues with out-of-vocabulary (OOV) words and does not capture the similarity between related words (e.g., 'boy' and 'boys').",
+      "source_chunks": [
+        "v08_c003",
+        "v08_c004",
+        "v08_c005"
+      ]
+    },
+    {
+      "point": "Character-based tokenization solves the OOV problem and results in a small vocabulary, but it loses word meaning and creates very long token sequences.",
+      "source_chunks": [
+        "v08_c006",
+        "v08_c007"
+      ]
+    },
+    {
+      "point": "Subword-based tokenization, like BPE, is a hybrid approach that captures root word meanings and handles rare words by breaking them into smaller units.",
+      "source_chunks": [
+        "v08_c008",
+        "v08_c009",
+        "v08_c010"
+      ]
+    },
+    {
+      "point": "BPE was originally introduced as a data compression algorithm in 1994.",
+      "source_chunks": [
+        "v08_c012"
+      ]
+    },
+    {
+      "point": "The BPE algorithm for LLMs ensures common words are single tokens and rare words are broken into subwords, aligning with subword tokenization rules.",
+      "source_chunks": [
+        "v08_c015",
+        "v08_c016"
+      ]
+    },
+    {
+      "point": "The BPE algorithm iteratively identifies the most frequent byte pair in the data and replaces it with a new byte not present in the data.",
+      "source_chunks": [
+        "v08_c013",
+        "v08_c014",
+        "v08_c015"
+      ]
+    },
+    {
+      "point": "In LLM tokenization, BPE merges frequent character pairs to form subword tokens, capturing root meanings like 'old' and 'est'.",
+      "source_chunks": [
+        "v08_c019",
+        "v08_c020",
+        "v08_c021",
+        "v08_c022",
+        "v08_c023",
+        "v08_c024",
+        "v08_c025"
+      ]
+    },
+    {
+      "point": "The BPE tokenizer for GPT-2 has a vocabulary size of 50257, with the 'end of text' token having the largest ID (50256).",
+      "source_chunks": [
+        "v08_c031",
+        "v08_c033"
+      ]
+    },
+    {
+      "point": "BPE solves the out-of-vocabulary problem by breaking down unfamiliar words into smaller subword units or individual characters.",
+      "source_chunks": [
+        "v08_c027",
+        "v08_c028",
+        "v08_c032",
+        "v08_c034",
+        "v08_c035"
+      ]
+    },
+    {
+      "point": "BPE reduces vocabulary length compared to word-level encoding and retains root word meanings, making it efficient and effective for LLMs.",
+      "source_chunks": [
+        "v08_c028",
+        "v08_c033",
+        "v08_c035"
+      ]
+    },
+    {
+      "point": "The `ticktoken` library is a Python open-source library that implements BPE and is used by OpenAI models.",
+      "source_chunks": [
+        "v08_c028",
+        "v08_c029"
+      ]
+    },
+    {
+      "point": "The lecture covered implementing tokenization from scratch, understanding BPE, and using the `ticktoken` library for BPE.",
+      "source_chunks": [
+        "v08_c035",
+        "v08_c036"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:22:35.085240",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 37
+}

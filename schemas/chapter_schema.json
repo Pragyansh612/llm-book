@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": ["chapter_number", "title", "content", "citations_used"],
+  "properties": {
+    "chapter_number": {"type": "integer"},
+    "title": {"type": "string"},
+    "content": {"type": "string"},
+    "citations_used": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "new_terms_defined": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

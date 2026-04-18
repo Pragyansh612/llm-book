@@ -1,0 +1,162 @@
+{
+  "video_id": "Xpr8D6LeAtw",
+  "definitions": {
+    "generative AI": {
+      "text": "generative AI is a broader subset and it includes language it includes video audio 3D models all the things",
+      "source_chunks": [
+        "v01_c006"
+      ]
+    },
+    "LLM": {
+      "text": "large language models",
+      "source_chunks": [
+        "v01_c001",
+        "v01_c002",
+        "v01_c003",
+        "v01_c004",
+        "v01_c005",
+        "v01_c006",
+        "v01_c007",
+        "v01_c008",
+        "v01_c009",
+        "v01_c010",
+        "v01_c011"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Building LLMs from scratch philosophy",
+      "description": "The main approach or the philosophy which we really follow when we teach is to teach everything from from the basics not to assume anything teach you the nuts and bolts of every single concept",
+      "source_chunks": [
+        "v01_c001"
+      ]
+    },
+    {
+      "name": "Common mistake in learning LLMs",
+      "description": "many people when they are learning learning about this field are making one common mistake they directly switch to the applications they directly run some Google collab notebook they follow some YouTube video and directly run a code uh but very few people really understand how large language models actually work",
+      "source_chunks": [
+        "v01_c002"
+      ]
+    },
+    {
+      "name": "Elisa chatbot",
+      "description": "one of the first chat Bots which humans developed it's called as Elisa it was supposed to be a therapist",
+      "source_chunks": [
+        "v01_c003"
+      ]
+    },
+    {
+      "name": "Open-source vs. Closed-source LLMs",
+      "description": "the models released by open AI are usually closed source which means they don't release the weights uh the architecture not too many things are known about the model itself",
+      "source_chunks": [
+        "v01_c005"
+      ]
+    },
+    {
+      "name": "Generative AI capabilities",
+      "description": "generative AI as a field is capable of... language it includes video audio 3D models all the things",
+      "source_chunks": [
+        "v01_c006"
+      ]
+    },
+    {
+      "name": "Importance of building LLMs from scratch",
+      "description": "you need to know how to build a entire large language model from scratch and we'll teach you that in this playlist finally the goal is to equip all of you so that you feel confident in front of an interviewer",
+      "source_chunks": [
+        "v01_c010",
+        "v01_c011"
+      ]
+    }
+  ],
+  "code_snippets": [],
+  "key_points": [
+    {
+      "point": "The series aims to teach building a large language model completely from scratch.",
+      "source_chunks": [
+        "v01_c002"
+      ]
+    },
+    {
+      "point": "The teaching approach is to start from the basics without assuming any prior knowledge.",
+      "source_chunks": [
+        "v01_c001",
+        "v01_c002"
+      ]
+    },
+    {
+      "point": "All videos in the series will be available completely for free.",
+      "source_chunks": [
+        "v01_c003",
+        "v01_c011"
+      ]
+    },
+    {
+      "point": "The state of large language models 50 to 60 years back, exemplified by the Elisa chatbot, was not very advanced.",
+      "source_chunks": [
+        "v01_c004"
+      ]
+    },
+    {
+      "point": "Current LLMs like GPT are very powerful and sophisticated.",
+      "source_chunks": [
+        "v01_c004",
+        "v01_c005"
+      ]
+    },
+    {
+      "point": "The gap between open-source and closed-source models is decreasing, with models like Lama 3.1 performing at the same level as closed-source models like GPT-4.",
+      "source_chunks": [
+        "v01_c005",
+        "v01_c006"
+      ]
+    },
+    {
+      "point": "Generative AI is a broad field encompassing language, video, audio, and 3D models.",
+      "source_chunks": [
+        "v01_c006"
+      ]
+    },
+    {
+      "point": "The global generative AI job market is projected to grow significantly in the next 5 years.",
+      "source_chunks": [
+        "v01_c007"
+      ]
+    },
+    {
+      "point": "Many existing online courses focus on building LLM applications rather than teaching how to build an LLM from scratch.",
+      "source_chunks": [
+        "v01_c007",
+        "v01_c008"
+      ]
+    },
+    {
+      "point": "The course will use Sebastian Raschka's book as reference material.",
+      "source_chunks": [
+        "v01_c009"
+      ]
+    },
+    {
+      "point": "The series will consist of approximately 35-60 videos, converting the content of the reference book into video lectures.",
+      "source_chunks": [
+        "v01_c009",
+        "v01_c010"
+      ]
+    },
+    {
+      "point": "The goal is to make learners feel confident in interviews by understanding the details of building LLMs from scratch.",
+      "source_chunks": [
+        "v01_c011"
+      ]
+    },
+    {
+      "point": "The course outline will follow the table of contents mentioned in the video.",
+      "source_chunks": [
+        "v01_c011"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:21:20.373419",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 11
+}

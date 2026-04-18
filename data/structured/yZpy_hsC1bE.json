@@ -1,0 +1,318 @@
+{
+  "definitions": {
+    "fine-tuning": {
+      "text": "adapting a pre-trained model to a specific task by training the model again on fine-tune on additional data",
+      "source_chunks": [
+        "v33_c002"
+      ]
+    },
+    "instruction fine tuning": {
+      "text": "training the language model on a set of tasks using Specific Instructions",
+      "source_chunks": [
+        "v33_c006"
+      ]
+    },
+    "classification fine-tuning": {
+      "text": "where we just classify into categories using large language models",
+      "source_chunks": [
+        "v33_c007"
+      ]
+    },
+    "parameter efficient fine-tuning": {
+      "text": "it's a form of instruction fine-tuning which is more efficient than full fine-tuning essentially what is done in parameter efficient fine-tuning is that we only update a subset of parameters and freeze the rest of the parameters at a time",
+      "source_chunks": [
+        "v33_c009"
+      ]
+    },
+    "ham": {
+      "text": "no spam messages",
+      "source_chunks": [
+        "v33_c012",
+        "v33_c013"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM Fine-tuning Stages",
+      "description": "Stage 1: Understanding the LLM architecture, attention mechanism, data preparation, and sampling. Stage 2: Pre-training the LLM, model evaluation, and loading pre-trained weights. Stage 3: Fine-tuning the LLM.",
+      "source_chunks": [
+        "v33_c001"
+      ]
+    },
+    {
+      "name": "Need for Fine-tuning",
+      "description": "Pre-trained models are trained on general data and may not perform well on specific tasks. Fine-tuning adapts a pre-trained model to a specific task using additional, domain-specific data.",
+      "source_chunks": [
+        "v33_c002",
+        "v33_c003"
+      ]
+    },
+    {
+      "name": "Fine-tuning Process",
+      "description": "A pre-trained large language model is further trained on a custom dataset to produce a fine-tuned large language model.",
+      "source_chunks": [
+        "v33_c003"
+      ]
+    },
+    {
+      "name": "Practical Example of Fine-tuning",
+      "description": "Creating a chatbot that mimics a specific person's writing style and tone by training a pre-trained model on their personal data (website, publications, etc.).",
+      "source_chunks": [
+        "v33_c004",
+        "v33_c005"
+      ]
+    },
+    {
+      "name": "Categories of Fine-tuning",
+      "description": "Instruction fine-tuning (more common, broader tasks, uses specific instructions) and classification fine-tuning (classifying input into categories, often without explicit instructions).",
+      "source_chunks": [
+        "v33_c006",
+        "v33_c007",
+        "v33_c008",
+        "v33_c009"
+      ]
+    },
+    {
+      "name": "Instruction Fine-tuning Examples",
+      "description": "Examples include training a model to identify spam (answer yes/no) or translate text into German.",
+      "source_chunks": [
+        "v33_c006"
+      ]
+    },
+    {
+      "name": "Classification Fine-tuning Examples",
+      "description": "Classifying emails as spam or not spam, or sentiment classification (angry, sad, happy).",
+      "source_chunks": [
+        "v33_c007",
+        "v33_c008"
+      ]
+    },
+    {
+      "name": "Parameter Efficient Fine-tuning (PEFT)",
+      "description": "Methods like LoRA and QLoRA that update only a subset of parameters, freezing the rest, to reduce memory requirements for instruction fine-tuning.",
+      "source_chunks": [
+        "v33_c009",
+        "v33_c010"
+      ]
+    },
+    {
+      "name": "LoRA (Low-Rank Adaptation)",
+      "description": "An improved fine-tuning method where two smaller matrices approximating a larger weight matrix are fine-tuned instead of all weights.",
+      "source_chunks": [
+        "v33_c009",
+        "v33_c010"
+      ]
+    },
+    {
+      "name": "QLoRA (Quantized LoRA)",
+      "description": "A memory-efficient iteration of LoRA that quantizes the weights of the LoRA adapters to lower precision.",
+      "source_chunks": [
+        "v33_c010"
+      ]
+    },
+    {
+      "name": "Classification Fine-tuning Workflow",
+      "description": "Steps include downloading the dataset, pre-processing (balancing, label encoding), creating data loaders, initializing the LLM, loading pre-trained weights, modifying the model for fine-tuning, implementing evaluation utilities, fine-tuning the model, evaluating it, and using it on new data.",
+      "source_chunks": [
+        "v33_c010",
+        "v33_c011",
+        "v33_c018"
+      ]
+    },
+    {
+      "name": "SMS Spam Collection Dataset",
+      "description": "A dataset containing a large list of emails, both spam and non-spam (ham), sourced from various places including a UK forum and the National University of Singapore.",
+      "source_chunks": [
+        "v33_c011",
+        "v33_c012"
+      ]
+    },
+    {
+      "name": "Dataset Balancing",
+      "description": "Making the number of instances in each class equal. In the SMS spam dataset, this involves subsampling the 'ham' (non-spam) class to match the number of 'spam' instances.",
+      "source_chunks": [
+        "v33_c014",
+        "v33_c018"
+      ]
+    },
+    {
+      "name": "Label Encoding",
+      "description": "Assigning numerical values to categorical labels. In this case, 'ham' is mapped to 0 and 'spam' to 1.",
+      "source_chunks": [
+        "v33_c015"
+      ]
+    },
+    {
+      "name": "Data Splitting",
+      "description": "Dividing the dataset into training (70%), validation (10%), and testing (20%) sets for model development and evaluation.",
+      "source_chunks": [
+        "v33_c015",
+        "v33_c016",
+        "v33_c017"
+      ]
+    },
+    {
+      "name": "Model Augmentation for Classification",
+      "description": "Modifying the end part of a pre-trained LLM architecture with an additional neural network layer that has a softmax output to enable classification tasks.",
+      "source_chunks": [
+        "v33_c018",
+        "v33_c019"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "def random_split(df, train_frac, val_frac):\n    # Calculate the fraction for the test set\n    test_frac = 1.0 - train_frac - val_frac\n\n    # Shuffle the dataframe\n    df_shuffled = df.sample(frac=1, random_state=42).reset_index(drop=True)\n\n    # Calculate split points\n    train_end = int(train_frac * len(df_shuffled))\n    val_end = train_end + int(val_frac * len(df_shuffled))\n\n    # Split the dataframes\n    train_df = df_shuffled.iloc[:train_end]\n    val_df = df_shuffled.iloc[train_end:val_end]\n    test_df = df_shuffled.iloc[val_end:]\n\n    return train_df, val_df, test_df",
+      "language": "python",
+      "complete": true,
+      "description": "A function to split a DataFrame into training, validation, and testing sets based on specified fractions.",
+      "source_chunks": [
+        "v33_c015",
+        "v33_c016"
+      ]
+    },
+    {
+      "code": "train_df.to_csv('train.csv', index=False)\nvalidation_df.to_csv('validation.csv', index=False)\ntest_df.to_csv('test.csv', index=False)",
+      "language": "python",
+      "complete": true,
+      "description": "Code to save training, validation, and testing DataFrames into CSV files.",
+      "source_chunks": [
+        "v33_c017"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Fine-tuning is the final stage in building a large language model from scratch, following pre-training.",
+      "source_chunks": [
+        "v33_c001"
+      ]
+    },
+    {
+      "point": "Pre-trained models are trained on general internet data and are insufficient for specific tasks.",
+      "source_chunks": [
+        "v33_c002"
+      ]
+    },
+    {
+      "point": "Fine-tuning adapts a pre-trained model to a specific task by training it further on domain-specific data.",
+      "source_chunks": [
+        "v33_c002",
+        "v33_c003"
+      ]
+    },
+    {
+      "point": "Fine-tuning involves updating the model's weights and biases using new data.",
+      "source_chunks": [
+        "v33_c003"
+      ]
+    },
+    {
+      "point": "A practical application of fine-tuning is creating a chatbot that mimics a user's specific writing style and tone.",
+      "source_chunks": [
+        "v33_c004",
+        "v33_c005"
+      ]
+    },
+    {
+      "point": "There are two main categories of fine-tuning: instruction fine-tuning and classification fine-tuning.",
+      "source_chunks": [
+        "v33_c006"
+      ]
+    },
+    {
+      "point": "Instruction fine-tuning uses specific instructions to train the model on tasks like translation or spam detection.",
+      "source_chunks": [
+        "v33_c006",
+        "v33_c008"
+      ]
+    },
+    {
+      "point": "Classification fine-tuning trains the model to categorize input into predefined classes, often without explicit instructions.",
+      "source_chunks": [
+        "v33_c007",
+        "v33_c008"
+      ]
+    },
+    {
+      "point": "Instruction fine-tuning is more common, handles broader tasks, and typically requires larger datasets and more computational power.",
+      "source_chunks": [
+        "v33_c008"
+      ]
+    },
+    {
+      "point": "Classification fine-tuning is more specialized, focusing only on categorization.",
+      "source_chunks": [
+        "v33_c008",
+        "v33_c009"
+      ]
+    },
+    {
+      "point": "Parameter Efficient Fine-tuning (PEFT) methods like LoRA and QLoRA reduce computational and memory requirements by updating only a subset of parameters.",
+      "source_chunks": [
+        "v33_c009",
+        "v33_c010"
+      ]
+    },
+    {
+      "point": "The current lecture focuses on classification fine-tuning using an SMS spam detection dataset.",
+      "source_chunks": [
+        "v33_c010"
+      ]
+    },
+    {
+      "point": "The SMS spam collection dataset contains spam and non-spam (ham) messages.",
+      "source_chunks": [
+        "v33_c011",
+        "v33_c012"
+      ]
+    },
+    {
+      "point": "The dataset is initially unbalanced, with more non-spam (ham) messages than spam messages.",
+      "source_chunks": [
+        "v33_c012",
+        "v33_c013",
+        "v33_c014"
+      ]
+    },
+    {
+      "point": "For simplicity and educational purposes, the dataset is balanced by subsampling the majority class ('ham') to match the minority class ('spam').",
+      "source_chunks": [
+        "v33_c014"
+      ]
+    },
+    {
+      "point": "Labels ('ham' and 'spam') are encoded numerically (0 and 1, respectively).",
+      "source_chunks": [
+        "v33_c015"
+      ]
+    },
+    {
+      "point": "The balanced dataset is split into training (70%), validation (10%), and testing (20%) sets.",
+      "source_chunks": [
+        "v33_c015",
+        "v33_c016",
+        "v33_c017"
+      ]
+    },
+    {
+      "point": "The split dataframes are converted into CSV files for later use.",
+      "source_chunks": [
+        "v33_c017",
+        "v33_c018"
+      ]
+    },
+    {
+      "point": "Classification tasks with LLMs typically involve augmenting the model architecture with a final layer for classification output (e.g., using softmax).",
+      "source_chunks": [
+        "v33_c018",
+        "v33_c019"
+      ]
+    }
+  ],
+  "video_id": "yZpy_hsC1bE",
+  "extracted_at": "2026-04-18T13:02:22.080514",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 19
+}

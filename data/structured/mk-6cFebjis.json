@@ -1,0 +1,833 @@
+{
+  "definitions": {
+    "data pre-processing": {
+      "text": "the whole procedure of processing the data before it is fed as input to the large language model is called as data pre-processing",
+      "source_chunks": [
+        "v12_c001"
+      ]
+    },
+    "tokenization": {
+      "text": "the first of these four steps is called as tokenization",
+      "source_chunks": [
+        "v12_c002"
+      ]
+    },
+    "token embeddings": {
+      "text": "the second of these four steps is token embeddings",
+      "source_chunks": [
+        "v12_c002"
+      ]
+    },
+    "positional embeddings": {
+      "text": "the third is called positional embeddings",
+      "source_chunks": [
+        "v12_c002"
+      ]
+    },
+    "input embeddings": {
+      "text": "token embeddings plus positional embeddings",
+      "source_chunks": [
+        "v12_c063"
+      ]
+    },
+    "word based tokenizer": {
+      "text": "very simply speaking word based tokenization is just converting the entire data set into chunks of words that's it",
+      "source_chunks": [
+        "v12_c003"
+      ]
+    },
+    "vocabulary": {
+      "text": "the vocabulary is essentially a dictionary where every unique token is mapped to a unique integer which is called as the token ID",
+      "source_chunks": [
+        "v12_c010"
+      ]
+    },
+    "unknown token": {
+      "text": "the first token will be an unknown token so if a word comes in the input text which we do not know it will be mapped to this unknown and then the corresponding token ID",
+      "source_chunks": [
+        "v12_c016"
+      ]
+    },
+    "end of text token": {
+      "text": "the second token which is very important is called end of text",
+      "source_chunks": [
+        "v12_c016"
+      ]
+    },
+    "context size": {
+      "text": "the maximum length of the input which the LLM Sees at one time which basically means how many tokens will the LLM process C to predict the next World",
+      "source_chunks": [
+        "v12_c035"
+      ]
+    },
+    "stride": {
+      "text": "determines how much we move from one input batch to the next input batch",
+      "source_chunks": [
+        "v12_c040"
+      ]
+    },
+    "batch size": {
+      "text": "how many input batches do you want to process at one time before updating the parameters",
+      "source_chunks": [
+        "v12_c042"
+      ]
+    },
+    "token embedding": {
+      "text": "vectors can essentially capture semantic meaning",
+      "source_chunks": [
+        "v12_c047"
+      ]
+    },
+    "embedding layer weight Matrix": {
+      "text": "a matrix which is called as the embedding layer",
+      "source_chunks": [
+        "v12_c048"
+      ]
+    },
+    "lookup table": {
+      "text": "one way to think of this embedding layer matrix it's a lookup table and you can actually pass in the ID and you will get the corresponding embedding Vector",
+      "source_chunks": [
+        "v12_c052"
+      ]
+    },
+    "absolute positional encoding": {
+      "text": "for each position in the input sequence a unique embedding Vector is added to the Token embedding",
+      "source_chunks": [
+        "v12_c058"
+      ]
+    },
+    "relative positional encoding": {
+      "text": "the emphasis here is on the relative position or the distance between tokens",
+      "source_chunks": [
+        "v12_c059"
+      ]
+    },
+    "positional encoding": {
+      "text": "vectors that encode information about the position",
+      "source_chunks": [
+        "v12_c064"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM Stages",
+      "description": "Stage one is for building the basics of an LLM, stage two is for pre-training, and stage three is for fine-tuning.",
+      "source_chunks": [
+        "v12_c003"
+      ]
+    },
+    {
+      "name": "Data Processing Steps",
+      "description": "The four fundamental steps needed before any sentence is transformed into a form which is good enough to be an input for a large language model are tokenization, token embeddings, positional embeddings, and input embeddings.",
+      "source_chunks": [
+        "v12_c002"
+      ]
+    },
+    {
+      "name": "Tokenization Types",
+      "description": "Tokenization can be broken down into three parts: word based tokenizer, subword based tokenizer, and character based tokenizer.",
+      "source_chunks": [
+        "v12_c002"
+      ]
+    },
+    {
+      "name": "Input Embeddings Calculation",
+      "description": "Input embeddings are the summation of token embeddings and positional embeddings.",
+      "source_chunks": [
+        "v12_c002"
+      ]
+    },
+    {
+      "name": "Word-based Tokenization Goal",
+      "description": "In word based tokenization, the aim is to take text and convert it into words and break it down into words.",
+      "source_chunks": [
+        "v12_c003"
+      ]
+    },
+    {
+      "name": "Limitations of Simple Word-based Tokenization",
+      "description": "Simple word-based tokenization using whitespace splitting can result in punctuation being part of a word token and whitespace characters being separate tokens, which is undesirable for LLMs.",
+      "source_chunks": [
+        "v12_c006"
+      ]
+    },
+    {
+      "name": "Improved Tokenization Strategy",
+      "description": "To improve tokenization, split on punctuation and special characters, and remove whitespace characters as separate tokens.",
+      "source_chunks": [
+        "v12_c007"
+      ]
+    },
+    {
+      "name": "Token ID Generation",
+      "description": "Tokens are converted into token IDs by removing duplicates, arranging unique tokens alphabetically, and assigning an integer ID starting from zero to each token.",
+      "source_chunks": [
+        "v12_c010"
+      ]
+    },
+    {
+      "name": "Tokenizer Class Functionality",
+      "description": "A tokenizer class should have an encode method to convert text to token IDs and a decode method to convert token IDs back to text.",
+      "source_chunks": [
+        "v12_c012"
+      ]
+    },
+    {
+      "name": "Tokenizer Class Implementation Details",
+      "description": "The tokenizer class maintains a string-to-integer dictionary (vocabulary) and a reverse integer-to-string dictionary for decoding.",
+      "source_chunks": [
+        "v12_c013"
+      ]
+    },
+    {
+      "name": "Encode Method Logic",
+      "description": "The encode method splits input text based on specified characters, removes whitespace, and maps remaining tokens to their corresponding integer IDs from the vocabulary.",
+      "source_chunks": [
+        "v12_c013"
+      ]
+    },
+    {
+      "name": "Decode Method Logic",
+      "description": "The decode method takes a list of token IDs, uses the integer-to-string dictionary to convert them to strings, and joins them, handling potential leading spaces before punctuation.",
+      "source_chunks": [
+        "v12_c013",
+        "v12_c014"
+      ]
+    },
+    {
+      "name": "Disadvantage of Word-based Tokenizer",
+      "description": "Word-based tokenizers fail when encountering words not present in the vocabulary, leading to errors.",
+      "source_chunks": [
+        "v12_c015"
+      ]
+    },
+    {
+      "name": "Augmenting Vocabulary with Special Tokens",
+      "description": "To handle unknown words, the vocabulary can be augmented with an 'unknown' token. An 'end of text' token is also used to signify the end of one document and the start of another, especially when working with multiple text sources.",
+      "source_chunks": [
+        "v12_c016",
+        "v12_c017"
+      ]
+    },
+    {
+      "name": "Role of End of Text Token",
+      "description": "The end of text token acts as a marker signaling the start or end of a particular segment when working with multiple text sources, enabling more effective processing by the LLM.",
+      "source_chunks": [
+        "v12_c017"
+      ]
+    },
+    {
+      "name": "Modified Encode Method for Unknown Tokens",
+      "description": "If an item encountered during string-to-integer conversion is not in the vocabulary, it's replaced with the 'unknown' token and its corresponding ID.",
+      "source_chunks": [
+        "v12_c018"
+      ]
+    },
+    {
+      "name": "Handling Multiple Text Sources in GPT",
+      "description": "When merging multiple text sources for GPT, an 'end of text' token is used to indicate where one sentence ends and the next begins.",
+      "source_chunks": [
+        "v12_c019"
+      ]
+    },
+    {
+      "name": "Special Context Tokens",
+      "description": "Besides 'unknown' and 'end of text', other special context tokens like 'beginning of sequence', 'end of sequence', and 'padding token' may be considered by some LLMs.",
+      "source_chunks": [
+        "v12_c020"
+      ]
+    },
+    {
+      "name": "GPT Tokenizer Characteristics",
+      "description": "GPT models use a byte pair encoding tokenizer and do not use an 'unknown' token, but they do use an 'end of text' token.",
+      "source_chunks": [
+        "v12_c020"
+      ]
+    },
+    {
+      "name": "Word-based tokenization problems",
+      "description": "Problems include difficulty with out-of-vocabulary words, loss of similarity meaning between words with the same root, and very large vocabulary sizes.",
+      "source_chunks": [
+        "v12_c021"
+      ]
+    },
+    {
+      "name": "Character-based tokenization",
+      "description": "Characters are the tokens instead of words. Advantages include a very small vocabulary size and solving the out-of-vocabulary problem. Disadvantages include the loss of word meaning and much longer tokenized sequences.",
+      "source_chunks": [
+        "v12_c022",
+        "v12_c023"
+      ]
+    },
+    {
+      "name": "Subword-based tokenization",
+      "description": "Subwords are tokens. Frequently used words are not split, while rare words are split into smaller meaningful subwords, retaining the root word and encoding meaning. This approach balances vocabulary size and meaning retention.",
+      "source_chunks": [
+        "v12_c024",
+        "v12_c025",
+        "v12_c028",
+        "v12_c029"
+      ]
+    },
+    {
+      "name": "Byte Pair Encoding (BPE)",
+      "description": "An algorithm for subword-based tokenization that compresses data by iteratively replacing the most frequent byte pair with a new symbol. It achieves a balance between vocabulary size and retaining word meaning, and can handle unknown words.",
+      "source_chunks": [
+        "v12_c025",
+        "v12_c026",
+        "v12_c027",
+        "v12_c028",
+        "v12_c029",
+        "v12_c030",
+        "v12_c031",
+        "v12_c032",
+        "v12_c033"
+      ]
+    },
+    {
+      "name": "Input Target Pairs",
+      "description": "LLMs predict the next word. Input-output pairs are created based on a context size, where the input is a sequence of tokens and the target is the next token to be predicted.",
+      "source_chunks": [
+        "v12_c035",
+        "v12_c036"
+      ]
+    },
+    {
+      "name": "Sliding Window Approach",
+      "description": "A method to create input-output pairs by chunking text into overlapping sequences. The stride determines how much the window moves for each subsequent input.",
+      "source_chunks": [
+        "v12_c037",
+        "v12_c039",
+        "v12_c040"
+      ]
+    },
+    {
+      "name": "Sliding Window Approach",
+      "description": "The final input tensor will be input IDs and the target tensor will be Target IDs. The input tensor will be X and the target tensor will be the target ID. Input chunks are appended to the input ID tensor and target chunks are appended to the Target ID tensor. An input chunk is four token IDs at one time. A target chunk is the input chunk shifted by one.",
+      "source_chunks": [
+        "v12_c041"
+      ]
+    },
+    {
+      "name": "Data Loader",
+      "description": "Takes a dataset and other attributes like batch size, number of workers, and generates input-output batches. It processes the input-output tensors by going over them and generating batches.",
+      "source_chunks": [
+        "v12_c042",
+        "v12_c043",
+        "v12_c044"
+      ]
+    },
+    {
+      "name": "Token Embeddings Rationale",
+      "description": "Computers need numerical information. Token IDs alone do not capture semantic relationships between words (e.g., 'cat' and 'kitten'). One-hot encoding also fails to capture semantic relationships. Token embeddings represent words as vectors, allowing for the capture of semantic meaning and relationships between words.",
+      "source_chunks": [
+        "v12_c044",
+        "v12_c045",
+        "v12_c046",
+        "v12_c047"
+      ]
+    },
+    {
+      "name": "Embedding Layer Matrix Construction",
+      "description": "An embedding layer weight matrix is constructed where each row corresponds to a token ID and contains a vector representing that token. For example, if the vector dimension is 256, each token ID will be represented as a 256-dimensional vector. This matrix has dimensions of vocabulary size (number of rows) by vector dimension (number of columns).",
+      "source_chunks": [
+        "v12_c048",
+        "v12_c049",
+        "v12_c050",
+        "v12_c052",
+        "v12_c053"
+      ]
+    },
+    {
+      "name": "Token Embeddings Training",
+      "description": "The values in the embedding layer are initially random and need to be learned during the training of large language models. The embedding layer weights are optimized during the LLM training process.",
+      "source_chunks": [
+        "v12_c051",
+        "v12_c052"
+      ]
+    },
+    {
+      "name": "Positional Encoding Rationale",
+      "description": "Token embeddings do not account for the position of words in a sentence. Positional encoding injects information about the position of a word into its embedding, which is advantageous for understanding context. This is achieved by adding a positional embedding vector to the token embedding vector.",
+      "source_chunks": [
+        "v12_c057",
+        "v12_c058"
+      ]
+    },
+    {
+      "name": "Absolute Positional Encoding",
+      "description": "A unique embedding vector is added to the token embedding for each position in the input sequence. This is well-suited for tasks like sequence generation where the order of tokens is crucial.",
+      "source_chunks": [
+        "v12_c058",
+        "v12_060"
+      ]
+    },
+    {
+      "name": "Relative Positional Encoding",
+      "description": "Focuses on the relative position or distance between tokens rather than their exact position. This is suitable for tasks like language modeling or long sequences where phrases can appear in different parts of the sequence.",
+      "source_chunks": [
+        "v12_c059",
+        "v12_c060"
+      ]
+    },
+    {
+      "name": "Positional Embedding Matrix Size",
+      "description": "The size of the positional embedding matrix is determined by the context length (number of rows) and the dimension of the token embedding (number of columns). For a context length of four and a token embedding dimension of 256, the matrix will be 4x256.",
+      "source_chunks": [
+        "v12_c061"
+      ]
+    },
+    {
+      "name": "Adding Token and Positional Embeddings",
+      "description": "When adding token embeddings (e.g., 8x4x256) and positional embeddings (e.g., 4x256) in Python, broadcasting occurs. The positional embeddings are duplicated to match the batch size of the token embeddings, allowing element-wise addition for each sequence in the batch.",
+      "source_chunks": [
+        "v12_c062"
+      ]
+    },
+    {
+      "name": "Optimization of Embeddings",
+      "description": "Both token embeddings and positional embeddings need to be optimized during the training process. This optimization is part of the data processing pipeline before the embeddings are fed into the LLM for its training procedure.",
+      "source_chunks": [
+        "v12_c063"
+      ]
+    },
+    {
+      "name": "LLM Data Pre-processing Pipeline",
+      "description": "The data pre-processing pipeline for LLMs includes tokenization, conversion to token IDs, creation of token embeddings, creation of positional embeddings, and finally, the combination of token and positional embeddings to form input embeddings, which are then ready to be fed into the LLM architecture.",
+      "source_chunks": [
+        "v12_c064"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "with open(file_path, 'r') as f:\n    raw_text = f.read()",
+      "language": "python",
+      "complete": true,
+      "description": "Opens a file, reads its entire content, and stores it in the raw_text variable.",
+      "source_chunks": [
+        "v12_c004"
+      ]
+    },
+    {
+      "code": "import re\n\ntext = \"hello world this is a test\"\n\n# Split by whitespace\ntokens = re.split(r'\\s+', text)\nprint(tokens)",
+      "language": "python",
+      "complete": true,
+      "description": "Splits a given text into tokens based on whitespace characters using regular expressions.",
+      "source_chunks": [
+        "v12_c005"
+      ]
+    },
+    {
+      "code": "import re\n\ntext = \"hello, world. this is a test\"\n\n# Split on whitespace and punctuation, then filter out empty strings\npreprocessed_tokens = [item for item in re.split(r'([\\W]+)', text) if item and not item.isspace()]\nprint(preprocessed_tokens)",
+      "language": "python",
+      "complete": true,
+      "description": "Splits text on non-alphanumeric characters and whitespace, then filters out empty strings and whitespace-only tokens.",
+      "source_chunks": [
+        "v12_c007",
+        "v12_c008"
+      ]
+    },
+    {
+      "code": "from collections import Counter\n\n# Assuming 'preprocessed' is a list of tokens\nword_counts = Counter(preprocessed)\n\n# Get unique tokens and sort them alphabetically\nunique_tokens = sorted(word_counts.keys())\n\n# Create vocabulary mapping tokens to IDs\nvocabulary = {token: i for i, token in enumerate(unique_tokens)}\n\nprint(f\"Vocabulary size: {len(vocabulary)}\")\n# print(list(vocabulary.items())[:50])",
+      "language": "python",
+      "complete": false,
+      "description": "Constructs a vocabulary by counting token occurrences, getting unique tokens, sorting them, and assigning an integer ID to each.",
+      "source_chunks": [
+        "v12_c010",
+        "v12_c011"
+      ]
+    },
+    {
+      "code": "class Tokenizer:\n    def __init__(self, vocab):\n        self.vocab = vocab\n        self.reverse_vocab = {idx: token for token, idx in vocab.items()}\n\n    def encode(self, text):\n        # Tokenize text (split, remove whitespace)\n        tokens = [item for item in re.split(r'([\\W]+)', text) if item and not item.isspace()]\n        # Convert tokens to IDs using vocabulary\n        return [self.vocab.get(token, self.vocab['<UNK>']) for token in tokens] # Assuming '<UNK>' is the unknown token ID\n\n    def decode(self, token_ids):\n        # Convert token IDs back to tokens using reverse vocabulary\n        tokens = [self.reverse_vocab.get(token_id, '<UNK>') for token_id in token_ids] # Assuming '<UNK>' is the unknown token\n        # Join tokens, handling spaces before punctuation\n        return ' '.join(tokens).replace(' .', '.').replace(' ,', ',') # Simplified example",
+      "language": "python",
+      "complete": false,
+      "description": "A basic Tokenizer class with encode and decode methods. The encode method converts text to token IDs, handling unknown tokens. The decode method converts token IDs back to text.",
+      "source_chunks": [
+        "v12_c012",
+        "v12_c013",
+        "v12_c018"
+      ]
+    },
+    {
+      "code": "# Example usage with augmented vocabulary\n# Assuming vocab_augmented includes '<UNK>' and '<EOS>'\n# tokenizer_v2 = Tokenizer(vocab_augmented)\n# text_to_encode = \"hello do you like tea <EOS> in the sunlight\"\n# encoded_text = tokenizer_v2.encode(text_to_encode)\n# print(encoded_text)\n# decoded_text = tokenizer_v2.decode(encoded_text)\n# print(decoded_text)",
+      "language": "python",
+      "complete": false,
+      "description": "Example of using an augmented tokenizer with unknown and end-of-text tokens.",
+      "source_chunks": [
+        "v12_c019"
+      ]
+    },
+    {
+      "code": "tor.nn.embedding",
+      "language": "python",
+      "complete": true,
+      "description": "Function to create an embedding layer in PyTorch, specifying the number of embeddings (vocabulary size) and the embedding dimensions.",
+      "source_chunks": [
+        "v12_c050",
+        "v12_c053"
+      ]
+    },
+    {
+      "code": "input embeddings = token embeddings + positional embeddings",
+      "language": "python",
+      "complete": true,
+      "description": "This line represents the final step in constructing the input embeddings by adding the token embeddings and positional embeddings.",
+      "source_chunks": [
+        "v12_c063"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Data processing is a fundamental building block for high-performing large language models.",
+      "source_chunks": [
+        "v12_c001"
+      ]
+    },
+    {
+      "point": "The process of preparing data before feeding it to an LLM is called data pre-processing.",
+      "source_chunks": [
+        "v12_c001"
+      ]
+    },
+    {
+      "point": "Building an LLM involves three stages: building basics, pre-training, and fine-tuning.",
+      "source_chunks": [
+        "v12_c003"
+      ]
+    },
+    {
+      "point": "Word-based tokenization involves converting text into chunks of words.",
+      "source_chunks": [
+        "v12_c003"
+      ]
+    },
+    {
+      "point": "A simple approach to tokenization is splitting text based on whitespace characters.",
+      "source_chunks": [
+        "v12_c005"
+      ]
+    },
+    {
+      "point": "It's important to separate punctuation from words and not treat whitespace as separate tokens.",
+      "source_chunks": [
+        "v12_c006"
+      ]
+    },
+    {
+      "point": "Regular expressions can be used to split text on various characters and filter out unwanted tokens.",
+      "source_chunks": [
+        "v12_c007"
+      ]
+    },
+    {
+      "point": "Computers and LLMs understand numerical representations, so tokens need to be converted into token IDs.",
+      "source_chunks": [
+        "v12_c010"
+      ]
+    },
+    {
+      "point": "A vocabulary maps each unique token to a unique integer token ID.",
+      "source_chunks": [
+        "v12_c010"
+      ]
+    },
+    {
+      "point": "The `enumerate` function in Python can be used to assign integer IDs to sorted tokens.",
+      "source_chunks": [
+        "v12_c011"
+      ]
+    },
+    {
+      "point": "A tokenizer class should have `encode` and `decode` methods for converting between text and token IDs.",
+      "source_chunks": [
+        "v12_c012"
+      ]
+    },
+    {
+      "point": "The `encode` method converts text to token IDs, while the `decode` method converts token IDs back to text.",
+      "source_chunks": [
+        "v12_c012"
+      ]
+    },
+    {
+      "point": "A major disadvantage of word-based tokenizers is their inability to handle out-of-vocabulary words.",
+      "source_chunks": [
+        "v12_c015"
+      ]
+    },
+    {
+      "point": "Special context tokens like 'unknown' and 'end of text' can be added to the vocabulary to handle unknown words and segment different text sources.",
+      "source_chunks": [
+        "v12_c016",
+        "v12_c017"
+      ]
+    },
+    {
+      "point": "The 'end of text' token is used to mark the boundary between different text sources, aiding LLM processing.",
+      "source_chunks": [
+        "v12_c017"
+      ]
+    },
+    {
+      "point": "When encountering an unknown word, the tokenizer can replace it with the 'unknown' token's ID.",
+      "source_chunks": [
+        "v12_c018"
+      ]
+    },
+    {
+      "point": "GPT models use a byte pair encoding tokenizer and incorporate an 'end of text' token but not an 'unknown' token.",
+      "source_chunks": [
+        "v12_c020"
+      ]
+    },
+    {
+      "point": "Word-based tokenization struggles with out-of-vocabulary words, loses similarity meaning between words, and leads to large vocabulary sizes.",
+      "source_chunks": [
+        "v12_c021"
+      ]
+    },
+    {
+      "point": "Character-based tokenization results in a small vocabulary and handles unknown words but loses word meaning and creates long sequences.",
+      "source_chunks": [
+        "v12_c022",
+        "v12_c023"
+      ]
+    },
+    {
+      "point": "Subword-based tokenization, like Byte Pair Encoding (BPE), splits rare words into meaningful subwords while keeping frequent words intact, thus retaining root word meaning and managing vocabulary size.",
+      "source_chunks": [
+        "v12_c024",
+        "v12_c025",
+        "v12_c029"
+      ]
+    },
+    {
+      "point": "BPE algorithm iteratively merges the most frequent byte pairs to compress data, which aligns with subword tokenization rules.",
+      "source_chunks": [
+        "v12_c026",
+        "v12_c027"
+      ]
+    },
+    {
+      "point": "BPE handles unknown words by breaking them down into subword units or individual characters, avoiding the need for special unknown tokens.",
+      "source_chunks": [
+        "v12_c030",
+        "v12_c031",
+        "v12_c032"
+      ]
+    },
+    {
+      "point": "The vocabulary size for BPE used in GPT-2 is around 50,000 tokens, significantly less than the estimated 600,000 to 1 million words in the English language.",
+      "source_chunks": [
+        "v12_c031"
+      ]
+    },
+    {
+      "point": "The `ticktoken` library provides BPE tokenizers used in OpenAI models, offering `encode` and `decode` methods.",
+      "source_chunks": [
+        "v12_c030",
+        "v12_c032"
+      ]
+    },
+    {
+      "point": "Creating input-output pairs for LLMs involves defining a context size and breaking down text into sequences where the model predicts the next token.",
+      "source_chunks": [
+        "v12_c035",
+        "v12_c036"
+      ]
+    },
+    {
+      "point": "Data loaders and a sliding window approach with a specified stride are used to efficiently create input-output pairs from a dataset.",
+      "source_chunks": [
+        "v12_c037",
+        "v12_c039",
+        "v12_c040"
+      ]
+    },
+    {
+      "point": "The target tensor for training is essentially the input tensor shifted by one word, as the goal is to predict the next word.",
+      "source_chunks": [
+        "v12_c038"
+      ]
+    },
+    {
+      "point": "The data loader enables the inclusion of stride and batch processing.",
+      "source_chunks": [
+        "v12_c042"
+      ]
+    },
+    {
+      "point": "A batch size of eight means the LLM parameters will be updated only after the entire batch is processed.",
+      "source_chunks": [
+        "v12_c043"
+      ]
+    },
+    {
+      "point": "Each input-output pair can have multiple prediction tasks (e.g., four words to predict).",
+      "source_chunks": [
+        "v12_c043"
+      ]
+    },
+    {
+      "point": "Computers require numerical representations of words.",
+      "source_chunks": [
+        "v12_c044"
+      ]
+    },
+    {
+      "point": "Randomly assigning token IDs or numbers to words does not capture semantic relationships.",
+      "source_chunks": [
+        "v12_c045"
+      ]
+    },
+    {
+      "point": "One-hot encoding fails to capture semantic relationships between words.",
+      "source_chunks": [
+        "v12_c045"
+      ]
+    },
+    {
+      "point": "Token embeddings represent words as vectors, allowing for the capture of semantic meaning and relationships.",
+      "source_chunks": [
+        "v12_c046",
+        "v12_c047"
+      ]
+    },
+    {
+      "point": "The embedding layer weight matrix is a lookup table where token IDs are used to retrieve corresponding embedding vectors.",
+      "source_chunks": [
+        "v12_c051",
+        "v12_c052"
+      ]
+    },
+    {
+      "point": "The embedding layer requires specifying vocabulary size and vector dimension.",
+      "source_chunks": [
+        "v12_c052"
+      ]
+    },
+    {
+      "point": "The embedding layer weight matrix is optimized during LLM training.",
+      "source_chunks": [
+        "v12_c052"
+      ]
+    },
+    {
+      "point": "The vocabulary size used in GPT-2 is 50257, and a common vector dimension is 256 or 768.",
+      "source_chunks": [
+        "v12_c049",
+        "v12_c053"
+      ]
+    },
+    {
+      "point": "Passing token IDs into the embedding layer results in corresponding embedding vectors.",
+      "source_chunks": [
+        "v12_c054"
+      ]
+    },
+    {
+      "point": "For a batch size of eight and context length of four, the input data is an 8x4 matrix of token IDs.",
+      "source_chunks": [
+        "v12_c054",
+        "v12_c055"
+      ]
+    },
+    {
+      "point": "The result of token embedding for an 8x4 input matrix with a vector dimension of 256 is an 8x4x256 tensor.",
+      "source_chunks": [
+        "v12_c056"
+      ]
+    },
+    {
+      "point": "Token embeddings do not take the position of words into account.",
+      "source_chunks": [
+        "v12_c057"
+      ]
+    },
+    {
+      "point": "Positional encoding injects additional positional information to LLMs.",
+      "source_chunks": [
+        "v12_c058"
+      ]
+    },
+    {
+      "point": "Positional embedding vectors have the same dimension as token embedding vectors.",
+      "source_chunks": [
+        "v12_c059"
+      ]
+    },
+    {
+      "point": "GPT uses absolute positional encoding.",
+      "source_chunks": [
+        "v12_c060"
+      ]
+    },
+    {
+      "point": "For positional encoding, the context length is important when creating the embedding layer matrix.",
+      "source_chunks": [
+        "v12_c060"
+      ]
+    },
+    {
+      "point": "The vector dimension of positional encoding should be the same as the token embedding dimension (e.g., 256).",
+      "source_chunks": [
+        "v12_c061"
+      ]
+    },
+    {
+      "point": "For a context length of four, four separate positional embedding vectors are needed, each of 256 dimensions.",
+      "source_chunks": [
+        "v12_c061"
+      ]
+    },
+    {
+      "point": "The positional embedding layer will have dimensions corresponding to the context length and the embedding dimension (e.g., 4x256).",
+      "source_chunks": [
+        "v12_c062"
+      ]
+    },
+    {
+      "point": "Broadcasting in Python allows adding a smaller positional embedding tensor to a larger token embedding tensor by duplicating values.",
+      "source_chunks": [
+        "v12_c062"
+      ]
+    },
+    {
+      "point": "The same positional embedding vectors are added to each input sequence in the batch.",
+      "source_chunks": [
+        "v12_c062"
+      ]
+    },
+    {
+      "point": "Positional embedding matrices are initialized with random values, similar to token embeddings.",
+      "source_chunks": [
+        "v12_c063"
+      ]
+    },
+    {
+      "point": "Both token and positional embeddings need to be optimized during the training process.",
+      "source_chunks": [
+        "v12_c063"
+      ]
+    },
+    {
+      "point": "The data pre-processing pipeline for LLMs covers tokenization, token IDs, token embeddings, positional embeddings, and input embeddings.",
+      "source_chunks": [
+        "v12_c064"
+      ]
+    },
+    {
+      "point": "The output of the data pre-processing pipeline (input embeddings) is ready to be fed into the LLM architecture or pre-training process.",
+      "source_chunks": [
+        "v12_c064"
+      ]
+    }
+  ],
+  "video_id": "mk-6cFebjis",
+  "extracted_at": "2026-04-18T13:00:29.647814",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 65
+}

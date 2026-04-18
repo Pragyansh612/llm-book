@@ -1,0 +1,728 @@
+{
+  "definitions": {
+    "tokenization": {
+      "text": "the process of breaking down a sentence into individual words",
+      "source_chunks": [
+        "v07_c001"
+      ]
+    },
+    "token": {
+      "text": "individual words or subword units that a text is broken down into during tokenization.",
+      "source_chunks": [
+        "v07_c003",
+        "v07_c004",
+        "v07_c008",
+        "v07_c016"
+      ]
+    },
+    "token IDs": {
+      "text": "numerical representations assigned to each unique token.",
+      "source_chunks": [
+        "v07_c003",
+        "v07_c004",
+        "v07_c008",
+        "v07_c017",
+        "v07_c018",
+        "v07_c019",
+        "v07_c020"
+      ]
+    },
+    "vocabulary": {
+      "text": "it's simply a dictionary um and it's a mapping from the tokens into the token IDs",
+      "source_chunks": [
+        "v07_c045"
+      ]
+    },
+    "decoder": {
+      "text": "a reverse mapping which is called as a decoder",
+      "source_chunks": [
+        "v07_c022"
+      ]
+    },
+    "encode method": {
+      "text": "sample text will be converted into tokens and then tokens will be assigned token IDs based on the vocabulary",
+      "source_chunks": [
+        "v07_c022"
+      ]
+    },
+    "decode method": {
+      "text": "we start with token IDs we convert it into individual tokens and then we get back the sample text",
+      "source_chunks": [
+        "v07_c022"
+      ]
+    },
+    "UNK token": {
+      "text": "unknown for an unknown word",
+      "source_chunks": [
+        "v07_c031"
+      ]
+    },
+    "end of text token": {
+      "text": "whenever there are multiple text sources when we feed the text to the encoder we can separate them with the end text tokens",
+      "source_chunks": [
+        "v07_c046"
+      ]
+    },
+    "BOS token": {
+      "text": "this token marks the start of a text it signifies to the LLM where a piece of context begins or where a piece of content begins",
+      "source_chunks": [
+        "v07_c041"
+      ]
+    },
+    "EOS token": {
+      "text": "this token is positioned at the end of a text and especially useful where concatenating multiple unrelated text it's similar to end of text",
+      "source_chunks": [
+        "v07_c041"
+      ]
+    },
+    "padding token": {
+      "text": "when training LLMs with batch sizes larger than one the batch might contain texts of varying lengths so to ensure that all the texts in different batches have the same length the shorter texts are extended or padded using the pad token up to the length of the longest text in the batch",
+      "source_chunks": [
+        "v07_c041"
+      ]
+    },
+    "token ID": {
+      "text": "each unique token is mapped to a unique integer called token ID",
+      "source_chunks": [
+        "v07_c045"
+      ]
+    },
+    "unknown token": {
+      "text": "if some word is encountered which is not known we add the unknown token",
+      "source_chunks": [
+        "v07_c046"
+      ]
+    },
+    "subword tokens": {
+      "text": "breaking down one word itself into subwords and then using the subwords as the tokens",
+      "source_chunks": [
+        "v07_c047"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Stages of Building an LLM",
+      "description": "Building a large language model typically proceeds in three stages: Stage 1 involves understanding the basic mechanisms like data preparation, attention mechanisms, and LLM architecture. Stage 2 focuses on pre-training and building the foundational model, including the training loop, model evaluation, and loading pre-trained weights. Stage 3 is for fine-tuning the model on smaller, specific datasets to create applications.",
+      "source_chunks": [
+        "v07_c002"
+      ]
+    },
+    {
+      "name": "Data Preparation for LLMs",
+      "description": "Data preparation is a crucial first step in building LLMs, and tokenization falls under this category. It involves preparing input text by breaking it down into individual tokens and then converting these tokens into numerical representations (token IDs).",
+      "source_chunks": [
+        "v07_c002",
+        "v07_c003"
+      ]
+    },
+    {
+      "name": "Tokenization Steps",
+      "description": "The process of tokenization can be broadly broken down into three steps: 1. Splitting the text into individual word and subword tokens. 2. Converting these tokens into token IDs. 3. Encoding these token IDs into vector representation (which is part of vector embedding and not covered in this lecture).",
+      "source_chunks": [
+        "v07_c003",
+        "v07_c004"
+      ]
+    },
+    {
+      "name": "Input Text Preparation for LLMs",
+      "description": "Input text for LLMs is not fed directly. It must first be tokenized into individual tokens, and then these tokens are converted into token IDs. Finally, these token IDs are converted into vector embeddings, which are then fed as input to the LLM.",
+      "source_chunks": [
+        "v07_c003",
+        "v07_c005"
+      ]
+    },
+    {
+      "name": "Using Regular Expressions for Tokenization",
+      "description": "The 're' (regular expression) Python library can be used to split text into tokens. By specifying patterns like whitespace ('\\s') or punctuation marks, the library can break down text into meaningful units.",
+      "source_chunks": [
+        "v07_c009",
+        "v07_c010",
+        "v07_c011",
+        "v07_c014",
+        "v07_c015"
+      ]
+    },
+    {
+      "name": "Handling Whitespace in Tokenization",
+      "description": "When tokenizing text, decisions need to be made about handling whitespace. Whitespace can be removed to reduce memory and computing requirements, or it can be kept if the model is sensitive to the exact structure of the text, such as in programming code where indentation is significant.",
+      "source_chunks": [
+        "v07_c012",
+        "v07_c013"
+      ]
+    },
+    {
+      "name": "Building a Vocabulary",
+      "description": "A vocabulary is created by collecting all unique tokens from the pre-processed text and sorting them alphabetically. Each unique token is then assigned a unique integer, known as a token ID, starting from zero.",
+      "source_chunks": [
+        "v07_c017",
+        "v07_c018",
+        "v07_c019",
+        "v07_c020"
+      ]
+    },
+    {
+      "name": "Token ID Assignment",
+      "description": "Token IDs are assigned sequentially to unique tokens after they have been sorted alphabetically to form the vocabulary. The first token in the sorted vocabulary gets ID 0, the second gets ID 1, and so on.",
+      "source_chunks": [
+        "v07_c018",
+        "v07_c020"
+      ]
+    },
+    {
+      "name": "Token IDs",
+      "description": "Every element in this dictionary which is a token has a token ID now associated with it.",
+      "source_chunks": [
+        "v07_c021"
+      ]
+    },
+    {
+      "name": "Encoding and Decoding",
+      "description": "Encoding is converting words or tokens into token IDs. Decoding is converting token IDs back to words.",
+      "source_chunks": [
+        "v07_c021",
+        "v07_c022",
+        "v07_c023"
+      ]
+    },
+    {
+      "name": "Tokenizer Class",
+      "description": "A Python class with encode and decode methods to convert text to token IDs and vice versa.",
+      "source_chunks": [
+        "v07_c022",
+        "v07_c023"
+      ]
+    },
+    {
+      "name": "Tokenizer Initialization",
+      "description": "The init method of the tokenizer class takes the vocabulary (a mapping from tokens to token IDs) as an argument.",
+      "source_chunks": [
+        "v07_c023"
+      ]
+    },
+    {
+      "name": "String to Integer Mapping (str_to_int)",
+      "description": "This is essentially the vocabulary itself, mapping tokens (strings) to their corresponding token IDs (integers).",
+      "source_chunks": [
+        "v07_c023",
+        "v07_c024"
+      ]
+    },
+    {
+      "name": "Integer to String Mapping (int_to_str)",
+      "description": "This is the reverse mapping of the vocabulary, mapping token IDs (integers) back to their corresponding tokens (strings). It is needed for the decoder method.",
+      "source_chunks": [
+        "v07_c024"
+      ]
+    },
+    {
+      "name": "Tokenizer Preprocessing",
+      "description": "Splitting text into individual tokens based on punctuation and removing whitespace.",
+      "source_chunks": [
+        "v07_c024",
+        "v07_c037"
+      ]
+    },
+    {
+      "name": "Handling Unknown Words",
+      "description": "If a word encountered during encoding is not present in the vocabulary, it is replaced by the UNK token.",
+      "source_chunks": [
+        "v07_c029",
+        "v07_c031",
+        "v07_c037",
+        "v07_c038",
+        "v07_c039",
+        "v07_c040"
+      ]
+    },
+    {
+      "name": "End of Text Token",
+      "description": "A special token used to mark the end of a text segment, often inserted between different text sources to help the LLM process and understand data in segments.",
+      "source_chunks": [
+        "v07_c031",
+        "v07_c032",
+        "v07_c033",
+        "v07_c034",
+        "v07_c038",
+        "v07_c039",
+        "v07_c040"
+      ]
+    },
+    {
+      "name": "Augmenting Vocabulary",
+      "description": "Adding special tokens like UNK and end of text to the existing vocabulary to handle unknown words and segment text.",
+      "source_chunks": [
+        "v07_c034",
+        "v07_c035"
+      ]
+    },
+    {
+      "name": "Special Context Tokens",
+      "description": "Tokens like UNK and end of text that help LLMs handle words not present in the vocabulary and manage different text sources.",
+      "source_chunks": [
+        "v07_c030",
+        "v07_c031",
+        "v07_c034",
+        "v07_c040"
+      ]
+    },
+    {
+      "name": "Tokenization",
+      "description": "Tokenization is an essential step in processing text as input to LLMs. It involves splitting text into individual words or subword units and converting them into token IDs. The process can also involve adding special tokens like BOS, EOS, and padding tokens to handle specific scenarios during training.",
+      "source_chunks": [
+        "v07_c041",
+        "v07_c043",
+        "v07_c044",
+        "v07_c045",
+        "v07_c046",
+        "v07_c047"
+      ]
+    },
+    {
+      "name": "Special Tokens in Tokenization",
+      "description": "Special tokens are added to the vocabulary to handle specific cases in text processing for LLMs. These include BOS (Beginning of Sequence) to mark the start of text, EOS (End of Sequence) to mark the end of text and separate multiple texts, and padding tokens to ensure all texts in a batch have the same length. An unknown token is used for words not present in the vocabulary.",
+      "source_chunks": [
+        "v07_c041",
+        "v07_c042",
+        "v07_c046"
+      ]
+    },
+    {
+      "name": "GPT Tokenizer Differences",
+      "description": "GPT models, like GPT-3 and GPT-4, use a simplified tokenization approach. They primarily use the end-of-text token and do not typically use BOS, padding, or unknown tokens. Instead, they employ a Byte Pair Encoding (BPE) tokenizer that breaks words into subword units, which inherently handles unknown words.",
+      "source_chunks": [
+        "v07_c042",
+        "v07_c046",
+        "v07_c047"
+      ]
+    },
+    {
+      "name": "Byte Pair Encoding (BPE)",
+      "description": "Byte Pair Encoding is a tokenizer used by GPT models. Unlike traditional tokenization where each word is a token, BPE breaks down words into subword units. This method automatically handles unknown words because even words not in the vocabulary can be represented as a combination of known subword tokens.",
+      "source_chunks": [
+        "v07_c042",
+        "v07_c043",
+        "v07_c047"
+      ]
+    },
+    {
+      "name": "Tokenizer Class Implementation",
+      "description": "A tokenizer class can be implemented to manage the process of converting text to token IDs (encode method) and converting token IDs back to text (decode method). The encode method converts sample text into tokens and then into token IDs. The decode method takes token IDs, converts them back to tokens, and reconstructs the original text. The decode method is important because LLM outputs are often in token IDs.",
+      "source_chunks": [
+        "v07_c045"
+      ]
+    },
+    {
+      "name": "Data Preparation for LLMs",
+      "description": "Preparing input text for LLM training involves two main steps: 1. Tokenization: Splitting the text into individual words or subword units. 2. Conversion to Token IDs: Mapping these tokens to unique integer IDs. Later steps involve converting these token IDs into vector representations (embeddings).",
+      "source_chunks": [
+        "v07_c043",
+        "v07_c044"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "print(f\"raw text: {raw_text[:100]}\")",
+      "language": "python",
+      "complete": true,
+      "description": "Prints the first 100 characters of the raw text file.",
+      "source_chunks": [
+        "v07_c008"
+      ]
+    },
+    {
+      "code": "tokens = re.split(r'\\s+', raw_text)\nprocessed_tokens = [item for item in tokens if item.strip()]",
+      "language": "python",
+      "complete": true,
+      "description": "Splits the raw text into tokens based on whitespace and then filters out any resulting empty strings (which would be whitespace tokens).",
+      "source_chunks": [
+        "v07_c012"
+      ]
+    },
+    {
+      "code": "tokens = re.split(r'[\\s,.]+', raw_text)\nprocessed_tokens = [item for item in tokens if item.strip()]",
+      "language": "python",
+      "complete": true,
+      "description": "Splits the raw text into tokens based on whitespace, commas, and periods, and then filters out empty strings.",
+      "source_chunks": [
+        "v07_c012"
+      ]
+    },
+    {
+      "code": "tokens = re.split(r'[\\s,.:;?!\"\\(\\)\\[\\]]+', raw_text)\nprocessed_tokens = [item for item in tokens if item.strip()]",
+      "language": "python",
+      "complete": true,
+      "description": "Splits the raw text into tokens based on whitespace and a set of punctuation characters, then filters out empty strings.",
+      "source_chunks": [
+        "v07_c015"
+      ]
+    },
+    {
+      "code": "preprocessed = re.split(r'[\\s,.:;?!\"\\(\\)\\[\\]]+', raw_text)\npreprocessed = [item for item in preprocessed if item.strip()]",
+      "language": "python",
+      "complete": true,
+      "description": "Applies the tokenization scheme (splitting by whitespace and punctuation, then removing empty strings) to the entire raw text.",
+      "source_chunks": [
+        "v07_c016"
+      ]
+    },
+    {
+      "code": "vocabulary_size = len(set(preprocessed))\nvocabulary = sorted(list(set(preprocessed)))",
+      "language": "python",
+      "complete": true,
+      "description": "Calculates the vocabulary size by finding the number of unique tokens and then creates a sorted list of unique tokens (the vocabulary).",
+      "source_chunks": [
+        "v07_c019"
+      ]
+    },
+    {
+      "code": "token_to_id = {token: idx for idx, token in enumerate(vocabulary)}\nid_to_token = {idx: token for idx, token in enumerate(vocabulary)}",
+      "language": "python",
+      "complete": true,
+      "description": "Creates dictionaries to map tokens to their corresponding IDs and vice versa.",
+      "source_chunks": [
+        "v07_c020"
+      ]
+    },
+    {
+      "code": "for token_id, token in enumerate(all_words):\n    vocabulary[token] = token_id",
+      "language": "python",
+      "complete": true,
+      "description": "Simplified code to create a vocabulary by assigning an integer (token ID) to each word (token) in alphabetical order using Python's enumerate function.",
+      "source_chunks": [
+        "v07_c021"
+      ]
+    },
+    {
+      "code": "class Tokenizer:\n    def __init__(self, vocab):\n        self.str_to_int = vocab\n        self.int_to_str = {token_id: token for token, token_id in vocab.items()}\n\n    def encode(self, text):\n        # Preprocessing steps\n        tokens = text.split()\n        # ... further preprocessing like removing whitespace\n        token_ids = [self.str_to_int[token] for token in tokens]\n        return token_ids\n\n    def decode(self, token_ids):\n        tokens = [self.int_to_str[token_id] for token_id in token_ids]\n        # Joining tokens and post-processing\n        return \" \".join(tokens)",
+      "language": "python",
+      "complete": false,
+      "description": "A basic structure for a Tokenizer class with init, encode, and decode methods. The init method sets up string-to-integer and integer-to-string mappings from the vocabulary. The encode method converts text to token IDs, and the decode method converts token IDs back to text.",
+      "source_chunks": [
+        "v07_c022",
+        "v07_c023",
+        "v07_c024",
+        "v07_c025",
+        "v07_c026"
+      ]
+    },
+    {
+      "code": "tokenizer = SimpleTokenizerV1(vocabulary)\nencoded_ids = tokenizer.encode(text)\ndecoded_text = tokenizer.decode(encoded_ids)",
+      "language": "python",
+      "complete": true,
+      "description": "Instantiating a tokenizer object and using its encode and decode methods to convert text to token IDs and back.",
+      "source_chunks": [
+        "v07_c027",
+        "v07_c028"
+      ]
+    },
+    {
+      "code": "preprocessed.extend(['<|endoftext|>', '<|unk|>'])\npreprocessed.sort()\nvocabulary = {token: token_id for token_id, token in enumerate(preprocessed)}",
+      "language": "python",
+      "complete": true,
+      "description": "Augmenting the vocabulary by extending the list of tokens with special tokens ('<|endoftext|>', '<|unk|>'), sorting them, and then creating the new vocabulary with updated token IDs.",
+      "source_chunks": [
+        "v07_c035"
+      ]
+    },
+    {
+      "code": "class SimpleTokenizerV2:\n    def __init__(self, vocab):\n        self.str_to_int = vocab\n        self.int_to_str = {token_id: token for token, token_id in vocab.items()}\n\n    def encode(self, text):\n        # ... preprocessing ...\n        processed_tokens = []\n        for item in preprocessed_items:\n            if item in self.str_to_int:\n                processed_tokens.append(self.str_to_int[item])\n            else:\n                processed_tokens.append(self.str_to_int['<|unk|>'])\n        return processed_tokens\n\n    def decode(self, token_ids):\n        # ... decoding logic ...",
+      "language": "python",
+      "complete": false,
+      "description": "The encode method of SimpleTokenizerV2, which handles unknown words by replacing them with the UNK token's ID if the word is not found in the vocabulary.",
+      "source_chunks": [
+        "v07_c037"
+      ]
+    },
+    {
+      "code": "import re\n\n# Example of splitting text using regex\ntext = \"This is an example sentence. It has punctuation!\"\nwords = re.split(r'\\W+', text.lower())\nprint(words)",
+      "language": "python",
+      "complete": true,
+      "description": "Demonstrates splitting text into words using Python's regular expression library (re.split) to handle various delimiters including punctuation.",
+      "source_chunks": [
+        "v07_c044"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Tokenization is the first step in the data pre-processing pipeline for building LLMs.",
+      "source_chunks": [
+        "v07_c001"
+      ]
+    },
+    {
+      "point": "Building an LLM from scratch typically involves three stages: understanding mechanisms, pre-training, and fine-tuning.",
+      "source_chunks": [
+        "v07_c002"
+      ]
+    },
+    {
+      "point": "LLMs are neural networks that require data to be prepared in a specific format, which involves tokenization and vector embedding.",
+      "source_chunks": [
+        "v07_c003"
+      ]
+    },
+    {
+      "point": "The tokenization process involves splitting text into tokens and then converting these tokens into token IDs.",
+      "source_chunks": [
+        "v07_c003",
+        "v07_c004"
+      ]
+    },
+    {
+      "point": "Token IDs are numerical representations assigned to each unique token.",
+      "source_chunks": [
+        "v07_c004",
+        "v07_c005"
+      ]
+    },
+    {
+      "point": "For educational purposes, a single book can be used as a dataset to demonstrate tokenization, but real-world LLMs use millions of documents.",
+      "source_chunks": [
+        "v07_c006",
+        "v07_c009"
+      ]
+    },
+    {
+      "point": "Regular expressions (re module in Python) are useful for splitting text into tokens based on various delimiters like whitespace and punctuation.",
+      "source_chunks": [
+        "v07_c009",
+        "v07_c010"
+      ]
+    },
+    {
+      "point": "The decision to remove or keep whitespace during tokenization depends on the application's requirements; removing it saves memory, while keeping it preserves structural information.",
+      "source_chunks": [
+        "v07_c013"
+      ]
+    },
+    {
+      "point": "Special characters like commas, periods, question marks, and quotation marks can be included in the tokenization split to treat them as separate tokens.",
+      "source_chunks": [
+        "v07_c014",
+        "v07_c015"
+      ]
+    },
+    {
+      "point": "After tokenization, the next step is to convert tokens into token IDs, which are numerical representations required by neural networks.",
+      "source_chunks": [
+        "v07_c017"
+      ]
+    },
+    {
+      "point": "A vocabulary is built by creating a sorted list of all unique tokens found in the dataset.",
+      "source_chunks": [
+        "v07_c017",
+        "v07_c018"
+      ]
+    },
+    {
+      "point": "Each unique token in the vocabulary is mapped to a unique integer called a token ID, starting from 0.",
+      "source_chunks": [
+        "v07_c018",
+        "v07_c019"
+      ]
+    },
+    {
+      "point": "The vocabulary size is typically smaller than the total number of tokens because it only contains unique tokens.",
+      "source_chunks": [
+        "v07_c019"
+      ]
+    },
+    {
+      "point": "A vocabulary can be thought of as a dictionary mapping tokens to their associated token IDs.",
+      "source_chunks": [
+        "v07_c020"
+      ]
+    },
+    {
+      "point": "A vocabulary maps tokens (words) to unique integer labels called token IDs.",
+      "source_chunks": [
+        "v07_c021"
+      ]
+    },
+    {
+      "point": "Encoding converts text into token IDs, and decoding converts token IDs back into text.",
+      "source_chunks": [
+        "v07_c021",
+        "v07_c022"
+      ]
+    },
+    {
+      "point": "A tokenizer class typically has an `encode` method (text to token IDs) and a `decode` method (token IDs to text).",
+      "source_chunks": [
+        "v07_c022",
+        "v07_c023"
+      ]
+    },
+    {
+      "point": "The `__init__` method of a tokenizer takes the vocabulary (token to token ID mapping) as input.",
+      "source_chunks": [
+        "v07_c023"
+      ]
+    },
+    {
+      "point": "The `int_to_str` mapping (token ID to token) is created by reversing the vocabulary and is crucial for the decoder.",
+      "source_chunks": [
+        "v07_c024"
+      ]
+    },
+    {
+      "point": "Tokenization involves preprocessing text by splitting it into tokens and cleaning whitespace.",
+      "source_chunks": [
+        "v07_c024"
+      ]
+    },
+    {
+      "point": "The encode method uses the `str_to_int` mapping (vocabulary) to convert tokens to token IDs.",
+      "source_chunks": [
+        "v07_c025"
+      ]
+    },
+    {
+      "point": "The decode method uses the `int_to_str` mapping to convert token IDs back to tokens and then joins them to form text.",
+      "source_chunks": [
+        "v07_c025"
+      ]
+    },
+    {
+      "point": "Post-processing in decoding involves removing spaces before punctuation to form coherent sentences.",
+      "source_chunks": [
+        "v07_c025",
+        "v07_c026"
+      ]
+    },
+    {
+      "point": "If a word is not present in the vocabulary during encoding, an error occurs.",
+      "source_chunks": [
+        "v07_c029"
+      ]
+    },
+    {
+      "point": "Large and diverse training datasets are essential to extend the vocabulary and avoid errors with unknown words.",
+      "source_chunks": [
+        "v07_c029",
+        "v07_c030"
+      ]
+    },
+    {
+      "point": "Special context tokens, like UNK (unknown) and end of text, are used to handle words not in the vocabulary and manage text segments.",
+      "source_chunks": [
+        "v07_c030",
+        "v07_c031",
+        "v07_c034"
+      ]
+    },
+    {
+      "point": "The UNK token is assigned a specific token ID to represent any word not found in the vocabulary.",
+      "source_chunks": [
+        "v07_c031",
+        "v07_c032"
+      ]
+    },
+    {
+      "point": "The end of text token is used between different text sources to signal the end of one segment and the start of another, aiding LLM processing.",
+      "source_chunks": [
+        "v07_c032",
+        "v07_c033",
+        "v07_c034"
+      ]
+    },
+    {
+      "point": "Augmenting the vocabulary involves adding special tokens (e.g., UNK, end of text) to the list of unique words.",
+      "source_chunks": [
+        "v07_c034",
+        "v07_c035"
+      ]
+    },
+    {
+      "point": "The `SimpleTokenizerV2`'s encode method replaces unknown words with the UNK token ID.",
+      "source_chunks": [
+        "v07_c037"
+      ]
+    },
+    {
+      "point": "When constructing input for LLMs, it's common practice to add the end of text token between different text sources.",
+      "source_chunks": [
+        "v07_c038"
+      ]
+    },
+    {
+      "point": "The encoder and decoder work correctly when handling unknown words by replacing them with the UNK token.",
+      "source_chunks": [
+        "v07_c039",
+        "v07_c040"
+      ]
+    },
+    {
+      "point": "Special tokens like BOS, EOS, and padding are used to augment the vocabulary for specific text processing needs in LLMs.",
+      "source_chunks": [
+        "v07_c041"
+      ]
+    },
+    {
+      "point": "GPT models (GPT-3, GPT-4) simplify tokenization by primarily using the end-of-text token and relying on Byte Pair Encoding (BPE) to handle unknown words.",
+      "source_chunks": [
+        "v07_c042"
+      ]
+    },
+    {
+      "point": "BPE tokenizer breaks words into subword units, which helps in managing out-of-vocabulary words.",
+      "source_chunks": [
+        "v07_c042",
+        "v07_c047"
+      ]
+    },
+    {
+      "point": "Tokenization is a crucial first step in preparing input text for LLMs, followed by converting tokens into token IDs.",
+      "source_chunks": [
+        "v07_c043",
+        "v07_c044"
+      ]
+    },
+    {
+      "point": "A vocabulary is a mapping from tokens to unique integer token IDs.",
+      "source_chunks": [
+        "v07_c045"
+      ]
+    },
+    {
+      "point": "Token IDs are necessary because they are later converted into token embeddings, which are fed as input to models like GPT.",
+      "source_chunks": [
+        "v07_c045"
+      ]
+    },
+    {
+      "point": "A tokenizer class can have both an encode method (text to token IDs) and a decode method (token IDs to text).",
+      "source_chunks": [
+        "v07_c045"
+      ]
+    },
+    {
+      "point": "The decode method is important for understanding LLM outputs, which are typically in token IDs.",
+      "source_chunks": [
+        "v07_c045",
+        "v07_c046"
+      ]
+    },
+    {
+      "point": "Adding special tokens like 'unknown' to the vocabulary prevents errors when encountering words not present in the vocabulary.",
+      "source_chunks": [
+        "v07_c046"
+      ]
+    },
+    {
+      "point": "While 'unknown' tokens can be used, GPT models avoid them by using BPE, which breaks words into subwords.",
+      "source_chunks": [
+        "v07_c046",
+        "v07_c047"
+      ]
+    }
+  ],
+  "video_id": "rsy5Ragmso8",
+  "extracted_at": "2026-04-18T12:56:26.744053",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 48
+}

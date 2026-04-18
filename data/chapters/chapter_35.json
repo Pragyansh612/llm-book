@@ -1,0 +1,39 @@
+{
+  "chapter_number": 35,
+  "title": "Coding the Model Architecture for LLM Classification Fine-Tuning",
+  "content": "In this chapter, we explore adapting a pre-trained LLM for classification tasks. Building on the previous chapters where we discussed LLM architecture and pre-training, we will cover: initializing a model with pre-trained weights, modifying the architecture for classification, and implementing a fine-tuning strategy.\n\nFine-tuning is essential for adapting a pre-trained model to a specific task [v35_c001]. This lecture focuses on classification fine-tuning, specifically for identifying spam messages [v35_c001]. The overall steps for this LLM classification project include downloading and pre-processing the dataset, creating data loaders, initializing the large language model, loading pre-trained weights, modifying the model architecture for fine-tuning, and implementing evaluation utilities [v35_c004]. We have already covered downloading the dataset, pre-processing it, and creating data loaders in previous lectures [v35_c001].\n\nThe dataset used is the SMS spam collection from the UCI Machine Learning repository, containing labels for 'ham' (not spam) and 'spam' [v35_c002]. Initially, the dataset was imbalanced, with 4825 'ham' messages and only 747 'spam' messages [v35_c002]. To address this, the dataset was balanced so that both categories have an equal number of data counts [v35_c002]. Data loaders were created to feed input in batches and convert the dataset into input and target pairs [v35_c002]. Sentences were broken down into tokens and converted into token IDs using a byte-pair encoder [v35_c002]. Short sentences were padded with token ID 50256, representing the end of text [v35_c003]. The data was split into 70% for training, 10% for validation, and 20% for testing [v35_c003]. The output tensor from the data loaders contains zeros for 'ham' and ones for 'spam' [v35_c003].\n\nInstead of pre-training a model from scratch, which requires significant computational resources, we will load pre-trained GPT-2 weights into our model architecture [v35_c004, v35_c005]. OpenAI has made GPT-2 weights freely available for various parameter counts [v35_c005]. The process involves downloading these weights and model details provided by OpenAI and then loading these parameters into the model [v35_c005]. The base configuration for GPT-2 includes a vocabulary size of 50257, a context length of 1024, a dropout rate of 0, and a query-key-value bias term set to True, which are retained when loading pre-trained weights [v35_c006, v35_c007]. If text messages exceed the context length, tokens beyond this limit are removed [v35_c007]. The parameters dictionary, obtained after downloading GPT-2 parameters, contains keys for token embeddings, positional embeddings, parameters for each Transformer block, and the final normalization layer's scale and shift parameters [v35_c007, v35_c008].\n\nTo adapt a pre-trained LLM for classification, the original output layer, which predicts the next token, is replaced with a smaller output layer [v35_c012, v35_c013]. This new layer maps to the number of classes required for the classification task, such as two classes for spam/not spam [v35_c013, v35_c017, v35_c018]. This modification is referred to as adding a 'classification head' [v35_c013, v35_c014, v35_c019, v35_c020].\n\nWhen fine-tuning, it's not always necessary to update all layers [v35_c014, v35_c015]. Lower layers, like token and positional embeddings, capture fundamental language structures applicable across tasks [v35_c015]. A strategy is to fine-tune only the classification head, the final Transformer block, and the final layer normalization module, while freezing the rest of the parameters [v35_c014, v35_c016, v35_c019, v35_c020]. This approach balances accuracy with computational cost [v35_c016]. For classification tasks, the output from the last token is used because it incorporates attention scores from all previous tokens, thus containing the maximum information from the sentence [v35_c016, v35_c017].\n\nTo fine-tune specific parts of a pre-trained model, other parameters are frozen by setting their 'requires_grad' attribute to False, preventing updates during training [v35_c019, v35_c020]. The new layers, like the classification head, will have 'requires_grad' set to True by default, making them trainable [v35_c019, v35_c020]. The final layer normalization connects the output of the Transformer block to the final output head [v35_c021].",
+  "citations_used": [
+    "v35_c001",
+    "v35_c002",
+    "v35_c003",
+    "v35_c004",
+    "v35_c005",
+    "v35_c006",
+    "v35_c007",
+    "v35_c008",
+    "v35_c012",
+    "v35_c013",
+    "v35_c014",
+    "v35_c015",
+    "v35_c016",
+    "v35_c017",
+    "v35_c018",
+    "v35_c019",
+    "v35_c020",
+    "v35_c021"
+  ],
+  "new_terms_defined": [
+    "classification fine-tuning",
+    "ham",
+    "spam",
+    "classification head"
+  ],
+  "_meta": {
+    "video_id": "izyxvl-2JlM",
+    "citation_coverage": 0.5806,
+    "cited_sentences": 18,
+    "total_sentences": 31,
+    "generated_at": "2026-04-18T13:21:58.186926",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

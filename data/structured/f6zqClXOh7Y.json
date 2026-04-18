@@ -1,0 +1,372 @@
+{
+  "definitions": {
+    "ham": {
+      "text": "not spam",
+      "source_chunks": [
+        "v34_c001",
+        "v34_c002"
+      ]
+    },
+    "instruction fine-tuning": {
+      "text": "adapting a pre-trained model to a specific task by training the model on additional data",
+      "source_chunks": [
+        "v34_c001"
+      ]
+    },
+    "classification fine tuning": {
+      "text": "adapting a pre-trained model to a specific task by training the model on additional data",
+      "source_chunks": [
+        "v34_c001"
+      ]
+    },
+    "bite pair encoder": {
+      "text": "a subword tokenizer",
+      "source_chunks": [
+        "v34_c007"
+      ]
+    },
+    "vocabulary": {
+      "text": "there are tokens and every token has an Associated token ID",
+      "source_chunks": [
+        "v34_c008"
+      ]
+    },
+    "end of text token": {
+      "text": "signifies that we have reached the end of a document and or end of a sentence and then we are starting the next sentence",
+      "source_chunks": [
+        "v34_c008"
+      ]
+    },
+    "data set": {
+      "text": "specifies the how how the data is supposed to be loaded what are the input and Target Pairs",
+      "source_chunks": [
+        "v34_c010"
+      ]
+    },
+    "data loader": {
+      "text": "essentially then we can instantiate the data loader but first the data set needs to be defined",
+      "source_chunks": [
+        "v34_c010"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Fine-tuning",
+      "description": "Adapting a pre-trained model to a specific task by training the model on additional data.",
+      "source_chunks": [
+        "v34_c001"
+      ]
+    },
+    {
+      "name": "Email Classification",
+      "description": "Using a large language model to classify emails into spam or not spam.",
+      "source_chunks": [
+        "v34_c001"
+      ]
+    },
+    {
+      "name": "Data Preprocessing for LLMs",
+      "description": "Steps involved in preparing data for LLMs, including downloading, cleaning, balancing, encoding labels, and splitting into training, validation, and testing sets.",
+      "source_chunks": [
+        "v34_c002"
+      ]
+    },
+    {
+      "name": "Data Loaders in PyTorch",
+      "description": "Tools in PyTorch (Dataset and DataLoader) used to manage data efficiently, allowing for easy access to samples, batch processing, and parallel processing.",
+      "source_chunks": [
+        "v34_c003",
+        "v34_c010"
+      ]
+    },
+    {
+      "name": "Tokenization and Padding",
+      "description": "Converting text into token IDs and ensuring all sequences have the same length by either truncating or padding with a special token (e.g., end of text token).",
+      "source_chunks": [
+        "v34_c004",
+        "v34_c005",
+        "v34_c006",
+        "v34_c007",
+        "v34_c008",
+        "v34_c009",
+        "v34_c010",
+        "v34_c011",
+        "v34_c012",
+        "v34_c013",
+        "v34_c014"
+      ]
+    },
+    {
+      "name": "GPT-2 Vocabulary and Token IDs",
+      "description": "Understanding the vocabulary used by GPT-2, where each token has an associated ID, and the significance of the 'end of text' token (ID 50256).",
+      "source_chunks": [
+        "v34_c008"
+      ]
+    },
+    {
+      "name": "PyTorch Dataset Class Implementation",
+      "description": "Creating a custom Dataset class in PyTorch to handle data loading, tokenization, padding/truncation, and outputting encoded tensors and label tensors.",
+      "source_chunks": [
+        "v34_c010",
+        "v34_c011",
+        "v34_c012",
+        "v34_c013",
+        "v34_c014"
+      ]
+    },
+    {
+      "name": "Data Loader Instantiation and Usage",
+      "description": "Creating DataLoader instances for training, validation, and testing sets, specifying batch size and number of workers, and iterating through loaders to get batches.",
+      "source_chunks": [
+        "v34_c016",
+        "v34_c017"
+      ]
+    },
+    {
+      "name": "Batch Dimensions",
+      "description": "Understanding the dimensions of input and label batches returned by data loaders, which correspond to batch size and sequence length.",
+      "source_chunks": [
+        "v34_c017",
+        "v34_c018"
+      ]
+    },
+    {
+      "name": "Calculating Number of Batches",
+      "description": "Determining the total number of batches in a dataset by dividing the total number of samples by the batch size.",
+      "source_chunks": [
+        "v34_c019"
+      ]
+    },
+    {
+      "name": "input and Target pairs",
+      "description": "input and Target pairs are created where the target pair is a token ID representation shifted from the input to the right by one, or in another case, the target pair consists of zeros and ones.",
+      "source_chunks": [
+        "v34_c021"
+      ]
+    },
+    {
+      "name": "data loaders",
+      "description": "data loaders are created for the training data set, the validation data set, and the testing data set.",
+      "source_chunks": [
+        "v34_c021"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "def download_and_unzip_data(url, download_path, extract_path):\n    # ... implementation ...\n    pass",
+      "language": "python",
+      "complete": true,
+      "description": "Function to download and unzip a dataset from a given URL.",
+      "source_chunks": [
+        "v34_c002"
+      ]
+    },
+    {
+      "code": "from torch.utils.data import Dataset, DataLoader\n\nclass SpamDataset(Dataset):\n    def __init__(self, csv_file, tokenizer, max_len, pad_token_id):\n        # ... implementation ...\n        pass\n\n    def __len__(self):\n        # ... implementation ...\n        pass\n\n    def __getitem__(self, idx):\n        # ... implementation ...\n        pass",
+      "language": "python",
+      "complete": true,
+      "description": "PyTorch Dataset class for handling spam email data, including tokenization and padding.",
+      "source_chunks": [
+        "v34_c010",
+        "v34_c011",
+        "v34_c012",
+        "v34_c013",
+        "v34_c014"
+      ]
+    },
+    {
+      "code": "train_dataset = SpamDataset(csv_file='train.csv', tokenizer=tokenizer, max_len=120, pad_token_id=50256)\nvalidation_dataset = SpamDataset(csv_file='validation.csv', tokenizer=tokenizer, max_len=120, pad_token_id=50256)\ntest_dataset = SpamDataset(csv_file='test.csv', tokenizer=tokenizer, max_len=120, pad_token_id=50256)",
+      "language": "python",
+      "complete": true,
+      "description": "Creating instances of the SpamDataset for training, validation, and testing.",
+      "source_chunks": [
+        "v34_c014",
+        "v34_c015",
+        "v34_c016"
+      ]
+    },
+    {
+      "code": "train_loader = DataLoader(train_dataset, batch_size=8, shuffle=True, num_workers=0, drop_last=True)\nvalidation_loader = DataLoader(validation_dataset, batch_size=8, shuffle=False, num_workers=0)\ntest_loader = DataLoader(test_dataset, batch_size=8, shuffle=False, num_workers=0)",
+      "language": "python",
+      "complete": true,
+      "description": "Instantiating PyTorch DataLoaders for training, validation, and testing datasets.",
+      "source_chunks": [
+        "v34_c016",
+        "v34_c017"
+      ]
+    },
+    {
+      "code": "for inputs, labels in train_loader:\n    print(f\"Input batch dimension: {inputs.size()}\")\n    print(f\"Label batch dimension: {labels.size()}\")\n    break",
+      "language": "python",
+      "complete": true,
+      "description": "Iterating through the training data loader to extract and print the dimensions of the first input and label batch.",
+      "source_chunks": [
+        "v34_c017"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Fine-tuning adapts a pre-trained LLM to a specific task using additional data.",
+      "source_chunks": [
+        "v34_c001"
+      ]
+    },
+    {
+      "point": "Two types of fine-tuning are instruction fine-tuning and classification fine-tuning.",
+      "source_chunks": [
+        "v34_c001"
+      ]
+    },
+    {
+      "point": "The email classification project involves classifying emails as spam or not spam (ham).",
+      "source_chunks": [
+        "v34_c001",
+        "v34_c002"
+      ]
+    },
+    {
+      "point": "Data preprocessing steps included downloading the dataset, balancing spam and ham emails, encoding labels (ham=0, spam=1), and splitting into training (70%), validation (10%), and testing (20%) sets.",
+      "source_chunks": [
+        "v34_c002"
+      ]
+    },
+    {
+      "point": "Data loaders are essential for managing data efficiently, enabling batch processing and parallelization.",
+      "source_chunks": [
+        "v34_c003",
+        "v34_c004"
+      ]
+    },
+    {
+      "point": "To create batches, all text messages need to be of the same length.",
+      "source_chunks": [
+        "v34_c004",
+        "v34_c005"
+      ]
+    },
+    {
+      "point": "The recommended approach to equalize text length is to pad shorter sequences with a special token (e.g., end of text token) to match the length of the longest sequence.",
+      "source_chunks": [
+        "v34_c006",
+        "v34_c007",
+        "v34_c008",
+        "v34_c009"
+      ]
+    },
+    {
+      "point": "The tick token library is used for tokenization, employing a byte pair encoder (subword tokenizer).",
+      "source_chunks": [
+        "v34_c007"
+      ]
+    },
+    {
+      "point": "The GPT-2 vocabulary has 50257 tokens, with token ID 50256 representing the 'end of text' token.",
+      "source_chunks": [
+        "v34_c008"
+      ]
+    },
+    {
+      "point": "A PyTorch Dataset class is implemented to load data, tokenize text, and pad/truncate sequences to a uniform length.",
+      "source_chunks": [
+        "v34_c010",
+        "v34_c014"
+      ]
+    },
+    {
+      "point": "The `max_length` parameter in the Dataset class can be determined from the data or specified by the user.",
+      "source_chunks": [
+        "v34_c011",
+        "v34_c012"
+      ]
+    },
+    {
+      "point": "Sequences longer than `max_length` are truncated.",
+      "source_chunks": [
+        "v34_c012",
+        "v34_c015"
+      ]
+    },
+    {
+      "point": "The `get_item` function in the Dataset class creates two tensors: `encoded` (token IDs) and `label`.",
+      "source_chunks": [
+        "v34_c013",
+        "v34_c014"
+      ]
+    },
+    {
+      "point": "Validation and test datasets are padded/truncated to match the `max_length` of the training dataset.",
+      "source_chunks": [
+        "v34_c015"
+      ]
+    },
+    {
+      "point": "DataLoaders are instantiated using the Dataset objects, with parameters like `batch_size` and `num_workers`.",
+      "source_chunks": [
+        "v34_c016"
+      ]
+    },
+    {
+      "point": "`drop_last=True` in DataLoader drops the last batch if it's smaller than the batch size.",
+      "source_chunks": [
+        "v34_c017"
+      ]
+    },
+    {
+      "point": "The input batch dimension is typically `batch_size` x `max_length`, and the label batch dimension is `batch_size`.",
+      "source_chunks": [
+        "v34_c017",
+        "v34_c018"
+      ]
+    },
+    {
+      "point": "The number of batches in a loader can be found by printing its length.",
+      "source_chunks": [
+        "v34_c019"
+      ]
+    },
+    {
+      "point": "Data preparation steps conclude with the creation of data loaders for training, validation, and testing.",
+      "source_chunks": [
+        "v34_c020"
+      ]
+    },
+    {
+      "point": "The target pair in LLM training can be token IDs or zeros and ones.",
+      "source_chunks": [
+        "v34_c021"
+      ]
+    },
+    {
+      "point": "The lecture covered downloading and pre-processing the dataset, and creating data loaders.",
+      "source_chunks": [
+        "v34_c021"
+      ]
+    },
+    {
+      "point": "Future lectures will cover initializing the LLM model, loading pre-trained weights, modifying the model for fine-tuning, and evaluating the fine-tuned model.",
+      "source_chunks": [
+        "v34_c021"
+      ]
+    },
+    {
+      "point": "Data pre-processing, data cleaning, and using datasets and data loaders are important steps before model training.",
+      "source_chunks": [
+        "v34_c021"
+      ]
+    },
+    {
+      "point": "The aim is to train ML engineers with strong fundamental and theoretical understanding, not just the ability to use tools like ChatGPT.",
+      "source_chunks": [
+        "v34_c021",
+        "v34_c022"
+      ]
+    }
+  ],
+  "video_id": "f6zqClXOh7Y",
+  "extracted_at": "2026-04-18T13:02:33.548199",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 22
+}

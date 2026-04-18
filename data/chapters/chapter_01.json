@@ -1,0 +1,30 @@
+{
+  "chapter_number": 1,
+  "title": "Introduction to Building LLMs from Scratch",
+  "content": "Welcome to the introductory lecture of this series, titled \"Build a Large Language Model from Scratch.\" [v01_c001] The primary philosophy guiding this series is to teach everything from the basics, without assuming any prior knowledge, and to delve into the fundamental workings of each concept. [v01_c001] [v01_c002] This approach aims to build a strong foundation, ensuring learners understand the nuts and bolts of how Large Language Models (LLMs) function. [v01_c001] [v01_c002] Many individuals learning about this field make the mistake of directly engaging with applications or running code from tutorials without truly understanding the underlying mechanisms of LLMs. [v01_c002] This series intends to bridge that gap by guiding you through the process of building an LLM entirely from scratch. [v01_c002] The goal is to equip you with the knowledge and confidence to understand these powerful models thoroughly. [v01_c011] \n\nTo appreciate the current advancements, consider the state of natural language processing decades ago; for instance, the ELIZA chatbot from the 1960s, designed to act as a therapist, demonstrated very limited conversational capabilities. [v01_c003] [v01_c004] In contrast, modern LLMs like GPT are exceptionally powerful and sophisticated, capable of providing detailed and useful responses to complex queries. [v01_c004] [v01_c005] The field of LLMs has seen significant progress, with open-source models increasingly closing the gap with closed-source alternatives. [v01_c005] For example, models like Meta's Llama 3.1 now perform at a level comparable to closed-source models such as GPT-4. [v01_c005] [v01_c006] This increasing availability of information through open-source models makes it an opportune time to learn about their inner workings. [v01_c006] \n\nGenerative AI is a broad field that encompasses more than just language; it includes capabilities in video, audio, and 3D model generation. [v01_c006] The global generative AI job market is projected to experience substantial growth in the coming years. [v01_c007] Many existing online resources focus on building applications on top of LLMs rather than teaching the fundamental process of constructing an LLM from the ground up. [v01_c007] [v01_c008] This series will reference Sebastian Raschka's book as a guide. [v01_c009] The content will be delivered through approximately 35 to 60 videos, transforming the book's material into accessible video lectures. [v01_c009] [v01_c010] All videos in this series will be provided completely free of charge. [v01_c003] [v01_c011] By the end of this playlist, the aim is for you to feel confident in interviews, possessing a deep understanding of how to build LLMs from scratch. [v01_c011] The course outline will closely follow the table of contents presented in the video. [v01_c011]",
+  "citations_used": [
+    "v01_c001",
+    "v01_c002",
+    "v01_c011",
+    "v01_c003",
+    "v01_c004",
+    "v01_c005",
+    "v01_c006",
+    "v01_c007",
+    "v01_c008",
+    "v01_c009",
+    "v01_c010"
+  ],
+  "new_terms_defined": [
+    "LLM",
+    "generative AI"
+  ],
+  "_meta": {
+    "video_id": "Xpr8D6LeAtw",
+    "citation_coverage": 1.0556,
+    "cited_sentences": 19,
+    "total_sentences": 18,
+    "generated_at": "2026-04-18T13:13:44.476033",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

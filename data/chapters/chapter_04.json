@@ -1,0 +1,51 @@
+{
+  "chapter_number": 4,
+  "title": "Introduction to Transformers",
+  "content": "In this chapter, we explore the Transformer architecture. Building on the concepts of pre-training and fine-tuning from the previous chapter, we will cover: the historical context of the Transformer, its core components, and key mechanisms like tokenization, vector embeddings, and self-attention.\n\nThe Transformer architecture is the secret sauce behind most modern large language models (LLMs) and is a key reason for their popularity [v04_c002]. This deep neural network architecture was introduced in the 2017 paper titled \"Attention Is All You Need\" [v04_c002]. This seminal paper has garnered over 100,000 citations, highlighting its significant impact on the field [v04_c002]. The GPT architecture, which forms the foundation of models like ChatGPT, is heavily based on the Transformer architecture, though not identical to the original proposal [v04_c003].\n\nWhen the Transformer architecture was first proposed, its primary application was for machine translation tasks, such as converting English text into German or French [v04_c003, v04_c004]. Tasks like text completion, which are now predominant for models like GPT, were not the initial focus [v04_c003]. The Transformer mechanism introduced in the paper led to significant advancements in these translation tasks [v04_c004]. Later, it was discovered that architectures derived from the Transformer could be used for many other applications [v04_c004].\n\nTo understand the Transformer's workings, we can examine a simplified schematic that outlines eight key steps [v04_c004]. Let's consider an example of translating English text to German, as was the original purpose of the Transformer [v04_c005]. The process begins with the input text in English [v04_c005].\n\nStep two involves pre-processing the input text, a crucial part of which is tokenization [v04_c005]. Tokenization is the process of breaking down sentences into smaller units, such as words or tokens [v04_c005, v04_c006]. This is necessary because entire sentences cannot be directly fed into the model; they must be segmented [v04_c005]. Transformers are typically trained on vast amounts of data, often in the form of documents containing many sentences [v04_c005]. Each unique token is then assigned a unique ID [v04_c012, v04_c013].\n\nFollowing tokenization, the next step is vector embedding [v04_c007, v04_c008]. In this stage, tokens are converted into vectorized representations [v04_c007, v04_c008]. These vector embeddings capture the semantic meaning between words, allowing the model to understand relationships and context [v04_c009, v04_c013, v04_c025].\n\nThe Transformer architecture is fundamentally composed of two main blocks: the encoder and the decoder [v04_c014, v04_c025, v04_c026]. The primary role of the encoder is to transform the input text into embedding vectors [v04_c014]. The decoder's main purpose is to generate the output text using these embedding vectors and any partial output it has already received [v04_c014, v04_c025]. It's important to note that some Transformer-based models, like BERT, utilize only the encoder part [v04_c022]. Conversely, GPT models, such as those used in ChatGPT, consist solely of the decoder block and do not have an encoder [v04_c014, v04_c022, v04_c027].\n\nA core component of the Transformer is the self-attention mechanism [v04_c015, v04_c016]. This mechanism enables the model to determine the importance of different words or tokens in relation to each other [v04_c015, v04_c016]. By allowing the model to weigh the significance of various words, self-attention helps capture long-range dependencies within the text [v04_c016, v04_c017, v04_c026]. This capability is crucial for accurately predicting the next word in a sequence, as it considers the broader context from preceding words or even entire sentences [v04_c016, v04_c017, v04_c026].\n\nThere are distinct differences between models like BERT and GPT, stemming from their architectural variations [v04_c019, v04_c020, v04_c026, v04_c027]. BERT, which stands for Bidirectional Encoder Representations from Transformers, is designed to predict hidden words within a sentence by masking some words and attempting to reconstruct them, processing the sentence from both left-to-right and right-to-left directions (bidirectional) [v04_c018, v04_c019, v04_c021]. In contrast, GPT (Generative Pre-trained Transformers) focuses on generating new text by predicting the next word in a sequence, processing information primarily from left to right [v04_c018, v04_c020, v04_c027].\n\nIt is also essential to clarify the relationship between Transformers and LLMs [v04_c022, v04_c023, v04_c024, v04_c027]. While most modern LLMs are built upon the Transformer architecture, not all Transformers are LLMs; Transformers can be applied to other domains like computer vision [v04_c022, v04_c023]. Furthermore, not all LLMs necessarily use the Transformer architecture; some LLMs might be based on recurrent or convolutional neural network architectures [v04_c023, v04_c024].\n\nPre-training involves training a model on a large, diverse dataset [v04_c001]. Fine-tuning, on the other hand, is a refinement process where the model is trained on a narrower dataset specific to a particular task or domain [v04_c001].",
+  "citations_used": [
+    "v04_c001",
+    "v04_c002",
+    "v04_c003",
+    "v04_c004",
+    "v04_c005",
+    "v04_c006",
+    "v04_c007",
+    "v04_c008",
+    "v04_c009",
+    "v04_c012",
+    "v04_c013",
+    "v04_c014",
+    "v04_c015",
+    "v04_c016",
+    "v04_c017",
+    "v04_c018",
+    "v04_c019",
+    "v04_c020",
+    "v04_c021",
+    "v04_c022",
+    "v04_c023",
+    "v04_c024",
+    "v04_c025",
+    "v04_c026",
+    "v04_c027"
+  ],
+  "new_terms_defined": [
+    "Transformer architecture",
+    "tokenization",
+    "vector embedding",
+    "self-attention mechanism",
+    "BERT",
+    "GPT",
+    "bidirectional",
+    "pre-training",
+    "fine-tuning"
+  ],
+  "_meta": {
+    "video_id": "NLn4eetGmf8",
+    "citation_coverage": 0.4474,
+    "cited_sentences": 17,
+    "total_sentences": 38,
+    "generated_at": "2026-04-18T13:14:17.135812",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

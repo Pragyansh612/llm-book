@@ -1,0 +1,475 @@
+{
+  "definitions": {
+    "bite pair encoding": {
+      "text": "a subword based tokenization scheme where even characters can be tokens just uh pairs of letters such as T and H this can be one token just T can be one token Etc",
+      "source_chunks": [
+        "v27_c003",
+        "v27_c004"
+      ]
+    },
+    "context vectors": {
+      "text": "more richer so if you look at one word let's say if you look at effort here if you look at the input embedding Vector for effort it just encodes santic meaning about effort it does not contain any information about how effort relates to the other to tokens but the context Vector is much richer because the context Vector for effort not only contains semantic meaning about effort but it also contains information about when effort when we are looking at effort how much information should we pay to every moves and youu so in other in other words it pays attention the context Vector includes attention which is given to the other tokens when we look at a particular token",
+      "source_chunks": [
+        "v27_c013"
+      ]
+    },
+    "logits tensor": {
+      "text": "when the logits tensor come out of the GPT architecture they are not normalized so if you look at the logits for I they don't add up to one",
+      "source_chunks": [
+        "v27_c015"
+      ]
+    },
+    "negative log likelihood": {
+      "text": "at first take the logarithm of all these values I add up these log values then I take the mean and then I take the negative this is also called as the negative log likelihood",
+      "source_chunks": [
+        "v27_c017"
+      ]
+    },
+    "stride": {
+      "text": "how many steps we want to leave before creating the next input",
+      "source_chunks": [
+        "v27_c025"
+      ]
+    },
+    "context size": {
+      "text": "the context size we are going to use when we go to code",
+      "source_chunks": [
+        "v27_c021"
+      ]
+    },
+    "drop last": {
+      "text": "if the last batch size is very small and some very small data is left at the last batch and it's not equal to the full batch size then it just drops that last last batch",
+      "source_chunks": [
+        "v27_c027"
+      ]
+    },
+    "shuffle": {
+      "text": "it shuffles the data set order when batches are created",
+      "source_chunks": [
+        "v27_c027"
+      ]
+    },
+    "logits": {
+      "text": "the output Logics",
+      "source_chunks": [
+        "v27_c032",
+        "v27_c033"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM Training Stage 2",
+      "description": "Stage two of building an LLM focuses on training or pre-training a large language model. This stage involves collecting data, making predictions using a pre-built LLM, and measuring the loss based on actual data. It includes calculating training and validation losses, splitting data into training and validation sets, and understanding how to construct input-output pairs for auto-regressive models.",
+      "source_chunks": [
+        "v27_c001",
+        "v27_c002"
+      ]
+    },
+    {
+      "name": "Input-Output Pair Construction for LLMs",
+      "description": "Unlike other machine learning problems, input-output pairs for LLMs are constructed from the text itself because they are auto-regressive models. This involves defining a context size and a stride to create sequences where the output is the input shifted by one token. The process involves chunking data into input and output pairs using a data loader.",
+      "source_chunks": [
+        "v27_c005",
+        "v27_c006",
+        "v27_c007",
+        "v27_c008",
+        "v27_c009",
+        "v27_c010",
+        "v27_c011"
+      ]
+    },
+    {
+      "name": "Transformer Block in GPT Architecture",
+      "description": "The Transformer block is the main engine of the GPT architecture. Within this block, multi-head attention is used to transform input embedding vectors into context vectors. Context vectors are richer than input embeddings as they encode semantic meaning and also information about how a token relates to other tokens in the sequence, including the attention paid to other tokens.",
+      "source_chunks": [
+        "v27_c012",
+        "v27_c013",
+        "v27_c014"
+      ]
+    },
+    {
+      "name": "Logits to Probabilities Conversion",
+      "description": "After obtaining the logits tensor from the GPT architecture, it needs to be converted into a probability tensor. This is done to ensure that the probabilities for each token add up to one. The highest probability value for each token indicates the model's prediction.",
+      "source_chunks": [
+        "v27_c015"
+      ]
+    },
+    {
+      "name": "Cross-Entropy Loss Calculation",
+      "description": "The cross-entropy loss is used to measure the difference between the LLM's predicted probabilities and the actual target values. It involves taking the logarithm of the probabilities corresponding to the target token indices, summing these log values, and then taking the negative of the mean. The goal of training is to minimize this loss.",
+      "source_chunks": [
+        "v27_c016",
+        "v27_c017",
+        "v27_c018",
+        "v27_c019",
+        "v27_c020"
+      ]
+    },
+    {
+      "name": "Batch Processing for Loss Calculation",
+      "description": "When processing inputs in batches, the logits tensors from each input in the batch are first flattened and merged. Then, softmax is applied to convert them into probabilities. The target tokens for all inputs in the batch are also stacked. Finally, the cross-entropy loss is calculated for each input in the batch, and these losses are summed to get the total batch loss.",
+      "source_chunks": [
+        "v27_c018",
+        "v27_c019",
+        "v27_c020"
+      ]
+    },
+    {
+      "name": "Data Loader Processing",
+      "description": "The data loader processes the input into batches, where each row corresponds to one batch. For example, a batch can have two inputs, each with 256 tokens (X1, X2), and corresponding outputs (Y1, Y2) shifted by one. The data loader loops over the entire dataset, creating input-output pairs based on a specified context length and stride.",
+      "source_chunks": [
+        "v27_c021",
+        "v27_c022",
+        "v27_c025"
+      ]
+    },
+    {
+      "name": "Dataset Splitting",
+      "description": "The dataset is divided into training and validation sets. A common split is 90% for training and 10% for validation. Data loaders are then created for both the training and validation datasets.",
+      "source_chunks": [
+        "v27_c025",
+        "v27_c028"
+      ]
+    },
+    {
+      "name": "Batch Size and Context Length",
+      "description": "A batch size of two is used for training to reduce computational resource demand, especially with smaller datasets. The context length is set to 256 tokens, meaning the model looks at 256 tokens at a time. The stride is often set equal to the context size to ensure no data is lost and there's no overlap between consecutive inputs.",
+      "source_chunks": [
+        "v27_c028",
+        "v27_c029",
+        "v27_c030"
+      ]
+    },
+    {
+      "name": "Loss Calculation",
+      "description": "The loss is calculated using the cross-entropy function. This involves flattening the logits and target batches, applying softmax to the logits, indexing with target indices, and then calculating the negative log likelihood. The `nn.functional.cross_entropy` function in PyTorch can perform these steps in one line.",
+      "source_chunks": [
+        "v27_c033",
+        "v27_c034",
+        "v27_c035"
+      ]
+    },
+    {
+      "name": "Aggregate Loss Calculation",
+      "description": "To calculate the overall loss for the dataset, the loss is computed for each batch and then aggregated. The total loss is divided by the number of batches to get the average cross-entropy loss per batch. This process is applied to both the training and validation data loaders.",
+      "source_chunks": [
+        "v27_c035",
+        "v27_c036",
+        "v27_c037"
+      ]
+    },
+    {
+      "name": "LLM Model Architecture",
+      "description": "The GPT model class implements the LLM architecture, taking inputs and returning a logits tensor. This involves token embeddings, positional embeddings, dropout, Transformer blocks with multi-head attention, layer normalization, and an output neural network. The model is configured with parameters like vocabulary size, context length, embedding dimension, number of attention heads, and number of Transformer blocks.",
+      "source_chunks": [
+        "v27_c032",
+        "v27_c033"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "import tick\ntoken as tokenizer\n\n# ...\n\ntokenizer = tick.token.tiktoken.encoding_for_model(\"gpt2\")\nencoded_text = tokenizer.encode(text_data)\n",
+      "language": "python",
+      "complete": true,
+      "description": "Importing the tick token library and defining a tokenizer for a GPT-2 model to encode text data.",
+      "source_chunks": [
+        "v27_c024"
+      ]
+    },
+    {
+      "code": "class GPTDatasetV1(Dataset):\n    def __init__(self, input_data, target_data, max_length, stride):\n        self.input_data = input_data\n        self.target_data = target_data\n        self.max_length = max_length\n        self.stride = stride\n        # ... (rest of the class implementation)\n\n# ...\n\ninput_output_data_set = GPTDatasetV1(input_tensor, target_tensor, max_length=max_length, stride=stride)\n",
+      "language": "python",
+      "complete": false,
+      "description": "Implementation of a custom dataset class (GPTDatasetV1) to create input and target chunks based on context length and stride, and then creating an instance of this dataset.",
+      "source_chunks": [
+        "v27_c025"
+      ]
+    },
+    {
+      "code": "from torch.utils.data import DataLoader\n\n# ...\n\ndata_loader = DataLoader(input_output_data_set, batch_size=batch_size, shuffle=True, drop_last=True)\n",
+      "language": "python",
+      "complete": true,
+      "description": "Creating a DataLoader instance from a dataset, specifying batch size, shuffle, and drop_last parameters.",
+      "source_chunks": [
+        "v27_c026"
+      ]
+    },
+    {
+      "code": "import torch.nn.functional as F\n\n# ...\n\nloss = F.cross_entropy(flattened_logits, flattened_target_batch)\n",
+      "language": "python",
+      "complete": true,
+      "description": "Calculating the cross-entropy loss using PyTorch's functional API, which applies softmax, indexing, and negative log likelihood.",
+      "source_chunks": [
+        "v27_c034"
+      ]
+    },
+    {
+      "code": "def calculate_loss_batch(model, batch_input, batch_target, device):\n    # ... (flatten logits and targets)\n    logits = model(batch_input)\n    flattened_logits = logits.view(-1, logits.size(-1))\n    flattened_target_batch = batch_target.view(-1)\n    loss = F.cross_entropy(flattened_logits, flattened_target_batch)\n    return loss\n\ndef calculate_loss_loader(data_loader, model, device, num_batches=None):\n    total_loss = 0\n    if num_batches is None:\n        num_batches = len(data_loader)\n    # ... (loop through batches and aggregate loss)\n    return total_loss / num_batches\n",
+      "language": "python",
+      "complete": false,
+      "description": "Functions to calculate loss for a single batch and to aggregate loss over an entire data loader.",
+      "source_chunks": [
+        "v27_c035",
+        "v27_c036"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Stage two of building an LLM focuses on training or pre-training the model.",
+      "source_chunks": [
+        "v27_c001"
+      ]
+    },
+    {
+      "point": "The previous lecture covered data preparation, attention mechanisms, LLM architecture, and calculating cross-entropy loss for simple examples.",
+      "source_chunks": [
+        "v27_c001"
+      ]
+    },
+    {
+      "point": "This lecture will involve collecting data from a storybook, making predictions with a pre-built LLM, and measuring the loss.",
+      "source_chunks": [
+        "v27_c001"
+      ]
+    },
+    {
+      "point": "The current lecture will calculate training and validation losses on an entire dataset, splitting it into training and validation sets.",
+      "source_chunks": [
+        "v27_c002"
+      ]
+    },
+    {
+      "point": "After this lecture, users will be able to perform a forward pass of an LLM on any dataset and get the loss, but not train the parameters.",
+      "source_chunks": [
+        "v27_c002"
+      ]
+    },
+    {
+      "point": "The next lecture will cover the LLM training function and backpropagation.",
+      "source_chunks": [
+        "v27_c003"
+      ]
+    },
+    {
+      "point": "The dataset used for demonstration is 'The Verdict' by Edith Wharton, published in 1906, containing 20,000 characters.",
+      "source_chunks": [
+        "v27_c003"
+      ]
+    },
+    {
+      "point": "The dataset will be converted into tokens using Byte Pair Encoding (BPE), resulting in approximately 5,000 tokens.",
+      "source_chunks": [
+        "v27_c003",
+        "v27_c004"
+      ]
+    },
+    {
+      "point": "The dataset is split into training (90%) and validation (10%) sets to evaluate the model on unseen data.",
+      "source_chunks": [
+        "v27_c004",
+        "v27_c005"
+      ]
+    },
+    {
+      "point": "Input-output pairs for LLMs are constructed from the text itself, unlike other ML problems where labels are explicit.",
+      "source_chunks": [
+        "v27_c005"
+      ]
+    },
+    {
+      "point": "A context size of 4 tokens is used to create input-output pairs, where the output is the input shifted by one token.",
+      "source_chunks": [
+        "v27_c006"
+      ]
+    },
+    {
+      "point": "Each input-output pair involves multiple prediction tasks, where the model predicts the next token based on the preceding ones.",
+      "source_chunks": [
+        "v27_c007"
+      ]
+    },
+    {
+      "point": "A stride equal to the context size (4) is used to create subsequent input sequences, ensuring no overlap and no skipped tokens.",
+      "source_chunks": [
+        "v27_c008",
+        "v27_c009"
+      ]
+    },
+    {
+      "point": "The output is simply the input sequence shifted by one token.",
+      "source_chunks": [
+        "v27_c009",
+        "v27_c010"
+      ]
+    },
+    {
+      "point": "The loss is calculated between the LLM's output and the target (actual) values.",
+      "source_chunks": [
+        "v27_c010"
+      ]
+    },
+    {
+      "point": "Input and target pairs are created for both training and validation data to calculate training and validation losses.",
+      "source_chunks": [
+        "v27_c011"
+      ]
+    },
+    {
+      "point": "The LLM architecture (GPT) processes the input through tokenization, embeddings, positional embeddings, dropout, and Transformer blocks.",
+      "source_chunks": [
+        "v27_c012",
+        "v27_c013"
+      ]
+    },
+    {
+      "point": "The Transformer block uses multi-head attention to convert input embeddings into context vectors, capturing relationships between tokens.",
+      "source_chunks": [
+        "v27_c013",
+        "v27_c014"
+      ]
+    },
+    {
+      "point": "The output of the GPT model architecture is a logits tensor, with dimensions equal to the vocabulary size for each token.",
+      "source_chunks": [
+        "v27_c014"
+      ]
+    },
+    {
+      "point": "Logits are converted to probabilities using softmax, ensuring probabilities sum to one.",
+      "source_chunks": [
+        "v27_c015"
+      ]
+    },
+    {
+      "point": "The model predicts output tokens by selecting the token with the highest probability for each position.",
+      "source_chunks": [
+        "v27_c015"
+      ]
+    },
+    {
+      "point": "The cross-entropy loss is calculated by comparing the predicted probabilities with the target token indices.",
+      "source_chunks": [
+        "v27_c016",
+        "v27_c017"
+      ]
+    },
+    {
+      "point": "The goal of training is to minimize the negative log likelihood (cross-entropy loss).",
+      "source_chunks": [
+        "v27_c017",
+        "v27_c018"
+      ]
+    },
+    {
+      "point": "This lecture focuses on observing the starting point of the loss, while subsequent lectures will cover training to minimize it.",
+      "source_chunks": [
+        "v27_c018"
+      ]
+    },
+    {
+      "point": "Loss calculation for batches involves processing multiple inputs together, flattening logits, applying softmax, and then calculating the cumulative loss.",
+      "source_chunks": [
+        "v27_c019",
+        "v27_c020"
+      ]
+    },
+    {
+      "point": "The training data loader processes input into batches, where each row represents a batch. For instance, a batch can contain two inputs, each with 256 tokens, and corresponding outputs shifted by one.",
+      "source_chunks": [
+        "v27_c021"
+      ]
+    },
+    {
+      "point": "The context size is set to 256 tokens, and the stride determines how many steps are left before creating the next input.",
+      "source_chunks": [
+        "v27_c022",
+        "v27_c025"
+      ]
+    },
+    {
+      "point": "Training an LLM like Llama 7 billion requires significant resources: 84320 GPU hours, 2 trillion tokens, and an estimated cost of $700,000.",
+      "source_chunks": [
+        "v27_c023"
+      ]
+    },
+    {
+      "point": "The text data is encoded using a Byte Pair Encoder tokenizer from the `ticktoken` library, resulting in 5145 tokens for the given dataset.",
+      "source_chunks": [
+        "v27_c024"
+      ]
+    },
+    {
+      "point": "The dataset is divided into training (90%) and validation (10%) sets. A data loader is created for each, specifying parameters like batch size, context length (max_length), and stride.",
+      "source_chunks": [
+        "v27_c025",
+        "v27_c028"
+      ]
+    },
+    {
+      "point": "The `DataLoader` in PyTorch is used for efficient batch processing. Parameters like `shuffle` and `drop_last` can be configured.",
+      "source_chunks": [
+        "v27_c026",
+        "v27_c027"
+      ]
+    },
+    {
+      "point": "The context length is set to 256, meaning the model considers 256 tokens at a time. The stride is often set equal to the context size to avoid data loss and overlap.",
+      "source_chunks": [
+        "v27_c027",
+        "v27_c028"
+      ]
+    },
+    {
+      "point": "A small batch size (e.g., 2) is used to reduce computational demands, especially with smaller datasets. For comparison, Llama 2 7 billion was trained with a batch size of 1024.",
+      "source_chunks": [
+        "v27_c029",
+        "v27_c030"
+      ]
+    },
+    {
+      "point": "The GPT model class takes inputs and returns a logits tensor, which then needs to be converted to probabilities using softmax.",
+      "source_chunks": [
+        "v27_c032"
+      ]
+    },
+    {
+      "point": "The cross-entropy loss is calculated efficiently using `nn.functional.cross_entropy`, which handles softmax, indexing, and negative log likelihood in one step.",
+      "source_chunks": [
+        "v27_c034",
+        "v27_c035"
+      ]
+    },
+    {
+      "point": "The loss is calculated for all batches by aggregating the loss from each batch and dividing by the total number of batches to get an average loss.",
+      "source_chunks": [
+        "v27_c036"
+      ]
+    },
+    {
+      "point": "The training and validation loss can be calculated by calling the `calculate_loss_loader` function with the respective data loaders, the model, and the device.",
+      "source_chunks": [
+        "v27_c037",
+        "v27_c038"
+      ]
+    },
+    {
+      "point": "The code developed is generalizable and can be used with custom datasets by modifying the context size and data source.",
+      "source_chunks": [
+        "v27_c039"
+      ]
+    },
+    {
+      "point": "The LLM model was developed from scratch without using libraries like LangChain, relying on basic building blocks.",
+      "source_chunks": [
+        "v27_c040"
+      ]
+    }
+  ],
+  "video_id": "zuj_NJNouAA",
+  "extracted_at": "2026-04-18T13:01:51.498297",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 40
+}

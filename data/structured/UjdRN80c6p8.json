@@ -1,0 +1,459 @@
+{
+  "video_id": "UjdRN80c6p8",
+  "definitions": {
+    "context vector": {
+      "text": "the context Vector can be thought of as an enriched input embedding Vector",
+      "source_chunks": [
+        "v15_c005"
+      ]
+    },
+    "attention weights": {
+      "text": "attention weights sum up to one",
+      "source_chunks": [
+        "v15_c002"
+      ]
+    },
+    "scaled dot product attention": {
+      "text": "The self-attention mechanism is also called as scaled do product attention",
+      "source_chunks": [
+        "v15_c004"
+      ]
+    },
+    "query": {
+      "text": "it's analogous to search query in a database so it represents the current token the model is focusing on",
+      "source_chunks": [
+        "v15_c052"
+      ]
+    },
+    "key": {
+      "text": "each item in the input sequence has a key so keys are used to match with the query",
+      "source_chunks": [
+        "v15_c052"
+      ]
+    },
+    "value": {
+      "text": "value represents the actual content or representation of the input items themselves",
+      "source_chunks": [
+        "v15_c053"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Self-Attention Mechanism",
+      "description": "implementing a self-attention mechanism with trainable weights",
+      "source_chunks": [
+        "v15_c001"
+      ]
+    },
+    {
+      "name": "Attention Scores",
+      "description": "quantifies how much importance should be given to each word when we look at the query which is Journey",
+      "source_chunks": [
+        "v15_c002"
+      ]
+    },
+    {
+      "name": "Attention Weights",
+      "description": "attention weights sum up to one",
+      "source_chunks": [
+        "v15_c002"
+      ]
+    },
+    {
+      "name": "Context Vectors",
+      "description": "context vectors are essentially the weighted sum of the attention weights and the input vectors",
+      "source_chunks": [
+        "v15_c003"
+      ]
+    },
+    {
+      "name": "Trainable Weights",
+      "description": "Today we are going to look at a more real life situation which is actually implemented and we are going to consider trainable weights",
+      "source_chunks": [
+        "v15_c004"
+      ]
+    },
+    {
+      "name": "Query, Key, Value",
+      "description": "at the heart of this trainable weight matrices are three terminologies query key and value",
+      "source_chunks": [
+        "v15_c006"
+      ]
+    },
+    {
+      "name": "Projection of Inputs",
+      "description": "what these matrices do is actually they project the inputs into a different dimension space",
+      "source_chunks": [
+        "v15_c008"
+      ]
+    },
+    {
+      "name": "Scaled Dot Product Attention",
+      "description": "The self-attention mechanism is also called as scaled do product attention",
+      "source_chunks": [
+        "v15_c004"
+      ]
+    },
+    {
+      "name": "Attention Scores Calculation",
+      "description": "we are going to find the attention score between the query and the key",
+      "source_chunks": [
+        "v15_c018"
+      ]
+    },
+    {
+      "name": "Scaling by Square Root of Dimension",
+      "description": "before implementing softmax what is done is that all of these values are taken and they are scaled by something which is called as square root of the keys Dimension",
+      "source_chunks": [
+        "v15_c026"
+      ]
+    },
+    {
+      "name": "Softmax Function",
+      "description": "softmax just make sure that all of these quantities sum up to one and they lie between zero and one and they are positive",
+      "source_chunks": [
+        "v15_c026"
+      ]
+    },
+    {
+      "name": "Variance in Dot Product",
+      "description": "the dot product of Q and K increases the variance because multiplying two random numbers increase the variance",
+      "source_chunks": [
+        "v15_c032"
+      ]
+    },
+    {
+      "name": "Context Vector Calculation",
+      "description": "the context text Vector is now found out is that we have the attention weights right so we just so for the first input embedding we multiply the value Vector with the first attention weight we multiply the second value Vector with the second attention weight similarly we multiply the last value Vector with the last attention weight and we are going to add all of these together and this is going to give us the final context Vector",
+      "source_chunks": [
+        "v15_c036"
+      ]
+    },
+    {
+      "name": "Self-Attention Class Implementation",
+      "description": "we'll Implement a self attention python class and what this class will do is that it will essentially have a forward method this forward method will compute the keys queries values it will compute the attention scores attention weights and the context vectors all in a very short piece of code",
+      "source_chunks": [
+        "v15_c042"
+      ]
+    },
+    {
+      "name": "NN.Module",
+      "description": "nn. module which is a fundamental building block of P torch models and that provides necessary functionalities for model layer creation and management",
+      "source_chunks": [
+        "v15_c045"
+      ]
+    },
+    {
+      "name": "NN.Linear Layer",
+      "description": "utilizing the NN do linear layers of PyTorch which effectively perform matrix multiplication when bias units are disabled",
+      "source_chunks": [
+        "v15_c048"
+      ]
+    },
+    {
+      "name": "Query, Key, Value Analogy",
+      "description": "the simplest way to think of query is that it's analogous to search query in a database so it represents the current token the model is focusing on",
+      "source_chunks": [
+        "v15_c052"
+      ]
+    },
+    {
+      "name": "Causal Attention",
+      "description": "we'll modify the self-attention mechanism so that we prevent the model from accessing future information in the sequence",
+      "source_chunks": [
+        "v15_c053"
+      ]
+    },
+    {
+      "name": "Multi-Head Attention",
+      "description": "splitting the attention mechanism into multiple heads",
+      "source_chunks": [
+        "v15_c053"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "tor.nn.parameter",
+      "language": "python",
+      "complete": true,
+      "description": "used to define a tensor that is to be considered a module parameter",
+      "source_chunks": [
+        "v15_c013"
+      ]
+    },
+    {
+      "code": "inputs * WQ",
+      "language": "python",
+      "complete": false,
+      "description": "multiplies the input matrix with the query weight matrix to get the queries matrix",
+      "source_chunks": [
+        "v15_c009"
+      ]
+    },
+    {
+      "code": "queries * keys.T",
+      "language": "python",
+      "complete": false,
+      "description": "calculates the attention scores by multiplying the queries matrix with the transpose of the keys matrix",
+      "source_chunks": [
+        "v15_c022",
+        "v15_c024",
+        "v15_c042",
+        "v15_c044"
+      ]
+    },
+    {
+      "code": "attention_scores / torch.sqrt(keys.shape[-1])",
+      "language": "python",
+      "complete": false,
+      "description": "scales the attention scores by dividing them by the square root of the keys dimension",
+      "source_chunks": [
+        "v15_c028",
+        "v15_c045"
+      ]
+    },
+    {
+      "code": "softmax(dim=-1)",
+      "language": "python",
+      "complete": false,
+      "description": "applies the softmax function across the columns to normalize the attention scores into attention weights",
+      "source_chunks": [
+        "v15_c028",
+        "v15_c045"
+      ]
+    },
+    {
+      "code": "attention_weights * values",
+      "language": "python",
+      "complete": false,
+      "description": "calculates the context vectors by multiplying the attention weights matrix with the values matrix",
+      "source_chunks": [
+        "v15_c041",
+        "v15_c045",
+        "v15_c051"
+      ]
+    },
+    {
+      "code": "class SelfAttentionVersionOne(nn.Module):",
+      "language": "python",
+      "complete": true,
+      "description": "Defines a PyTorch module for self-attention.",
+      "source_chunks": [
+        "v15_c043"
+      ]
+    },
+    {
+      "code": "class SelfAttentionVersionTwo(nn.Module):",
+      "language": "python",
+      "complete": true,
+      "description": "An improved version of the self-attention module using nn.Linear layers.",
+      "source_chunks": [
+        "v15_c049"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "In the previous lecture, a self-attention mechanism without trainable weights was implemented.",
+      "source_chunks": [
+        "v15_c001"
+      ]
+    },
+    {
+      "point": "The self-attention mechanism is also called scaled dot product attention.",
+      "source_chunks": [
+        "v15_c004"
+      ]
+    },
+    {
+      "point": "The objective of today's lecture is to compute the context vector for every given input token.",
+      "source_chunks": [
+        "v15_c005"
+      ]
+    },
+    {
+      "point": "Context vectors are enriched input embedding vectors that contain information about how a word relates to other words.",
+      "source_chunks": [
+        "v15_c006"
+      ]
+    },
+    {
+      "point": "Trainable weight matrices (for query, key, and value) are introduced to produce good context vectors.",
+      "source_chunks": [
+        "v15_c006"
+      ]
+    },
+    {
+      "point": "The first step is to convert input embeddings into key, query, and value vectors using weight matrices.",
+      "source_chunks": [
+        "v15_c007"
+      ]
+    },
+    {
+      "point": "Multiplying the input matrix with the query weight matrix results in the queries matrix.",
+      "source_chunks": [
+        "v15_c009"
+      ]
+    },
+    {
+      "point": "The transformation using weight matrices projects inputs into a different dimension space.",
+      "source_chunks": [
+        "v15_c008"
+      ]
+    },
+    {
+      "point": "After obtaining queries, keys, and values, input embeddings are no longer directly used.",
+      "source_chunks": [
+        "v15_c010"
+      ]
+    },
+    {
+      "point": "The dimensions of the weight matrices (WQ, WK, WV) are D_in x D_out, where D_in matches the input vector dimension.",
+      "source_chunks": [
+        "v15_c012"
+      ]
+    },
+    {
+      "point": "The requires_grad attribute is set to False initially but will be set to True later for training.",
+      "source_chunks": [
+        "v15_c013"
+      ]
+    },
+    {
+      "point": "Attention scores are computed by taking the dot product between a query and all other keys.",
+      "source_chunks": [
+        "v15_c018",
+        "v15_c019"
+      ]
+    },
+    {
+      "point": "The attention score matrix is obtained by multiplying the queries matrix with the transpose of the keys matrix.",
+      "source_chunks": [
+        "v15_c024"
+      ]
+    },
+    {
+      "point": "Normalization is necessary because attention scores do not sum up to one, making them uninterpretable.",
+      "source_chunks": [
+        "v15_c025"
+      ]
+    },
+    {
+      "point": "Normalization serves two purposes: interpretability and aiding backpropagation.",
+      "source_chunks": [
+        "v15_c025"
+      ]
+    },
+    {
+      "point": "Before applying softmax, attention scores are scaled by the square root of the keys' dimension (sqrt(D_k)).",
+      "source_chunks": [
+        "v15_c026"
+      ]
+    },
+    {
+      "point": "Scaling by sqrt(D_k) is a reason why it's called scaled dot product attention.",
+      "source_chunks": [
+        "v15_c027"
+      ]
+    },
+    {
+      "point": "The softmax function ensures that attention weights sum up to one and lie between zero and one.",
+      "source_chunks": [
+        "v15_c027"
+      ]
+    },
+    {
+      "point": "Scaling by sqrt(D_k) stabilizes learning by preventing the softmax output from becoming too 'peaky'.",
+      "source_chunks": [
+        "v15_c030",
+        "v15_c031"
+      ]
+    },
+    {
+      "point": "Dividing by the square root of the dimension keeps the variance of the dot product close to one.",
+      "source_chunks": [
+        "v15_c032",
+        "v15_c034"
+      ]
+    },
+    {
+      "point": "The context vector is computed by taking a weighted sum of the value vectors, using the attention weights.",
+      "source_chunks": [
+        "v15_c036",
+        "v15_c037"
+      ]
+    },
+    {
+      "point": "The context vector is an enriched vector containing the semantic meaning of a token plus how other words attend to it.",
+      "source_chunks": [
+        "v15_c039"
+      ]
+    },
+    {
+      "point": "The context vector matrix is the product of the attention weights matrix and the values matrix.",
+      "source_chunks": [
+        "v15_c040",
+        "v15_c041"
+      ]
+    },
+    {
+      "point": "The self-attention process involves four main steps: QKV generation, attention scores, attention weights, and context vectors.",
+      "source_chunks": [
+        "v15_c043"
+      ]
+    },
+    {
+      "point": "The `nn.Module` is a fundamental building block in PyTorch for creating model layers.",
+      "source_chunks": [
+        "v15_c045"
+      ]
+    },
+    {
+      "point": "Using `nn.Linear` layers with bias disabled is a common practice for initializing weight matrices in self-attention.",
+      "source_chunks": [
+        "v15_c048"
+      ]
+    },
+    {
+      "point": "The `nn.Linear` layer has a more optimized weight initialization scheme compared to `nn.Parameter`.",
+      "source_chunks": [
+        "v15_c049"
+      ]
+    },
+    {
+      "point": "The query is analogous to a search query, representing the current token the model is focusing on.",
+      "source_chunks": [
+        "v15_c052"
+      ]
+    },
+    {
+      "point": "Keys are items in the input sequence used to match with the query.",
+      "source_chunks": [
+        "v15_c052"
+      ]
+    },
+    {
+      "point": "Values represent the actual content or representation of the input items.",
+      "source_chunks": [
+        "v15_c053"
+      ]
+    },
+    {
+      "point": "Causal attention prevents the model from accessing future information in the sequence.",
+      "source_chunks": [
+        "v15_c053"
+      ]
+    },
+    {
+      "point": "Multi-head attention splits the attention mechanism into multiple heads.",
+      "source_chunks": [
+        "v15_c053"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:24:18.755863",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 54
+}

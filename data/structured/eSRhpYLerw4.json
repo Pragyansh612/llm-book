@@ -1,0 +1,737 @@
+{
+  "video_id": "eSRhpYLerw4",
+  "definitions": {
+    "vector embedding": {
+      "text": "a vector representation which is also called as a vector embedding",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    "context Vector": {
+      "text": "an enriched embedding Vector because it contains much more information it not only contains the semantic meaning which is the embedding Vector also contains but it also contains information about how that given word relates to other words in the sentence",
+      "source_chunks": [
+        "v14_c004"
+      ]
+    },
+    "attention scores": {
+      "text": "intermediate values W which are also referred to as the attention scores",
+      "source_chunks": [
+        "v14_c010"
+      ]
+    },
+    "attention weights": {
+      "text": "normalized attention scores",
+      "source_chunks": [
+        "v14_c021"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "simplified self-attention mechanism without trainable weights",
+      "description": "a simplified self attention mechanism without any trainable weights just to introduce the broad idea",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "name": "self-attention with trainable weights",
+      "description": "self-attention with trainable weights the way it's done in modern LLMs including GPT",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "name": "causal attention",
+      "description": "causal attention",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "name": "multi-head attention",
+      "description": "multi-head attention",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "name": "tokenization",
+      "description": "we'll take this sentence we'll convert it into individual tokens GPT uses the bite pair encoder which is a subw tokenizer so it will convert these tokens and then then we'll have token IDs for each of these tokens",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "name": "vector embeddings and semantic meaning",
+      "description": "these vectors are not just normal vectors they capture the semantic meaning of each word so Words which are semantically related to each other like let's say cat and puppy cat and kitten dog and puppy will be closer to each other",
+      "source_chunks": [
+        "v14_c003"
+      ]
+    },
+    {
+      "name": "limitations of embedding vectors",
+      "description": "the vector embedding does not contain any information about how this word Journey relates to other words in the sentence how much is the relative importance between your and journey starts and journey with and journey one and journey and step with respect to Journey the embedding Vector does not contain any of this information",
+      "source_chunks": [
+        "v14_c003"
+      ]
+    },
+    {
+      "name": "goal of attention mechanism",
+      "description": "the whole goal of the attention mechanism is to take the embedding Vector for uh take the vector embedding for Journey let's say and then transform it into another Vector which is called as the context Vector",
+      "source_chunks": [
+        "v14_c004"
+      ]
+    },
+    {
+      "name": "contextual information in LLMs",
+      "description": "this contextual information really helps a lot in predicting the next word in large language model tasks",
+      "source_chunks": [
+        "v14_c004"
+      ]
+    },
+    {
+      "name": "generating context vectors",
+      "description": "one such context Vector will be generated from each of the embedding vectors",
+      "source_chunks": [
+        "v14_c004"
+      ]
+    },
+    {
+      "name": "attention weights and context vector computation",
+      "description": "based on these attention weights we will finally derive the context Vector which is denoted by Zed",
+      "source_chunks": [
+        "v14_c006"
+      ]
+    },
+    {
+      "name": "query in attention",
+      "description": "the element or the token which we are looking at right now it's also called as the query",
+      "source_chunks": [
+        "v14_c009"
+      ]
+    },
+    {
+      "name": "attention scores calculation",
+      "description": "the first task the first step of implementing this task is to compute the intermediate values W which are also referred to as the attention scores",
+      "source_chunks": [
+        "v14_c010"
+      ]
+    },
+    {
+      "name": "quantifying attention importance",
+      "description": "what we have to quantify basically is that how much importance should be paid to each of these other words or how much attention should be paid to each of the input word for the query journey and this is Quantified by a mathematical metric which is called as the attention score",
+      "source_chunks": [
+        "v14_c011"
+      ]
+    },
+    {
+      "name": "dot product for vector alignment",
+      "description": "the dot product between the vectors this this is an awesome idea because Let Me Now go to Google and type dot product formula if you see the dot product formula it basically the if you take the dot product of the two vectors it's the product of the magnitude of the vectors multiplied by the cosine of the angle between them",
+      "source_chunks": [
+        "v14_c014"
+      ]
+    },
+    {
+      "name": "dot product and vector alignment",
+      "description": "if the two vectors are aligned with each other that means the angle between them is zero and if the angle between them is zero cost of 0 will be one so the dot product will be maximum whereas if the two vectors are not all aligned with each other that means they are perpendicular to each other the angle between the two vectors is now equal to 90\u00b0 and COS of 90 is equal to 0 so there is no similarity between these vectors and the dot product is zero so higher the dot product more aligned the vectors are lower the dot product the vectors are not aligned",
+      "source_chunks": [
+        "v14_c014"
+      ]
+    },
+    {
+      "name": "dot product for attention scores",
+      "description": "what if I use the dot product to find the attention scores",
+      "source_chunks": [
+        "v14_c014"
+      ]
+    },
+    {
+      "name": "dot product and similarity",
+      "description": "the dot product essentially quantifies how much two vectors are aligned if two vectors are aligned their dot product is higher so more attention should be paid to this pair of vectors so their attention score will be higher",
+      "source_chunks": [
+        "v14_c015"
+      ]
+    },
+    {
+      "name": "dot product in self-attention",
+      "description": "in the context of self attention mechanisms dot product determines the extent to which elements of a sequence attend to one another this is just a fancy way of saying how different elements of the sequence are more Alik with each other",
+      "source_chunks": [
+        "v14_c015"
+      ]
+    },
+    {
+      "name": "attention scores and similarity",
+      "description": "higher the dot product higher is the similarity between the two elements or the two vectors and higher is the attention score",
+      "source_chunks": [
+        "v14_c016"
+      ]
+    },
+    {
+      "name": "normalization of attention scores",
+      "description": "the main goal behind the normalization is to obtain attention weights that sum up to one",
+      "source_chunks": [
+        "v14_c019"
+      ]
+    },
+    {
+      "name": "interpretability of attention weights",
+      "description": "when I look at the attention scores I want to be able to make statements like okay give 50% attention to starts give uh 20% attention to step and give only 5% ATT attention to the vector one",
+      "source_chunks": [
+        "v14_c019"
+      ]
+    },
+    {
+      "name": "normalization for training stability",
+      "description": "generally it's good if things are between zero and one so if the summation of the attention weights is between zero and one it helps in the training we are going to do back propagation later so we need stability during the training procedure",
+      "source_chunks": [
+        "v14_c020"
+      ]
+    },
+    {
+      "name": "summation-based normalization",
+      "description": "the simplest way to normalize this is to just sum up these weights and then divide every single element by the sum",
+      "source_chunks": [
+        "v14_c020"
+      ]
+    },
+    {
+      "name": "attention scores vs attention weights",
+      "description": "both attention scores and attention weights represent the same thing intuitively they mean the same the only difference is that all the attention weights sum up to one whereas that's not the case for attention scores",
+      "source_chunks": [
+        "v14_c021"
+      ]
+    },
+    {
+      "name": "softmax function",
+      "description": "when we consider normalization especially in the machine learning context it's actually more common and advisable to use the softmax function for normalization",
+      "source_chunks": [
+        "v14_c021"
+      ]
+    },
+    {
+      "name": "softmax normalization for extreme values",
+      "description": "ideally the normalization scheme should be such that when we normalize the small values should be close to zero in such a case and the extremely large values should be close to one",
+      "source_chunks": [
+        "v14_c024"
+      ]
+    },
+    {
+      "name": "softmax calculation",
+      "description": "we take the exponent of every element and then we divide by the summation of the exponents",
+      "source_chunks": [
+        "v14_c024"
+      ]
+    },
+    {
+      "name": "PyTorch softmax implementation",
+      "description": "instead of doing e to x divided by the summation it actually subtracts the maximum value from each of the values before doing the exponential operation",
+      "source_chunks": [
+        "v14_c025"
+      ]
+    },
+    {
+      "name": "numerical stability in softmax",
+      "description": "to avoid void numerical instability when dealing with very large values or very small values if you have very large values as in the input or very small values It generally leads to numerical instability and leads to errors which are called overflow errors",
+      "source_chunks": [
+        "v14_c026"
+      ]
+    },
+    {
+      "name": "naive softmax implementation",
+      "description": "taking the exponent of each attention score and dividing by the summation of the exponent",
+      "source_chunks": [
+        "v14_c026"
+      ]
+    },
+    {
+      "name": "softmax dimension parameter",
+      "description": "the dim parameter in functions like like tor.softmax specifies the dimension of the input function input tensor along which the function will be computed",
+      "source_chunks": [
+        "v14_c042"
+      ]
+    },
+    {
+      "name": "attention weight matrix",
+      "description": "the Matrix which you're seeing on the screen right now is called as the attention weight Matrix",
+      "source_chunks": [
+        "v14_c036"
+      ]
+    },
+    {
+      "name": "context vector calculation via matrix multiplication",
+      "description": "multiplying the attention weights with the inputs",
+      "source_chunks": [
+        "v14_c045"
+      ]
+    },
+    {
+      "name": "context vector matrix",
+      "description": "the final context Vector Matrix will be a 6x3 matrix because every row of this will be a context Vector",
+      "source_chunks": [
+        "v14_c046"
+      ]
+    },
+    {
+      "name": "limitations of dot product for attention",
+      "description": "the only reason why we are giving more attention to starts is because because it semantically matches with journey because we are only getting the attention scores and attention weight from the dot product however that is not correct right because two vectors might not be semantically aligned but maybe they are more important in the context of the current sentence",
+      "source_chunks": [
+        "v14_c051"
+      ]
+    },
+    {
+      "name": "trainable weights for context capture",
+      "description": "apart from the meaning you also need to capture the information of the context right what is happening in the current sentence and without trainable weights it's not going to happen",
+      "source_chunks": [
+        "v14_c052"
+      ]
+    },
+    {
+      "name": "trainable weights and context",
+      "description": "with trainable weights the model can learn that warm should pay more attention to mat even if mat isn't semantically similar to warm in traditional embedding space",
+      "source_chunks": [
+        "v14_c053"
+      ]
+    },
+    {
+      "name": "trainable weights and long-range dependencies",
+      "description": "this is where important the trainable weight allows the model to learn that warm often follows mat in context like this one and that's how it captures long range dependencies",
+      "source_chunks": [
+        "v14_c053"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "inputs = torch.tensor",
+      "language": "python",
+      "complete": false,
+      "description": "initializes the inputs tensor",
+      "source_chunks": [
+        "v14_c007"
+      ]
+    },
+    {
+      "code": "torch.softmax",
+      "language": "python",
+      "complete": false,
+      "description": "PyTorch implementation of softmax",
+      "source_chunks": [
+        "v14_c028"
+      ]
+    },
+    {
+      "code": "torch.softmax(attention_scores, dim=-1)",
+      "language": "python",
+      "complete": true,
+      "description": "applies softmax normalization along the last dimension of the attention score tensor",
+      "source_chunks": [
+        "v14_c042"
+      ]
+    },
+    {
+      "code": "torch.matmul(attention_weights, inputs)",
+      "language": "python",
+      "complete": true,
+      "description": "calculates the context vectors by multiplying the attention weight matrix with the input matrix",
+      "source_chunks": [
+        "v14_c045"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The lecture series will cover the mathematical foundations and a simplified Python implementation of the attention mechanism.",
+      "source_chunks": [
+        "v14_c001"
+      ]
+    },
+    {
+      "point": "The plan is to cover simplified self-attention without trainable weights, then self-attention with trainable weights, causal attention, and multi-head attention.",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "point": "The goal of today's lecture is to implement a simple variant of the self-attention mechanism without any trainable weights.",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "point": "Input sentences are pre-processed into tokens, then token IDs, and finally converted into vector embeddings.",
+      "source_chunks": [
+        "v14_c002"
+      ]
+    },
+    {
+      "point": "Embedding vectors capture the semantic meaning of words, but lack information about relationships between words in a sentence.",
+      "source_chunks": [
+        "v14_c003"
+      ]
+    },
+    {
+      "point": "The attention mechanism transforms an embedding vector into a context vector, which is an enriched embedding containing information about word relationships.",
+      "source_chunks": [
+        "v14_c004"
+      ]
+    },
+    {
+      "point": "The goal of all attention mechanisms (simplified or complex) is to convert embedding vectors into context vectors for LLMs.",
+      "source_chunks": [
+        "v14_c005"
+      ]
+    },
+    {
+      "point": "Attention weights determine the importance of each input token when computing the context vector for a given embedding vector.",
+      "source_chunks": [
+        "v14_c006"
+      ]
+    },
+    {
+      "point": "The context vector is an enriched embedding vector that contains information about how a particular word relates to other words in the sentence.",
+      "source_chunks": [
+        "v14_c007"
+      ]
+    },
+    {
+      "point": "Vector embeddings can be visualized in a 3D space, where semantically related words are closer to each other.",
+      "source_chunks": [
+        "v14_c008"
+      ]
+    },
+    {
+      "point": "For demonstration, a 3D vector space is used, but the concepts extend to higher dimensions.",
+      "source_chunks": [
+        "v14_c007"
+      ]
+    },
+    {
+      "point": "The element being focused on for context vector calculation is called the 'query'.",
+      "source_chunks": [
+        "v14_c009"
+      ]
+    },
+    {
+      "point": "The first step in computing a context vector is to compute intermediate values called attention scores.",
+      "source_chunks": [
+        "v14_c010"
+      ]
+    },
+    {
+      "point": "Attention scores quantify how much importance should be paid to each input word for a given query.",
+      "source_chunks": [
+        "v14_c011"
+      ]
+    },
+    {
+      "point": "The dot product between vectors can quantify their alignment and similarity.",
+      "source_chunks": [
+        "v14_c014"
+      ]
+    },
+    {
+      "point": "Higher dot product indicates more alignment between vectors, suggesting higher attention.",
+      "source_chunks": [
+        "v14_c015"
+      ]
+    },
+    {
+      "point": "Attention scores are calculated by taking the dot product between the query token and every other input token.",
+      "source_chunks": [
+        "v14_c015"
+      ]
+    },
+    {
+      "point": "The dot product in self-attention determines the extent to which elements of a sequence attend to one another.",
+      "source_chunks": [
+        "v14_c015"
+      ]
+    },
+    {
+      "point": "Higher dot product means higher similarity and thus higher attention scores between elements.",
+      "source_chunks": [
+        "v14_c016"
+      ]
+    },
+    {
+      "point": "Attention scores are computed by taking the dot product between the query vector and each input vector.",
+      "source_chunks": [
+        "v14_c016"
+      ]
+    },
+    {
+      "point": "The attention score for a query with itself is the highest due to perfect alignment.",
+      "source_chunks": [
+        "v14_c017"
+      ]
+    },
+    {
+      "point": "Words semantically aligned with the query receive higher attention scores.",
+      "source_chunks": [
+        "v14_c018"
+      ]
+    },
+    {
+      "point": "Words not aligned with the query receive lower attention scores.",
+      "source_chunks": [
+        "v14_c018"
+      ]
+    },
+    {
+      "point": "Normalization is needed for interpretability, allowing statements like 'give X% attention'.",
+      "source_chunks": [
+        "v14_c019"
+      ]
+    },
+    {
+      "point": "Normalization converts attention scores into attention weights that sum up to one.",
+      "source_chunks": [
+        "v14_c019"
+      ]
+    },
+    {
+      "point": "Normalization helps with training stability, especially during backpropagation and gradient descent.",
+      "source_chunks": [
+        "v14_c020"
+      ]
+    },
+    {
+      "point": "The simplest normalization method is to divide each score by the sum of all scores.",
+      "source_chunks": [
+        "v14_c020"
+      ]
+    },
+    {
+      "point": "Attention weights always sum up to one, making them interpretable in terms of percentages.",
+      "source_chunks": [
+        "v14_c021"
+      ]
+    },
+    {
+      "point": "Softmax is a more common and advisable normalization method in machine learning contexts.",
+      "source_chunks": [
+        "v14_c021"
+      ]
+    },
+    {
+      "point": "Softmax normalization ideally maps small values close to zero and extremely large values close to one.",
+      "source_chunks": [
+        "v14_c023"
+      ]
+    },
+    {
+      "point": "Summation-based normalization can be problematic with extreme values, as it doesn't sufficiently differentiate them.",
+      "source_chunks": [
+        "v14_c023"
+      ]
+    },
+    {
+      "point": "Softmax handles extreme values better by using exponentiation, making small values near zero and large values near one after normalization.",
+      "source_chunks": [
+        "v14_c024"
+      ]
+    },
+    {
+      "point": "PyTorch's softmax implementation subtracts the maximum value before exponentiation to avoid numerical instability (overflow/underflow).",
+      "source_chunks": [
+        "v14_c025"
+      ]
+    },
+    {
+      "point": "Subtracting the maximum value in softmax is a computational trick to prevent overflow errors with large inputs.",
+      "source_chunks": [
+        "v14_c026"
+      ]
+    },
+    {
+      "point": "Naive softmax implementation can encounter numerical instability issues like overflow and underflow.",
+      "source_chunks": [
+        "v14_c028"
+      ]
+    },
+    {
+      "point": "PyTorch's softmax is recommended for practical use due to its numerical stability.",
+      "source_chunks": [
+        "v14_c028"
+      ]
+    },
+    {
+      "point": "Attention weights are always positive due to the exponentiation in softmax, aiding interpretability.",
+      "source_chunks": [
+        "v14_c027"
+      ]
+    },
+    {
+      "point": "Interpretable statements about attention percentages are possible because attention weights sum to one.",
+      "source_chunks": [
+        "v14_c029"
+      ]
+    },
+    {
+      "point": "The context vector is calculated by multiplying each input embedding vector by its corresponding attention weight and summing the results.",
+      "source_chunks": [
+        "v14_c031"
+      ]
+    },
+    {
+      "point": "The context vector is an enriched embedding that includes contributions from all other vectors, weighted by their attention.",
+      "source_chunks": [
+        "v14_c032"
+      ]
+    },
+    {
+      "point": "The context vector calculation involves scaling each input embedding by its attention weight and then summing these scaled vectors.",
+      "source_chunks": [
+        "v14_c034"
+      ]
+    },
+    {
+      "point": "The final context vector is the sum of all scaled input embedding vectors.",
+      "source_chunks": [
+        "v14_c034"
+      ]
+    },
+    {
+      "point": "The task requires calculating a context vector for all tokens in the input sequence.",
+      "source_chunks": [
+        "v14_c036"
+      ]
+    },
+    {
+      "point": "The attention weight matrix represents the attention weights for each query token with respect to all other input tokens.",
+      "source_chunks": [
+        "v14_c036"
+      ]
+    },
+    {
+      "point": "Each row in the attention weight matrix represents the attention weights for one query token across all input tokens.",
+      "source_chunks": [
+        "v14_c036"
+      ]
+    },
+    {
+      "point": "The same steps (compute attention scores, weights, context vector) are followed for all tokens as queries.",
+      "source_chunks": [
+        "v14_c038"
+      ]
+    },
+    {
+      "point": "Calculating attention scores by looping through inputs twice is computationally inefficient.",
+      "source_chunks": [
+        "v14_c039"
+      ]
+    },
+    {
+      "point": "The attention scores matrix is a 6x6 matrix where each element represents the score between two input pairs.",
+      "source_chunks": [
+        "v14_039"
+      ]
+    },
+    {
+      "point": "Matrix multiplication of the input matrix with its transpose efficiently calculates all pairwise dot products (attention scores).",
+      "source_chunks": [
+        "v14_c041"
+      ]
+    },
+    {
+      "point": "Softmax is applied row-wise to the attention scores matrix to obtain attention weights.",
+      "source_chunks": [
+        "v14_c042"
+      ]
+    },
+    {
+      "point": "The `dim=-1` parameter in `torch.softmax` normalizes across the columns (last dimension) of the attention score tensor.",
+      "source_chunks": [
+        "v14_c043"
+      ]
+    },
+    {
+      "point": "Normalizing across columns ensures that the entries in each row of the attention weights sum up to one.",
+      "source_chunks": [
+        "v14_c043"
+      ]
+    },
+    {
+      "point": "The final context vectors are computed by multiplying the attention weights matrix with the input matrix.",
+      "source_chunks": [
+        "v14_c045"
+      ]
+    },
+    {
+      "point": "The matrix multiplication of attention weights and inputs directly yields the context vectors for all tokens.",
+      "source_chunks": [
+        "v14_c046"
+      ]
+    },
+    {
+      "point": "The resulting context vector matrix has dimensions 6x3, where each row is a context vector for a token.",
+      "source_chunks": [
+        "v14_c046"
+      ]
+    },
+    {
+      "point": "The matrix multiplication operation for context vectors effectively scales each input vector by its attention weight and sums them up.",
+      "source_chunks": [
+        "v14_c048"
+      ]
+    },
+    {
+      "point": "The context vector calculation is equivalent to scaling input vectors by attention weights and summing them.",
+      "source_chunks": [
+        "v14_c049"
+      ]
+    },
+    {
+      "point": "The matrix product of attention weights and inputs generates the final context vector matrix.",
+      "source_chunks": [
+        "v14_c049"
+      ]
+    },
+    {
+      "point": "The second row of the 'all context vectors' tensor matches the previously calculated context vector for 'journey'.",
+      "source_chunks": [
+        "v14_c050"
+      ]
+    },
+    {
+      "point": "To get the final context vector, multiply the attention weight matrix with the input matrix.",
+      "source_chunks": [
+        "v14_c050"
+      ]
+    },
+    {
+      "point": "The current approach of using only dot products for attention scores limits attention to semantically similar words.",
+      "source_chunks": [
+        "v14_c051"
+      ]
+    },
+    {
+      "point": "Trainable weights are necessary to capture context beyond semantic similarity, allowing attention to important words even if they are not semantically related.",
+      "source_chunks": [
+        "v14_c052"
+      ]
+    },
+    {
+      "point": "Without trainable weights, the model only attends to words semantically similar to the query.",
+      "source_chunks": [
+        "v14_c053"
+      ]
+    },
+    {
+      "point": "Trainable weights allow the model to learn contextual importance, capturing long-range dependencies.",
+      "source_chunks": [
+        "v14_c053"
+      ]
+    },
+    {
+      "point": "The next lecture will cover the simplified self-attention mechanism with trainable weights, introducing key, query, and value concepts.",
+      "source_chunks": [
+        "v14_c054"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:24:04.528831",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 55
+}

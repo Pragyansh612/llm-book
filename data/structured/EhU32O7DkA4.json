@@ -1,0 +1,207 @@
+{
+  "video_id": "EhU32O7DkA4",
+  "definitions": {
+    "top K sampling": {
+      "text": "we restrict the sample tokens to the top K most likely tokens and we will exclude all the other tokens",
+      "source_chunks": [
+        "v30_c004",
+        "v30_c005",
+        "v30_c015"
+      ]
+    },
+    "multinomial distribution": {
+      "text": "it samples the next token proportional to its probability score",
+      "source_chunks": [
+        "v30_c002"
+      ]
+    },
+    "temperature scaling": {
+      "text": "we just divide the logits with this value called as temperature and uh then we take the softmax",
+      "source_chunks": [
+        "v30_c003"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM decoding strategies",
+      "description": "strategies for LLM decoding to reduce Randomness",
+      "source_chunks": [
+        "v30_c001"
+      ]
+    },
+    {
+      "name": "naive decoding strategy",
+      "description": "the generated token is just selected corresponding to the largest probability score among all the tokens in the vocabulary",
+      "source_chunks": [
+        "v30_c001",
+        "v30_c002"
+      ]
+    },
+    {
+      "name": "probabilistic sampling",
+      "description": "sample the token from a probability distribution",
+      "source_chunks": [
+        "v30_c002"
+      ]
+    },
+    {
+      "name": "temperature effect",
+      "description": "if the temperature is actually increased then all the tokens have kind of uniform probability of being the next token whereas if the temperature is very low then that means that we have sharper distribution where only one token will be selectively favored",
+      "source_chunks": [
+        "v30_c003"
+      ]
+    },
+    {
+      "name": "issue with temperature scaling",
+      "description": "all the tokens remain in the picture to become the next possible token all the tokens have a kind of probability or a chance to become the next token even completely random tokens",
+      "source_chunks": [
+        "v30_c004"
+      ]
+    },
+    {
+      "name": "top K sampling implementation",
+      "description": "replace all of these values which are not in the top three with negative Infinity when we replace these all other values with negative Infinity when we take softmax we will ensure that all of these will effectively be zero so then they will not contribute to being the next token at all and only the top three values which we have Will Survive",
+      "source_chunks": [
+        "v30_c005"
+      ]
+    },
+    {
+      "name": "top K sampling with temperature scaling and multinomial distribution workflow",
+      "description": "you first have the logic tensor which is which is received from the LLM output architecture then you um perform topk sampling on this which means that you only return those Logics which have the maximum values only those K logits and then you replace all the others with negative Infinity then you uh divide the Logics by the temperature then you take the soft Max and then you sample from uh then then you sample from the multinomial distribution",
+      "source_chunks": [
+        "v30_c009",
+        "v30_c015",
+        "v30_c016"
+      ]
+    },
+    {
+      "name": "end of sequence token",
+      "description": "if end of sequence token is encountered then we can stop early however if end of sequence is end of sequence ID is not specified then we can just keep on generating the next token",
+      "source_chunks": [
+        "v30_c012"
+      ]
+    },
+    {
+      "name": "avoiding overfitting",
+      "description": "the decoding strategies which we have implemented are probabilistic in nature which really makes sense to avoid overfitting since the sampling is probabilistic we it the GPT model will not memorize the passage when predicting the next words",
+      "source_chunks": [
+        "v30_c014",
+        "v30_c015",
+        "v30_c016"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "t.topK(next_token_logit_tensor)",
+      "language": "python",
+      "complete": true,
+      "description": "This function takes a tensor and returns the top K values and their corresponding indices.",
+      "source_chunks": [
+        "v30_c007"
+      ]
+    },
+    {
+      "code": "torch.where(logits < 4.51, -float('inf'), logits)",
+      "language": "python",
+      "complete": true,
+      "description": "This code replaces logits less than 4.51 with negative infinity.",
+      "source_chunks": [
+        "v30_c007",
+        "v30_c008"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Top K sampling is used along with temperature scaling.",
+      "source_chunks": [
+        "v30_c001"
+      ]
+    },
+    {
+      "point": "The naive decoding strategy of selecting the token with the maximum probability leads to issues like random and nonsensical output.",
+      "source_chunks": [
+        "v30_c002"
+      ]
+    },
+    {
+      "point": "Sampling from a multinomial distribution allows for more creativity and control over randomness in LLM output.",
+      "source_chunks": [
+        "v30_c003"
+      ]
+    },
+    {
+      "point": "Increasing temperature leads to a more uniform probability distribution, while decreasing temperature leads to a sharper distribution.",
+      "source_chunks": [
+        "v30_c003"
+      ]
+    },
+    {
+      "point": "A downside of temperature scaling is that even random tokens can have a chance to be selected as the next token.",
+      "source_chunks": [
+        "v30_c004"
+      ]
+    },
+    {
+      "point": "Top K sampling restricts the selection of the next token to the top K most likely tokens.",
+      "source_chunks": [
+        "v30_c004",
+        "v30_c005"
+      ]
+    },
+    {
+      "point": "To implement top K sampling, non-top K logits are replaced with negative infinity before applying softmax.",
+      "source_chunks": [
+        "v30_c005",
+        "v30_c008",
+        "v30_c011",
+        "v30_c016"
+      ]
+    },
+    {
+      "point": "The combination of top K sampling, temperature scaling, and multinomial distribution sampling ensures that only sensible tokens are considered and the selection process is probabilistic, not deterministic.",
+      "source_chunks": [
+        "v30_c009",
+        "v30_c010",
+        "v30_c012"
+      ]
+    },
+    {
+      "point": "When temperature is not specified, the token with the maximum probability is selected (argmax).",
+      "source_chunks": [
+        "v30_c011",
+        "v30_c012"
+      ]
+    },
+    {
+      "point": "The generation process can stop early if an end-of-sequence token is encountered.",
+      "source_chunks": [
+        "v30_c012"
+      ]
+    },
+    {
+      "point": "Probabilistic decoding strategies like top K sampling and temperature scaling help avoid overfitting by preventing the model from memorizing the training text.",
+      "source_chunks": [
+        "v30_c014",
+        "v30_c015"
+      ]
+    },
+    {
+      "point": "Temperature scaling helps intuitively get either sharper or uniform distributions and prevents overfitting.",
+      "source_chunks": [
+        "v30_c015"
+      ]
+    },
+    {
+      "point": "Top K sampling improves the meaning in generated tokens by preventing nonsensical or random output.",
+      "source_chunks": [
+        "v30_c015"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-18T07:25:36.562780",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 16
+}

@@ -1,0 +1,39 @@
+{
+  "chapter_number": 2,
+  "title": "LLM Basics: Understanding the Core Concepts",
+  "content": "In this chapter, we explore the fundamental concepts of Large Language Models (LLMs). Building on the philosophy of understanding LLMs from a foundational level, we will cover:\n\n*   The definition and core components of an LLM.\n*   The significance of the term \"large\" in LLMs.\n*   The evolution from earlier Natural Language Processing (NLP) models to modern LLMs.\n*   The architectural innovation behind LLMs.\n*   The relationship between AI, Machine Learning, Deep Learning, and LLMs.\n*   The diverse applications of LLMs.\n\nAt its simplest form, a Large Language Model (LLM) is a neural network designed to understand, generate, and respond to human-like text [v02_c002]. A neural network consists of input data feeding into layers of neurons, with multiple layers stacked together leading to an output layer [v02_c003]. The term \"neural network\" is used because these neurons symbolically represent the circuitry found in the human brain [v02_c003]. Deep neural networks, which are characterized by a large number of layers, have demonstrated a wide array of applications, including image detection, text generation, and self-driving cars [v02_c003]. LLMs are essentially deep neural networks trained on massive amounts of data to perform specific tasks like understanding, generating, and responding to human-like text, often mimicking human responses [v02_c005]. For instance, when interacting with a chatbot like ChatGPT, you can ask it to plan a day, and it will respond in a human-like manner, asking clarifying questions and providing a tailored plan [v02_c004]. This ability to understand, generate, and respond to human-like text, and in many cases, respond like humans, is a key characteristic of LLMs [v02_c004].\n\nThe \"large\" in Large Language Model refers to the significant number of parameters these models contain [v02_c005]. Unlike earlier language models, LLMs possess billions, and sometimes even trillions, of parameters [v02_c005]. This scale distinguishes them from previous models, which were not as large in terms of parameters [v02_c005].\n\nEarlier Natural Language Processing (NLP) models were typically designed for specific tasks [v02_c009]. In contrast, modern LLMs are broad and capable of performing a wide range of generic tasks, making their applications far more extensive than those of earlier models [v02_c009, v02_c010]. For example, writing an email from custom instructions was very difficult for older language models, but it is a trivial task for modern LLMs like ChatGPT [v02_c009].\n\nThe secret sauce behind the effectiveness of LLMs is the Transformer architecture [v02_c010, v02_c011].\n\nUnderstanding the hierarchy of related terms is crucial: Artificial Intelligence (AI) is the broadest domain, encompassing any machine exhibiting human-like behavior or intelligence [v02_c013]. Under AI comes Machine Learning (ML), which involves machines that learn and adapt based on user interaction [v02_c014]. Deep Learning (DL) is a subset of ML that typically involves only neural networks [v02_c015]. LLMs are a further subset of Deep Learning, specifically dealing with text [v02_c017]. While deep learning can involve modalities like images, LLMs are focused solely on text [v02_c017]. Generative AI can be thought of as a mixture of LLMs and deep learning, as it deals with various media modalities beyond text, such as images, audio, and video [v02_c017, v02_c018].\n\nLLMs have a wide range of applications, including creating new content [v02_c018]. They can be used as chatbots [v02_c019], for machine translation [v02_c020], and for generating new text formats like poems, books, media articles, and news articles [v02_c020]. Additionally, LLMs can be employed for sentiment analysis [v02_c020].",
+  "citations_used": [
+    "v02_c002",
+    "v02_c003",
+    "v02_c005",
+    "v02_c004",
+    "v02_c010",
+    "v02_c011",
+    "v02_c009",
+    "v02_c017",
+    "v02_c018",
+    "v02_c019",
+    "v02_c020",
+    "v02_c013",
+    "v02_c014",
+    "v02_c015"
+  ],
+  "new_terms_defined": [
+    "LLM",
+    "neural network",
+    "deep neural networks",
+    "Transformer architecture",
+    "Artificial Intelligence",
+    "machine learning",
+    "deep learning",
+    "generative AI"
+  ],
+  "_meta": {
+    "video_id": "3dWzNZXA8DY",
+    "citation_coverage": 0.6667,
+    "cited_sentences": 20,
+    "total_sentences": 30,
+    "generated_at": "2026-04-18T13:13:54.302557",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

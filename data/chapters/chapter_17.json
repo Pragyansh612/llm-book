@@ -1,0 +1,42 @@
+{
+  "chapter_number": 17,
+  "title": "Multi-Head Attention Part 1: Basics and Python Code",
+  "content": "In this chapter, we explore the Multi-Head Attention mechanism. Building on the concepts of self-attention and causal attention from previous lectures, we will cover:\n\n*   The fundamental idea behind multi-head attention.\n*   The first approach to implementing multi-head attention by concatenating context vectors.\n*   A review of the causal attention mechanism as a foundation.\n*   The process of computing attention scores and weights.\n*   Modifications for causal attention.\n*   The calculation of context vectors.\n*   Implementation details including batch processing.\n*   The strategy for implementing multi-head attention by stacking attention heads.\n*   The concatenation of context vectors from multiple heads.\n*   The implementation of a multi-head attention wrapper class.\n\nMulti-head attention is a crucial component in modern LLMs [v17_c001]. The term \"multi-head\" refers to dividing the attention mechanism into multiple independent heads [v17_c010]. There are two main approaches to multi-head attention: one involves concatenating context vector matrices from different query, key, and value matrices, while the second is a more unified approach commonly used in modern LLMs [v17_c001]. This lecture will focus on the first type, which utilizes concatenation [v17_c001].\n\nBefore diving into multi-head attention, it's beneficial to review the causal attention mechanism, as multi-head attention is an extension of it [v17_c002]. In causal attention, we start with input embedding vectors for each token, such as \"your journey starts with one step\" [v17_c002]. The goal of any attention mechanism, including causal and multi-head attention, is to convert these input embedding vectors into context vectors [v17_c002]. Context vectors are a more enriched form of input embedding vectors because they encode information about how a word relates to other words in the sequence, unlike input embeddings which only capture semantic meaning [v17_c002, v17_c003]. For instance, the input embedding for \"journey\" captures its meaning but not how much attention it should pay to words like \"step\" or \"one\" [v17_c002]. The context vector encodes this relational information, making it a richer representation [v17_c003].\n\nThe first step in the causal attention mechanism involves multiplying the input embeddings with three trainable weight matrices: one for queries, one for keys, and one for values [v17_c003]. These weight matrices have dimensions that determine the output dimension, which is multiplied by the number of tokens to produce the query, key, and value matrices [v17_c003]. Initially, the parameters of these weight matrices are random and are trained and optimized through backpropagation [v17_c003].\n\nFollowing the generation of queries, keys, and values, the next step is to compute the attention scores [v17_c004]. Attention scores are calculated by multiplying the queries matrix with the transpose of the keys matrix [v17_c004]. Each row in the attention score matrix corresponds to a token, and each element in that row indicates how much importance that particular token (key) should receive when considering the current token (query) [v17_c004]. For example, the second row, corresponding to \"journey,\" shows the attention scores between \"journey\" and all other tokens in the sequence [v17_c004].\n\nIn the causal attention mechanism, a modification is applied to these attention scores: all scores above the diagonal are set to zero [v17_c005]. This ensures that a token can only attend to tokens that appear before it in the sequence, preventing information leakage from future tokens [v17_c005]. After this modification, the resulting attention scores are used to compute the attention weights [v17_c005].\n\nFinally, the context vector matrix is calculated by multiplying the attention weights with the values matrix [v17_c006]. The causal attention mechanism also supports batch processing, allowing for the processing of multiple sequences simultaneously [v17_c007]. The causal attention class developed previously can handle these batches, even if they contain different numbers of tokens [v17_c007].\n\nTo implement multi-head attention, we will create multiple instances of the causal self-attention mechanism, each with its own set of trainable weight matrices for queries, keys, and values [v17_c010, v17_c011]. This means instead of one set of weight matrices, we will have multiple sets, one for each attention head [v17_c011]. Each head will independently compute its own context vector matrix [v17_c010]. The outputs from these individual attention heads, which are the context vector matrices, are then concatenated together to form the ultimate context vector matrix for the multi-head attention layer [v17_c012]. This process is managed by a multi-head attention wrapper class that stacks these multiple instances of the attention mechanism [v17_c010].",
+  "citations_used": [
+    "v17_c001",
+    "v17_c010",
+    "v17_c002",
+    "v17_c003",
+    "v17_c004",
+    "v17_c005",
+    "v17_c006",
+    "v17_c007",
+    "v17_c011",
+    "v17_c012"
+  ],
+  "new_terms_defined": [
+    "multi-head attention",
+    "context vectors",
+    "attention scores",
+    "attention weights",
+    "causal attention mechanism",
+    "trainable weight matrices",
+    "attention scores computation",
+    "causal attention weight modification",
+    "context vector matrix calculation",
+    "batch processing in causal attention",
+    "causal attention class implementation",
+    "multi-head attention implementation strategy",
+    "stacking attention heads",
+    "concatenation of context vectors",
+    "multi-head attention wrapper class"
+  ],
+  "_meta": {
+    "video_id": "cPaBCoNdCtE",
+    "citation_coverage": 0.6667,
+    "cited_sentences": 26,
+    "total_sentences": 39,
+    "generated_at": "2026-04-18T13:16:34.103712",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

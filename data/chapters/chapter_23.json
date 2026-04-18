@@ -1,0 +1,29 @@
+{
+  "chapter_number": 23,
+  "title": "Coding the Transformer Block",
+  "content": "In this chapter, we explore the fundamental building block of LLMs: the Transformer block. Building on our previous discussions of its individual components, we will cover: the structure and purpose of the Transformer block, a recap of multi-head attention, the role of layer normalization, the function of Dropout, the feedforward neural network with Jalu activation, and the implementation of shortcut connections.\n\nThe Transformer block is the fundamental building block of GPT and other LLM architectures [v23_c002]. Within the Transformer block, we find several layers: layer normalization, masked multi-head attention, Dropout, a shortcut connection, another layer normalization, a feedforward neural network with Jalu activation, another layer of Dropout, and a final shortcut connection [v23_c002]. The Transformer block is repeated multiple times in LLM architectures; for instance, the GPT-2 architecture uses 12 repetitions of the Transformer block [v23_c003].\n\nBefore diving into the code, let's recap the key components of the Transformer block: masked multi-head attention, layer normalization, Dropout, the feedforward neural network, and the Jalu activation function [v23_c003].\n\nIn multi-head attention, the input, represented as matrix X, is multiplied by trainable query, key, and value matrices [v23_c004]. Multi-head attention involves multiple copies of these matrices, allowing for parallel attention computations [v23_c004]. The dot product between queries and keys yields attention scores, which are then normalized to produce attention weights [v23_c004]. These attention weights are multiplied by the values matrix to generate context vectors [v23_c004]. The primary goal of multi-head attention is to transform embedding vectors into context vectors [v23_c004]. Context vectors are a richer representation than embedding vectors because they capture not only the semantic meaning of a word but also its relationship to other tokens in the sentence [v23_c005]. Each attention head produces a separate context vector matrix, which are ultimately merged to form the final output of the multi-head attention layer [v23_c005].\n\nLayer normalization normalizes layer outputs so that the mean is zero and the variance is one [v23_c006]. This normalization serves two critical purposes: it stabilizes training by preventing exploding or vanishing gradients during backpropagation, and it mitigates the issue of internal covariate shift by ensuring that inputs to a layer maintain consistent distributions across training iterations [v23_c006].\n\nDropout randomly turns off some of the layer outputs during training [v23_c007]. This technique improves generalization by preventing neurons from becoming overly reliant on specific inputs, forcing them to learn more robust representations [v23_c007].\n\nThe feedforward neural network within the Transformer block preserves the input dimension [v23_c008]. It typically involves a layer that expands the dimension (often by four times the embedding dimension) followed by a compression layer that returns it to the original embedding dimension [v23_c008]. This expansion and contraction allows for the exploration of a richer parameter space and the discovery of better relationships between parameters [v23_c008]. The Jalu activation function is used within this network [v23_c009].\n\nThe Jalu activation function differs from ReLU in two key ways: Jalu is not equal to zero for x less than zero, and it is differentiable at x equal to zero, making it smoother than ReLU [v23_c009]. Jalu helps solve the dead neuron problem, where a neuron can become inactive and stop learning if its output is negative and passes through ReLU, resulting in zero output [v23_c010]. With Jalu, even if the output is negative, it is not zero, allowing the neuron to continue learning [v23_c010]. This also helps in mitigating the vanishing gradient problem, where gradients become too small, halting the learning process [v23_c010, v23_c011].\n\nShortcut connections add the output of one layer to the output of a previous layer [v23_c012]. This provides an alternative path for gradient flow during backpropagation, which helps to make gradient flow more stable and prevents the vanishing gradient problem [v23_c012]. Pre-normalization layers are applied before the multi-head attention and before the feedforward neural network [v23_c021]. In contrast, older architectures like the original Transformer model applied layer normalization after the self-attention and feedforward neural network, a configuration known as post-LayerNorm [v23_c024].",
+  "citations_used": [
+    "v23_c002",
+    "v23_c003",
+    "v23_c004",
+    "v23_c005",
+    "v23_c006",
+    "v23_c007",
+    "v23_c008",
+    "v23_c009",
+    "v23_c010",
+    "v23_c011",
+    "v23_c012",
+    "v23_c021",
+    "v23_c024"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "dvH6lFGhFrs",
+    "citation_coverage": 0.8966,
+    "cited_sentences": 26,
+    "total_sentences": 29,
+    "generated_at": "2026-04-18T13:19:59.461098",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

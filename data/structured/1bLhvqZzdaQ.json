@@ -1,0 +1,236 @@
+{
+  "definitions": {
+    "instruction fine tuning": {
+      "text": "another category of fine-tuning which is is much more common and that's called as instruction based fine tuning",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    "pre-trained model": {
+      "text": "Foundation model is also called as pre-trained model",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    "classification based fine-tuning": {
+      "text": "one type of f fine-tuning which is called as classification based fine-tuning in which we were given a set of emails and then the task was to fine-tune our pre-train model so that it can classify any new email as whether it's a Spam or not a Spam",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    "instruction based fine-tuning": {
+      "text": "another category of fine-tuning which is is much more common and that's called as instruction based fine tuning",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    "supervised instruction fine-tuning": {
+      "text": "this approach is has also another terminology which is called as supervised instruction fine-tuning the reason it's called supervised is that we are providing it a pair or a big set of instructions and the responses which we expect",
+      "source_chunks": [
+        "v37_c006"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM Architecture",
+      "description": "In the first set of lectures we saw how to prepare data we learned everything about the attention mechanism and we learned about the LLM architecture",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    {
+      "name": "Pre-training Loop",
+      "description": "The stage two was the pre-training process where we learned about the pre-training loop model evaluation and then we learned how to load pre-rain weights given by open AI gpt2 to construct our foundation model",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    {
+      "name": "Foundation Model",
+      "description": "and this Foundation model is also called as pre-trained model",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    {
+      "name": "Limitations of Pre-trained LLMs",
+      "description": "pre-trained large language models uh like the one which we trained in this series so far are quite good at text completions but they really struggle with following instructions",
+      "source_chunks": [
+        "v37_c002"
+      ]
+    },
+    {
+      "name": "Instruction Following",
+      "description": "without fine-tuning an LLM can generate new tokens it can generate new sentences fully but it cannot follow instructions and we want our large language model to follow instructions if we want to build a personal assistant",
+      "source_chunks": [
+        "v37_c002"
+      ]
+    },
+    {
+      "name": "Customer Support Chatbot",
+      "description": "imagine first of all you are in an e-commerce company who wants to build a customer support chatbot so suppose an e-commerce company like Amazon uh wants to or Walmart let's say wants to develop or deploy a customer support chatbot that helps users with order status returns and product recommendations",
+      "source_chunks": [
+        "v37_c003"
+      ]
+    },
+    {
+      "name": "Personalized Healthcare Assistant",
+      "description": "a virtual assistant in a healthcare setting is designed to help patients schedule appointments remind them to take Med medications Etc",
+      "source_chunks": [
+        "v37_c004"
+      ]
+    },
+    {
+      "name": "Domain Specific Instructions",
+      "description": "instruction find tuning allows the company to provide domain specific instructions such as if a user asks about return policy provide steps to in initiate a return or if a user asks about the refund policy provide these these instructions you can train or fine-tune the LLM further so that it can it can respond to queries such as these",
+      "source_chunks": [
+        "v37_c004"
+      ]
+    },
+    {
+      "name": "Alpaca Prompt Style",
+      "description": "the most common one which I've seen is uh the Stanford alpaka based format in which what these people do is that they also have similar Json file where they have a list of 52,000 input output Pairs and they have constructed a very specific prompt out of these input output pairs",
+      "source_chunks": [
+        "v37_c010"
+      ]
+    },
+    {
+      "name": "53 Prompt Style",
+      "description": "now 53 which was developed by Microsoft it's another fine tuning style where the prompt is user and assistant in the user you directly give the instruction which is identify the correct spelling of the following word occasion and then in the assistant you directly give the output",
+      "source_chunks": [
+        "v37_c012"
+      ]
+    },
+    {
+      "name": "Instruction Data Set Formatting",
+      "description": "we have to give the instruction we have to give the input and we have to give the output that's done for all the questions",
+      "source_chunks": [
+        "v37_c008"
+      ]
+    },
+    {
+      "name": "Data Splitting for Training",
+      "description": "we will split our data set into training testing and validation so we are going to use 85% for training 10% for testing and the remaining five 5% for validation",
+      "source_chunks": [
+        "v37_c016"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "def format_input(entry):\n    instruction_text = \"below is an instruction that describes a task Write a response that appropriately completes the request\"\n    instruction = entry['instruction']\n    input_text = entry.get('input', '') # Use .get to handle missing input\n    \n    prompt = f\"{instruction_text}\\n\\n### Instruction:\\n{instruction}\\n\\n### Input:\\n{input_text}\"\n    return prompt",
+      "language": "python",
+      "complete": true,
+      "description": "Function to format input data into the Alpaca prompt style, handling cases where input might be missing.",
+      "source_chunks": [
+        "v37_c013"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The series has covered data preparation, attention mechanisms, LLM architecture, pre-training, and classification-based fine-tuning.",
+      "source_chunks": [
+        "v37_c001"
+      ]
+    },
+    {
+      "point": "The current focus is on instruction-based fine-tuning, aiming to build a personal assistant.",
+      "source_chunks": [
+        "v37_c001",
+        "v37_c002"
+      ]
+    },
+    {
+      "point": "Pre-trained LLMs are good at text completion but struggle with following instructions.",
+      "source_chunks": [
+        "v37_c002"
+      ]
+    },
+    {
+      "point": "Fine-tuning is necessary for LLMs to understand and follow specific instructions, enabling them to act as personal assistants.",
+      "source_chunks": [
+        "v37_c002",
+        "v37_c003"
+      ]
+    },
+    {
+      "point": "Examples of instruction fine-tuning include customer support chatbots and personalized healthcare assistants.",
+      "source_chunks": [
+        "v37_c003",
+        "v37_c004"
+      ]
+    },
+    {
+      "point": "Instruction fine-tuning allows LLMs to incorporate domain-specific knowledge and policies.",
+      "source_chunks": [
+        "v37_c004"
+      ]
+    },
+    {
+      "point": "The data set for instruction fine-tuning consists of instruction-response pairs, and sometimes includes an input field.",
+      "source_chunks": [
+        "v37_c007",
+        "v37_c008"
+      ]
+    },
+    {
+      "point": "The data set used contains 1100 instruction-response pairs.",
+      "source_chunks": [
+        "v37_c007"
+      ]
+    },
+    {
+      "point": "There are different prompt formats for fine-tuning, with the Stanford Alpaca format being common.",
+      "source_chunks": [
+        "v37_c010",
+        "v37_c011"
+      ]
+    },
+    {
+      "point": "The Alpaca prompt format includes a preamble, the instruction, and optionally an input, followed by the expected response.",
+      "source_chunks": [
+        "v37_c010",
+        "v37_c011"
+      ]
+    },
+    {
+      "point": "The 53 prompt style (from Microsoft) uses a 'user' and 'assistant' format, directly providing the instruction and output.",
+      "source_chunks": [
+        "v37_c012"
+      ]
+    },
+    {
+      "point": "The `format_input` function constructs prompts according to the Alpaca style, handling cases with and without input.",
+      "source_chunks": [
+        "v37_c013",
+        "v37_c014",
+        "v37_c015"
+      ]
+    },
+    {
+      "point": "The data set will be split into 85% for training, 10% for testing, and 5% for validation.",
+      "source_chunks": [
+        "v37_c016"
+      ]
+    },
+    {
+      "point": "The next step involves batching the data, ensuring uniform input lengths, and converting instructions to token IDs.",
+      "source_chunks": [
+        "v37_c017"
+      ]
+    },
+    {
+      "point": "The goal is to build a personal assistant chatbot from scratch within five to six lectures.",
+      "source_chunks": [
+        "v37_c002",
+        "v37_c017"
+      ]
+    }
+  ],
+  "video_id": "1bLhvqZzdaQ",
+  "extracted_at": "2026-04-18T13:05:43.418685",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 18
+}

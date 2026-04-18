@@ -1,0 +1,40 @@
+{
+  "chapter_number": 24,
+  "title": "Coding the 124 Million Parameter GPT-2 Model",
+  "content": "In this chapter, we explore the assembly of the complete GPT architecture, focusing on coding the entire GPT model and understanding its constituent building blocks. Building on the previous lectures where we developed individual components like Layer Normalization, the Feed-Forward Neural Network, and the Transformer Block, we will now integrate these pieces to form a functional GPT model.\n\nWe will cover:\n* Assembling the GPT architecture from previously coded components.\n* Understanding the end-to-end workflow of the GPT model.\n* Implementing the final output layer to generate logits.\n* Running a 124 million parameter GPT-2 model locally.\n\nThe primary objective of the GPT model is to accept an input text and predict the subsequent word [v24_c003]. Today's lecture focuses on constructing the complete GPT architecture, coding the entire GPT model, and understanding its building blocks [v24_c001]. We have previously coded the individual elements within the Transformer block, such as Layer Normalization, the Feed-Forward Neural Network with a GELU activation, and shortcut connections [v24_c001]. The Transformer block itself is a crucial component of the entire GPT model [v24_c002].\n\nThe overall workflow of the GPT model involves several steps [v24_c004]. Input text is first tokenized into input IDs [v24_c002, v24_c004]. These input IDs are then converted into token embeddings, with an embedding size of 768 used for the smallest GPT-2 model [v24_c004, v24_c008, v24_c009]. Positional embeddings, also of size 768, are added to the token embeddings to create the input embeddings [v24_c004, v24_c010, v24_c011, v24_c012]. A Dropout layer is then applied to the input embeddings to help prevent overfitting [v24_c004, v24_c012, v24_c013, v24_c014, v24_c015].\n\nThe output from the Dropout layer is passed through the Transformer block [v24_c004]. The Transformer block incorporates Layer Normalization, which normalizes the embedding values for each token to have a mean of zero and a variance of one, enhancing training stability [v24_c001, v24_c004, v24_c015, v24_c016, v24_c019]. Within the Transformer block, the Masked Multi-Head Attention mechanism is central, converting embedding vectors into context vectors that determine the attention each token should pay to others [v24_c016, v24_c017, v24_c018]. Shortcut connections are also utilized within the Transformer block to aid gradient flow and prevent vanishing gradients [v24_c001, v24_c018, v24_c019, v24_c020]. Following the attention mechanism, a Feed-Forward Neural Network expands and contracts the dimensionality of the embeddings to allow for richer parameter exploration [v24_c001, v24_c019, v24_c020].\n\nAfter the Transformer block, another Layer Normalization layer is applied [v24_c004]. Finally, an output head layer, which is a linear layer, processes the output to produce logits [v24_c004]. The resultant output from this final layer is referred to as the logits Matrix [v24_c024]. The vocabulary size for GPT-2 is 50257, and it employs a subword tokenizer called Byte Pair Encoding (BPE) [v24_c008]. The context size, which is the maximum number of tokens used to predict the next word, is also a critical parameter [v24_c010].\n\nThis lecture aims to assemble these components into a fully working version of the original 124 million parameter GPT-2 model [v24_c005]. We will demonstrate how to pass input text through this architecture and obtain the output on a local computer [v24_c005]. The goal today is to transition from the Transformer output to the final output tensor of the GPT model, enabling the prediction of the next word in the subsequent lecture [v24_c003]. The original GPT-2 architecture utilizes weight tying, meaning it reuses weights from the token embedding layer in its output layer [v24_c038].",
+  "citations_used": [
+    "v24_c001",
+    "v24_c002",
+    "v24_c003",
+    "v24_c004",
+    "v24_c005",
+    "v24_c008",
+    "v24_c009",
+    "v24_c010",
+    "v24_c012",
+    "v24_c015",
+    "v24_c016",
+    "v24_c017",
+    "v24_c018",
+    "v24_c019",
+    "v24_c020",
+    "v24_c024",
+    "v24_c038"
+  ],
+  "new_terms_defined": [
+    "Transformer Block",
+    "context size",
+    "LayerNorm",
+    "context Vector embedding",
+    "logits Matrix",
+    "weight tying"
+  ],
+  "_meta": {
+    "video_id": "G3-JgHckzjw",
+    "citation_coverage": 0.5172,
+    "cited_sentences": 15,
+    "total_sentences": 29,
+    "generated_at": "2026-04-18T13:20:08.234513",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

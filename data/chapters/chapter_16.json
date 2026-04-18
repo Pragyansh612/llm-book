@@ -1,0 +1,48 @@
+{
+  "chapter_number": 16,
+  "title": "Causal Self-Attention Mechanism",
+  "content": "In this chapter, we explore the causal self-attention mechanism. Building on the self-attention mechanism with trainable weights, we will cover:\n\n*   The concept of causal attention and its relation to masked attention.\n*   The process of calculating attention scores, weights, and context vectors.\n*   Implementing causal attention and handling potential data leakage.\n*   Efficient implementation strategies and handling batches.\n\nThe first step in any data processing pipeline for a large language model is tokenization, converting words into tokens, then token IDs, and finally into vector embeddings [v16_c002]. These initial vector embeddings are known as input embeddings, which encode semantic meaning about a token [v16_c003]. The goal of the attention mechanism is to transform these input embeddings into context embeddings or context vectors for each token [v16_c003]. Unlike input embeddings, context vectors encode not only the semantic meaning of a token but also how it relates to all other words in the sequence [v16_c003]. This richer representation is crucial for improving the accuracy of next-word predictions [v16_c003].\n\nTo achieve this, we first obtain query, key, and value matrices by multiplying the input embeddings with trainable weight matrices (WQ, WK, WV) [v16_c004]. The next step involves computing attention scores by multiplying the queries matrix with the transpose of the keys matrix [v16_c004, v16_c005]. These attention scores are then converted into attention weights by dividing by the square root of the key dimension and applying the softmax function [v16_c005, v16_c006]. Finally, the context vector is calculated by multiplying the attention weight matrix by the values matrix [v16_c006].\n\nCausal attention, also known as masked attention, restricts the model to only consider previous and current inputs in a sequence when processing any given token [v16_c007]. This is essential for generative models where the prediction of a token should not depend on future tokens [v16_c008]. In the context of self-attention, this means masking out attention weights above the diagonal in the attention score matrix [v16_c009, v16_c010]. This masking ensures that a token at a specific position can only attend to tokens at positions less than or equal to its own position [v16_c011].\n\nA naive implementation might involve calculating all attention scores first and then applying a mask. However, this can lead to data leakage because even if the scores above the diagonal are masked, the softmax denominator still includes these scores, allowing future tokens to indirectly influence previous token's attention scores [v16_c018]. To prevent this, an efficient causal attention implementation involves replacing elements above the diagonal with negative infinity before applying the softmax function [v16_c019]. This ensures that the softmax output for these positions becomes effectively zero [v16_c019].\n\nAn upper triangular matrix has all elements below the diagonal as zero, while a lower triangular matrix has all elements above the diagonal as zero [v16_c014]. In causal attention, we are interested in a lower triangular matrix of attention weights, where elements above the diagonal are zeroed out [v16_c014]. This is achieved by setting these elements to negative infinity before the softmax [v16_c019].\n\nDropout is a deep learning technique where neurons in different layers are randomly switched to zero during training [v16_c023]. In the context of the attention mechanism, dropout randomly zeros out some elements with probability P, and the outputs are scaled by a factor of 1 / (1 - P) [v16_c027]. This helps prevent overfitting [v16_c027].\n\nWhen implementing causal attention, the class should be designed to handle multiple sentences or batches at once [v16_c029, v16_c030]. This involves correctly applying the causal mask across the batch dimension [v16_c031]. For matrices that are fixed and do not need to be trained, such as the causal mask itself, the `register_buffer` method is used [v16_c036]. Buffers are automatically moved to the appropriate device (CPU or GPU) along with the model, which is relevant for future training steps [v16_c036].",
+  "citations_used": [
+    "v16_c002",
+    "v16_c003",
+    "v16_c004",
+    "v16_c005",
+    "v16_c006",
+    "v16_c007",
+    "v16_c008",
+    "v16_c009",
+    "v16_c010",
+    "v16_c011",
+    "v16_c014",
+    "v16_c018",
+    "v16_c019",
+    "v16_c023",
+    "v16_c027",
+    "v16_c029",
+    "v16_c030",
+    "v16_c031",
+    "v16_c036"
+  ],
+  "new_terms_defined": [
+    "causal attention",
+    "masked attention",
+    "input embeddings",
+    "context embeddings",
+    "context vectors",
+    "attention scores",
+    "attention weights",
+    "causal attention mask",
+    "data leakage",
+    "upper triangular matrix",
+    "lower triangular matrix",
+    "Dropout"
+  ],
+  "_meta": {
+    "video_id": "h94TQOK7NRA",
+    "citation_coverage": 0.6875,
+    "cited_sentences": 22,
+    "total_sentences": 32,
+    "generated_at": "2026-04-18T13:16:24.830175",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

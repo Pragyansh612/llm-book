@@ -1,0 +1,34 @@
+{
+  "chapter_number": 11,
+  "title": "The Importance of Positional Embeddings",
+  "content": "In this chapter, we explore the crucial role of positional embeddings in Large Language Models (LLMs). Building on our understanding of token embeddings from the previous chapter, we will cover:\n\n*   The necessity of positional information in sequence data.\n*   Different approaches to positional embedding, including absolute and relative methods.\n*   How positional embeddings are combined with token embeddings to form input embeddings.\n*   A practical implementation of positional embeddings.\n\nWe begin by revisiting the process of preparing text for LLMs [v11_c001]. After an input text is converted into tokens through a process like tokenization, these tokens are assigned unique IDs [v11_c002]. The next critical step, covered in the previous lecture, is token embedding, where these token IDs are transformed into vectors [v11_c002]. This conversion retains the semantic meaning between different words, ensuring that related words like 'dog' and 'puppy' have similar vector representations [v11_c002]. Every token is converted into a vector in a higher dimensional space [v11_c003].\n\nHowever, relying solely on token embeddings presents a significant limitation: it fails to capture the order of tokens within a sequence [v11_c003]. For instance, consider the sentences \"the cat sat on the mat\" and \"on the mat the cat sat\" [v11_c003]. The token 'cat' appears in both sentences, and its token ID would be converted into the same vector representation regardless of its position [v11_c003, v11_c004]. This means that without additional information, the LLM would not understand that the position of a token can drastically alter the meaning of a sentence [v11_c005]. The token embedding layer, as previously discussed, maps the same token ID to the same vector representation, irrespective of its position in the input sequence [v11_c004]. Consequently, the same token ID results in identical embedding vectors, failing to exploit the full information present in sentences where position is paramount [v11_c005].\n\nTo address this, it is extremely important to inject additional information about the position of tokens into the LLM [v11_c005]. This is where positional encoding, or positional embedding, becomes essential [v11_c005]. Positional embedding is added to the token's embedding to convey its exact location [v11_c006]. This injection of positional information, along with semantic meaning, is vital for LLMs to understand the order and relationships between tokens, leading to more accurate predictions [v11_c005, v11_c011].\n\nThere are primarily two approaches to positional embedding: absolute and relative [v11_c006, v11_c010]. Absolute positional embedding assigns a unique embedding for each position in the input sequence, which is then added to the token's embedding to convey its exact location [v11_c006, v11_c007, v11_c008]. This means that for each position in the input sequence, a unique embedding is added to the token's embedding [v11_c006]. For example, the first token will have a specific positional embedding added, the second token will have a different one, and so on, up to the maximum sequence length [v11_c007, v11_c008].\n\nIn contrast, relative positional embedding focuses on the relative distance or the distance between the tokens rather than their absolute position [v11_c009, v11_c010]. This approach can sometimes generalize better to sequences of varying lengths [v11_c010]. Both absolute and relative positional embeddings help LLMs understand the order and relationship between tokens, leading to more accurate predictions [v11_c011]. Absolute positional encoding is generally preferred for sequence generation tasks [v11_c011].\n\nThe final embeddings that are fed into the LLM are known as input embeddings [v11_c008, v11_c009, v11_c032]. These input embeddings are created by adding the token embeddings and the positional embeddings [v11_c032]. This combination ensures that the model receives information about both the semantic meaning of a token and its position within the sequence [v11_c008, v11_c009].\n\nTo implement this, we can utilize the `torch.nn.embedding` module [v11_c016, v11_c032]. We first create a tensor representing the positions, for example, using `torch.arange(max_length)` to generate a sequence of numbers from 0 up to `max_length` [v11_c028]. This tensor of positions is then passed through an embedding layer, similar to how token IDs are processed, to obtain positional embeddings [v11_c027, v11_c028]. These positional embeddings are then added to the token embeddings [v11_c031, v11_c032]. This addition can be performed using broadcasting operations if the shapes of the token embeddings and positional embeddings are compatible [v11_c029, v11_c030, v11_c031]. The resulting sum forms the input embeddings that are fed into the subsequent layers of the LLM [v11_c032].",
+  "citations_used": [
+    "v11_c001",
+    "v11_c002",
+    "v11_c003",
+    "v11_c004",
+    "v11_c005",
+    "v11_c006",
+    "v11_c007",
+    "v11_c008",
+    "v11_c009",
+    "v11_c010",
+    "v11_c011",
+    "v11_c016",
+    "v11_c027",
+    "v11_c028",
+    "v11_c029",
+    "v11_c030",
+    "v11_c031",
+    "v11_c032"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "ufrPLpKnapU",
+    "citation_coverage": 0.5405,
+    "cited_sentences": 20,
+    "total_sentences": 37,
+    "generated_at": "2026-04-18T13:15:38.465619",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

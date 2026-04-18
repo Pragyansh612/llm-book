@@ -1,0 +1,463 @@
+{
+  "definitions": {
+    "fine-tuning": {
+      "text": "Fine-tuning is extremely essential for adapting a pre-train model to a specific task.",
+      "source_chunks": [
+        "v35_c001"
+      ]
+    },
+    "instruction fine-tuning": {
+      "text": "instruction fine-tuning",
+      "source_chunks": [
+        "v35_c001"
+      ]
+    },
+    "classification fine-tuning": {
+      "text": "classification fine-tuning",
+      "source_chunks": [
+        "v35_c001"
+      ]
+    },
+    "ham": {
+      "text": "ham which is not a Spam",
+      "source_chunks": [
+        "v35_c002"
+      ]
+    },
+    "spam": {
+      "text": "spam",
+      "source_chunks": [
+        "v35_c002"
+      ]
+    },
+    "classification head": {
+      "text": "this can be thought of as the classification head",
+      "source_chunks": [
+        "v35_c013",
+        "v35_c014"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM Classification Project Steps",
+      "description": "The steps followed in the LLM classification project include downloading the dataset, pre-processing the dataset, creating data loaders, initializing the large language model, loading pre-trained weights from GPT-2, modifying the model architecture for fine-tuning, and implementing evaluation utilities.",
+      "source_chunks": [
+        "v35_c001",
+        "v35_c004"
+      ]
+    },
+    {
+      "name": "Data Preprocessing for Spam Classification",
+      "description": "The dataset was balanced so that both spam and non-spam categories have equal data counts. Data loaders were created to feed input in batches and convert the dataset into input and target pairs. Sentences were broken down into tokens and converted into token IDs using a byte-pair encoder. Short sentences were padded with a specific token ID (50256) representing the end of text. The data was split into 70% for training, 10% for validation, and 20% for testing.",
+      "source_chunks": [
+        "v35_c002",
+        "v35_c003"
+      ]
+    },
+    {
+      "name": "GPT-2 Model Initialization and Weight Loading",
+      "description": "Instead of pre-training a model from scratch, which requires significant cost and computational resources, pre-trained GPT-2 weights are loaded into the model architecture. OpenAI has made GPT-2 weights freely available for various parameter counts. The process involves downloading the weights and model details provided by OpenAI and then loading these parameters into the model.",
+      "source_chunks": [
+        "v35_c004",
+        "v35_c005",
+        "v35_c007",
+        "v35_c008",
+        "v35_c009"
+      ]
+    },
+    {
+      "name": "GPT-2 Model Configuration",
+      "description": "The base configuration for GPT-2 includes vocabulary size (50257), context length (1024), dropout rate (0), and query-key-value bias term (True). These are the same values used when GPT-2 was trained. When loading pre-trained weights, this configuration is retained. If the training data has text messages longer than the context length, the maximum length is set to the context length, effectively removing tokens exceeding this limit.",
+      "source_chunks": [
+        "v35_c006",
+        "v35_c007"
+      ]
+    },
+    {
+      "name": "Parameters Dictionary Structure",
+      "description": "The params dictionary, returned after downloading GPT-2 parameters, contains five keys: token embeddings, positional embeddings, parameters for each Transformer block, and the final normalization layer's scale and shift parameters.",
+      "source_chunks": [
+        "v35_c007",
+        "v35_c008"
+      ]
+    },
+    {
+      "name": "Modifying LLM for Classification",
+      "description": "To adapt a pre-trained LLM for classification, the original output layer, which maps hidden representations to the vocabulary size (e.g., 50257 for next token prediction), is replaced with a smaller output layer. This new layer maps to the number of classes required for the classification task (e.g., two classes for spam/not spam). This modification is referred to as adding a 'classification head'.",
+      "source_chunks": [
+        "v35_c012",
+        "v35_c013",
+        "v35_c017",
+        "v35_c018",
+        "v35_c019",
+        "v35_c020"
+      ]
+    },
+    {
+      "name": "Fine-tuning Strategy",
+      "description": "When fine-tuning a pre-trained model, it's not always necessary to fine-tune all layers. Lower layers (token embedding, positional embedding, layer normalization) capture basic language structures applicable across tasks. The strategy here is to fine-tune only the classification head, the final Transformer block, and the final layer normalization module, while freezing the rest of the parameters. This balances accuracy with computational cost.",
+      "source_chunks": [
+        "v35_c014",
+        "v35_c015",
+        "v35_c016",
+        "v35_c019",
+        "v35_c020"
+      ]
+    },
+    {
+      "name": "Extracting Output for Classification",
+      "description": "For classification tasks using an LLM, the output from the last token is used. This is because the last token's output contains attention scores with respect to all previous tokens, thus holding the maximum amount of information present in the sentence. This output is then used to predict the class (e.g., spam or not spam).",
+      "source_chunks": [
+        "v35_c016",
+        "v35_c017"
+      ]
+    },
+    {
+      "name": "Freezing Model Parameters",
+      "description": "To fine-tune specific parts of a pre-trained model, other parameters are frozen. This is achieved by setting the 'requires_grad' attribute of the parameters to False, preventing them from being updated during training. The new layers or modified parts, like the classification head, will have 'requires_grad' set to True by default, making them trainable.",
+      "source_chunks": [
+        "v35_c019",
+        "v35_c020"
+      ]
+    },
+    {
+      "name": "final layer normalization",
+      "description": "connects the output of the Transformer block to the final output head",
+      "source_chunks": [
+        "v35_c021"
+      ]
+    },
+    {
+      "name": "output head",
+      "description": "The parameters in this output head and the parameters in the final Transformer block final layer normalization are still random",
+      "source_chunks": [
+        "v35_c022"
+      ]
+    },
+    {
+      "name": "last output token",
+      "description": "contains all the information",
+      "source_chunks": [
+        "v35_c023"
+      ]
+    },
+    {
+      "name": "backpropagation",
+      "description": "the process by which the model will be trained",
+      "source_chunks": [
+        "v35_c023"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "7 is the training data point\n1 is the validation data and point two is the fraction of the testing data",
+      "language": "python",
+      "complete": true,
+      "description": "Represents the data split ratios for training, validation, and testing.",
+      "source_chunks": [
+        "v35_c003",
+        "v35_c004"
+      ]
+    },
+    {
+      "code": "for param in model.parameters():\n    param.requires_grad = False",
+      "language": "python",
+      "complete": true,
+      "description": "Freezes all parameters in the model by setting requires_grad to False.",
+      "source_chunks": [
+        "v35_c019"
+      ]
+    },
+    {
+      "code": "model.output_head = Linear(in_features=embedding_dimension, out_features=num_classes)",
+      "language": "python",
+      "complete": true,
+      "description": "Replaces the original output head with a new linear layer that maps from the embedding dimension to the number of classes.",
+      "source_chunks": [
+        "v35_c020"
+      ]
+    },
+    {
+      "code": "params.requires_grad = True",
+      "language": "python",
+      "complete": true,
+      "description": "Sets parameters to be trainable by setting requires_grad equal to true.",
+      "source_chunks": [
+        "v35_c021"
+      ]
+    },
+    {
+      "code": "outputs[:, -1, :]",
+      "language": "python",
+      "complete": true,
+      "description": "Extracts the last output row from the tensor.",
+      "source_chunks": [
+        "v35_c023"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The lecture series focuses on building Large Language Models from scratch, with the current lecture continuing a classification fine-tuning example.",
+      "source_chunks": [
+        "v35_c001"
+      ]
+    },
+    {
+      "point": "The goal is to perform model initialization with pre-trained weights and modify the GPT/LLM architecture for classification tasks.",
+      "source_chunks": [
+        "v35_c001"
+      ]
+    },
+    {
+      "point": "The hands-on project involves classifying emails as spam or not spam using a fine-tuned LLM.",
+      "source_chunks": [
+        "v35_c001"
+      ]
+    },
+    {
+      "point": "Steps covered so far include downloading the dataset, pre-processing it (balancing spam/non-spam counts), and creating data loaders.",
+      "source_chunks": [
+        "v35_c001",
+        "v35_c002",
+        "v35_c003"
+      ]
+    },
+    {
+      "point": "The SMS Spam Collection dataset from the UCI Machine Learning Repository is used.",
+      "source_chunks": [
+        "v35_c002"
+      ]
+    },
+    {
+      "point": "Data loaders convert the dataset into batches of input and target pairs, with inputs being token IDs and targets being 0 (no spam) or 1 (spam).",
+      "source_chunks": [
+        "v35_c002",
+        "v35_c003"
+      ]
+    },
+    {
+      "point": "Sentences are tokenized, converted to token IDs using a byte-pair encoder, and padded to a uniform length (120 tokens in the example).",
+      "source_chunks": [
+        "v35_c002",
+        "v35_c003"
+      ]
+    },
+    {
+      "point": "The data is split into 70% for training, 10% for validation, and 20% for testing.",
+      "source_chunks": [
+        "v35_c003",
+        "v35_c004"
+      ]
+    },
+    {
+      "point": "The next stage involves initializing the LLM, loading pre-trained GPT-2 weights, and modifying the architecture for fine-tuning.",
+      "source_chunks": [
+        "v35_c004"
+      ]
+    },
+    {
+      "point": "Pre-trained GPT-2 weights are loaded into the existing LLM architecture instead of pre-training from scratch to save computational resources.",
+      "source_chunks": [
+        "v35_c005"
+      ]
+    },
+    {
+      "point": "The GPT-2 small model with 124 million parameters is chosen for this task.",
+      "source_chunks": [
+        "v35_c006"
+      ]
+    },
+    {
+      "point": "The configuration includes vocabulary size (50257), context length (1024), dropout rate (0), and query-key-value bias (True).",
+      "source_chunks": [
+        "v35_c006"
+      ]
+    },
+    {
+      "point": "Text messages longer than the context length (1024 tokens) are truncated to match the context length.",
+      "source_chunks": [
+        "v35_c006"
+      ]
+    },
+    {
+      "point": "A function `download_and_load_gpt2` is used to download GPT-2 weights and model details, returning settings (configuration) and params (weights).",
+      "source_chunks": [
+        "v35_c007",
+        "v35_c008"
+      ]
+    },
+    {
+      "point": "The `params` dictionary contains token embeddings, positional embeddings, Transformer block parameters, and final normalization layer parameters.",
+      "source_chunks": [
+        "v35_c007",
+        "v35_c008"
+      ]
+    },
+    {
+      "point": "The `load_weights_into_GPT` function loads the downloaded GPT-2 parameters into the initialized GPT model instance.",
+      "source_chunks": [
+        "v35_c009"
+      ]
+    },
+    {
+      "point": "After loading weights, the model can generate text, demonstrating that the pre-trained parameters are functional.",
+      "source_chunks": [
+        "v35_c010"
+      ]
+    },
+    {
+      "point": "The pre-trained model, without fine-tuning for classification, struggles to answer instruction-based questions like 'Is the following text spam?'.",
+      "source_chunks": [
+        "v35_c011"
+      ]
+    },
+    {
+      "point": "Step two involves modifying the architecture by adding a classification head.",
+      "source_chunks": [
+        "v35_c012"
+      ]
+    },
+    {
+      "point": "For text generation, the output layer maps hidden states (768) to vocabulary size (50257) to predict the next token.",
+      "source_chunks": [
+        "v35_c012"
+      ]
+    },
+    {
+      "point": "For classification, the output layer is modified to map hidden states (768) to the number of classes (e.g., 2 for spam/not spam).",
+      "source_chunks": [
+        "v35_c013"
+      ]
+    },
+    {
+      "point": "The classification head can be added on top of a GPT architecture to use it as a classifier.",
+      "source_chunks": [
+        "v35_c014"
+      ]
+    },
+    {
+      "point": "It's not necessary to fine-tune all layers; lower layers capture general language semantics.",
+      "source_chunks": [
+        "v35_c014",
+        "v35_c015"
+      ]
+    },
+    {
+      "point": "The chosen fine-tuning strategy is to fine-tune the classification head, the final Transformer block, and the final layer normalization module.",
+      "source_chunks": [
+        "v35_c015",
+        "v35_c016"
+      ]
+    },
+    {
+      "point": "The remaining parameters (other Transformer blocks, embedding layers) are frozen.",
+      "source_chunks": [
+        "v35_c016"
+      ]
+    },
+    {
+      "point": "For classification, the output of the last token is used because it contains attention scores with respect to all previous tokens, holding the most information.",
+      "source_chunks": [
+        "v35_c017"
+      ]
+    },
+    {
+      "point": "The original output layer (mapping to 50257 classes) is replaced with a smaller output layer mapping to two classes (0 and 1).",
+      "source_chunks": [
+        "v35_c018"
+      ]
+    },
+    {
+      "point": "The number of output nodes in the classification head is set to the number of classes, making the approach general for multi-class classification.",
+      "source_chunks": [
+        "v35_c018"
+      ]
+    },
+    {
+      "point": "The original model architecture has 12 Transformer blocks and an output projection layer.",
+      "source_chunks": [
+        "v35_c019"
+      ]
+    },
+    {
+      "point": "To prepare the model for classification fine-tuning, all layers are initially frozen by setting 'requires_grad' to False.",
+      "source_chunks": [
+        "v35_c019"
+      ]
+    },
+    {
+      "point": "The parameters to be fine-tuned are the final output head, the final Transformer block, and the final LayerNorm module.",
+      "source_chunks": [
+        "v35_c019",
+        "v35_c020"
+      ]
+    },
+    {
+      "point": "Modifying the `model.output_head` structure sets its `requires_grad` attribute to True by default, making it trainable.",
+      "source_chunks": [
+        "v35_c020"
+      ]
+    },
+    {
+      "point": "The final Transformer block and the final layer normalization are made trainable.",
+      "source_chunks": [
+        "v35_c021"
+      ]
+    },
+    {
+      "point": "There is scope for experimentation by making different layers trainable or non-trainable.",
+      "source_chunks": [
+        "v35_c021"
+      ]
+    },
+    {
+      "point": "The last row (last token) is used for prediction because it contains the most information.",
+      "source_chunks": [
+        "v35_c022"
+      ]
+    },
+    {
+      "point": "To fine-tune the model for spam or not spam classification, focus on a single output token (the last one).",
+      "source_chunks": [
+        "v35_c022"
+      ]
+    },
+    {
+      "point": "The reason '-1' is in the middle of the slicing command is that the number of rows is in the second position of the tensor dimensions.",
+      "source_chunks": [
+        "v35_c023"
+      ]
+    },
+    {
+      "point": "To train the model, a loss function needs to be defined, and backpropagation needs to be implemented.",
+      "source_chunks": [
+        "v35_c023"
+      ]
+    },
+    {
+      "point": "The next steps involve detailing the process of transforming the last token into class label predictions, calculating model accuracy, and defining the loss function.",
+      "source_chunks": [
+        "v35_c023"
+      ]
+    },
+    {
+      "point": "The model is now ready to be fine-tuned.",
+      "source_chunks": [
+        "v35_c024"
+      ]
+    },
+    {
+      "point": "The next steps include implementing loss and accuracy evaluation utilities, fine-tuning the model, and testing it on new data.",
+      "source_chunks": [
+        "v35_c024"
+      ]
+    }
+  ],
+  "video_id": "izyxvl-2JlM",
+  "extracted_at": "2026-04-18T13:05:16.560665",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 24
+}

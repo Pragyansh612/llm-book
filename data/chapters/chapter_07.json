@@ -1,0 +1,50 @@
+{
+  "chapter_number": 7,
+  "title": "Coding an LLM Tokenizer from Scratch",
+  "content": "In this chapter, we explore the fundamental process of tokenization and build a tokenizer from scratch. Building on the foundational concepts of data preparation for LLMs introduced in previous stages, we will cover:\n\n*   The definition and importance of tokenization.\n*   The steps involved in preparing input text for LLMs.\n*   Implementing tokenization using Python and regular expressions.\n*   Creating a vocabulary and assigning token IDs.\n*   Understanding special tokens like UNK, BOS, EOS, and padding tokens.\n*   Implementing encoder and decoder methods for tokenization.\n\nBuilding a large language model typically proceeds in three stages [v07_c002]. Stage one involves understanding the basic mechanisms of an LLM, including data preparation, attention mechanisms, and the LLM architecture [v07_c002]. Stage two focuses on pre-training and building the foundational model, encompassing the training loop, model evaluation, and loading pre-trained weights [v07_c002]. Stage three involves fine-tuning the model on smaller, specific datasets to create useful applications [v07_c002]. This lecture delves into the first aspect of stage one: data preparation and sampling [v07_c002].\n\nTokenization is the crucial first step in the data preparation pipeline for LLMs [v07_c001, v07_c002]. At its most basic, tokenization is the process of breaking down a sentence into individual words [v07_c001]. However, for building LLMs, this process is more detailed [v07_c001]. Input text is not fed directly into an LLM; it must first be tokenized into individual tokens [v07_c003, v07_c005]. After tokenization, these tokens are converted into token IDs [v07_c003, v07_c004]. The final step before feeding data into the LLM is converting these token IDs into vector embeddings, a topic for a separate lecture [v07_c003, v07_c005].\n\nThe process of tokenization can be broadly broken down into three steps [v07_c003]. The first step is to split the text into individual word and subword tokens [v07_c003, v07_c004]. The second step is converting these tokens into token IDs [v07_c003, v07_c004]. The third step, which is not covered in this lecture, involves encoding these token IDs into vector representation as part of vector embedding [v07_c003].\n\nLet's consider an example of tokenization [v07_c004]. Given the input text \"This is an example\", the first step is to split it into individual tokens: \"This\", \"is\", \"an\", \"example\" [v07_c004]. The second step is to convert each token into a unique token ID [v07_c004]. For instance, \"This\" might be assigned token ID 14013, \"is\" token ID 2011, \"an\" token ID 302, and \"example\" token ID 1134 [v07_c004]. Each unique token is mapped to a unique integer called a token ID [v07_c045]. These token IDs are then converted into token embeddings or vector embeddings, which are fed as input data to the LLM [v07_c005].\n\nTo implement tokenization, we can use Python's built-in 're' library, which allows us to split text into tokens using regular expressions [v07_c009, v07_c010, v07_c011, v07_c014, v07_c015]. For example, we can use the whitespace pattern '\\s' to split text [v07_c010]. Decisions must be made about handling whitespace; it can be removed to reduce computational requirements, or kept if the model is sensitive to text structure, such as in programming code where indentation is significant [v07_c012, v07_c013].\n\nA vocabulary is created by collecting all unique tokens from the pre-processed text [v07_c045]. This vocabulary acts as a dictionary, mapping tokens to their corresponding token IDs [v07_c045]. When encountering a word not present in the vocabulary, an unknown token, often represented as 'UNK', is used [v07_c031, v07_c046].\n\nSpecial tokens are also important in tokenization [v07_c041, v07_c046]. The Begin Of Sentence (BOS) token signifies the start of a text, indicating where a piece of context begins [v07_c041]. The End Of Sentence (EOS) token is positioned at the end of a text and is useful for concatenating multiple unrelated texts [v07_c041]. The padding token is used when training LLMs with batch sizes larger than one; shorter texts in a batch are extended to the length of the longest text using this token to ensure uniform batch length [v07_c041]. The end of text token can also be used to separate multiple text sources fed to the encoder [v07_c046].\n\nWe can implement an encoder method that converts sample text into tokens and then assigns token IDs based on the vocabulary [v07_c022]. Conversely, a decoder method performs the reverse mapping: starting with token IDs, it converts them into individual tokens and then reconstructs the original text [v07_c022]. A decoder is essentially a reverse mapping of the vocabulary [v07_c022].\n\nFor demonstration purposes, we will use the book \"The Verdict\" by Edith Wharton, published around 1908, as our dataset [v07_c005, v07_c006].",
+  "citations_used": [
+    "v07_c001",
+    "v07_c002",
+    "v07_c003",
+    "v07_c004",
+    "v07_c005",
+    "v07_c006",
+    "v07_c009",
+    "v07_c010",
+    "v07_c011",
+    "v07_c012",
+    "v07_c013",
+    "v07_c014",
+    "v07_c015",
+    "v07_c022",
+    "v07_c031",
+    "v07_c041",
+    "v07_c045",
+    "v07_c046"
+  ],
+  "new_terms_defined": [
+    "tokenization",
+    "token",
+    "token IDs",
+    "vocabulary",
+    "decoder",
+    "encode method",
+    "decode method",
+    "UNK token",
+    "end of text token",
+    "BOS token",
+    "EOS token",
+    "padding token",
+    "token ID",
+    "unknown token",
+    "subword tokens"
+  ],
+  "_meta": {
+    "video_id": "rsy5Ragmso8",
+    "citation_coverage": 0.5814,
+    "cited_sentences": 25,
+    "total_sentences": 43,
+    "generated_at": "2026-04-18T13:14:45.987255",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

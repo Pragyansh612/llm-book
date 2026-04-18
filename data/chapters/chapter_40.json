@@ -1,0 +1,29 @@
+{
+  "chapter_number": 40,
+  "title": "Instruction Fine-tuning: Loading Pre-trained LLM Weights",
+  "content": "In this chapter, we explore the process of loading pre-trained LLM weights for instruction fine-tuning. Building on the previous stages of data preparation, we will cover:\n\n*   Understanding instruction fine-tuning\n*   The concept of loading pre-trained weights\n*   Benefits of reusing pre-trained weights\n*   Exploring GPT-2 model configurations\n*   Implementing the weight loading process\n\nInstruction fine-tuning refers to training a pre-trained LLM with a specific dataset to teach it to correctly follow instructions [v40_c001]. In the pre-training phase, parameters are trained on a vast amount of data, bringing the model to a knowledgeable state [v40_c002, v40_c004]. Loading a pre-trained LLM involves initializing the trainable weights of an LLM architecture with values obtained from a pre-trained model, rather than starting from random initialization [v40_c001, v40_c002, v40_c003, v40_c004, v40_c008].\n\nWithin an LLM architecture, trainable weights are parameters that are adjusted during training [v40_c002]. These include weights in multi-head attention (query, key, value matrices), feedforward neural networks, layer normalization (scale and shift parameters), and token and positional embedding layers [v40_c002]. When OpenAI released GPT-2 weights, they provided them for multiple models with varying parameter sizes: 124 million, 155.8 million, 345 million, and 774 million [v40_c002, v40_c003, v40_c005]. These correspond to different folders from which weights can be downloaded [v40_c002].\n\nReusing pre-trained weights offers significant advantages because a substantial amount of information is already captured correctly, such as the semantic meaning in token embeddings [v40_c003]. Training a large neural network from scratch would require a very long time and considerable computational resources [v40_c003]. By reusing pre-trained weights, the model begins from a much more knowledgeable state instead of random initialization, which significantly reduces the computational time and resources needed for training or fine-tuning [v40_c003, v40_c004]. The fine-tuning process always occurs after pre-training, where the model is brought to a knowledgeable state before being trained on a specific dataset to further improve its weights and parameters [v40_c004].\n\nFor this instruction fine-tuning task, we will use the GPT-2 medium model, which has 355 million parameters [v40_c005]. This specific configuration has a context size of 1024, 24 Transformer blocks, and 16 attention heads per block [v40_c005, v40_c007, v40_c011]. The weights for this model require approximately 1.42 GB of space, so ensure you have sufficient storage on your local machine [v40_c005]. The base configuration includes a vocabulary size of 50257 and a context length of 1024 [v40_c006]. We set the dropout rate to zero and the query, key, value bias to true, which means bias terms will be initialized along with the weight matrices [v40_c005, v40_c006].\n\nTo load these weights, we first import the `download_and_load_gpt2` function, which downloads and pre-processes the GPT-2 parameters from seven files into a `params` dictionary [v40_c007, v40_c008]. This dictionary organizes weights for Transformer blocks, token embeddings, positional embeddings, and the final normalization layer, making them easily accessible [v40_c008]. The `params` dictionary is then used in conjunction with the `load_weights_into_GPT` function to map these downloaded parameters into the constructed GPT model architecture, assigning the pre-trained values to the corresponding trainable parameters [v40_c008, v40_c009].\n\nUsers can select different GPT-2 model sizes based on their hardware capabilities; for instance, GPT-2 small (124 million parameters) is suitable for lower-spec machines, while larger models are recommended for systems with GPU access [v40_c009]. Before proceeding with fine-tuning, the performance of the pre-trained LLM can be evaluated on validation tasks by comparing its output to the expected response [v40_c009, v40_c010]. This evaluation helps gauge how far the model is from the desired outcome, even without specific training on the task [v40_c010]. The `generate` function, when called, uses the model and trained weights to generate new tokens, with the maximum number of new tokens to generate as a parameter [v40_c011].",
+  "citations_used": [
+    "v40_c001",
+    "v40_c002",
+    "v40_c004",
+    "v40_c003",
+    "v40_c008",
+    "v40_c005",
+    "v40_c006",
+    "v40_c007",
+    "v40_c009",
+    "v40_c010",
+    "v40_c011"
+  ],
+  "new_terms_defined": [
+    "instruction fine-tuning"
+  ],
+  "_meta": {
+    "video_id": "__OiQznq4ao",
+    "citation_coverage": 0.5833,
+    "cited_sentences": 14,
+    "total_sentences": 24,
+    "generated_at": "2026-04-18T13:27:55.634397",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

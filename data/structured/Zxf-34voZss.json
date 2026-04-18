@@ -1,0 +1,446 @@
+{
+  "video_id": "Zxf-34voZss",
+  "definitions": {
+    "context size": {
+      "text": "how many tokens you are going to see before predicting the next token",
+      "source_chunks": [
+        "v28_c002"
+      ]
+    },
+    "stride": {
+      "text": "if you see between the input one and input two there is no overlap right because the stride is equal to four so the stride is usually equal to the context size",
+      "source_chunks": [
+        "v28_c003"
+      ]
+    },
+    "logit tensor": {
+      "text": "the output tensor which is called as the logit tensor",
+      "source_chunks": [
+        "v28_c004"
+      ]
+    },
+    "cross-entropy loss": {
+      "text": "we employ the cross-entropy loss and we find this negative log likelihood",
+      "source_chunks": [
+        "v28_c007"
+      ]
+    },
+    "epoch": {
+      "text": "one Epoch is going through the entire training set once",
+      "source_chunks": [
+        "v28_c008"
+      ]
+    },
+    "backward pass": {
+      "text": "the backward pass allows us to calculate the gradients of the loss",
+      "source_chunks": [
+        "v28_c008",
+        "v28_c009"
+      ]
+    },
+    "AdamW": {
+      "text": "AdamW is a variation of Adam which uses weight Decay",
+      "source_chunks": [
+        "v28_c015",
+        "v28_c022"
+      ]
+    },
+    "hyper parameters": {
+      "text": "these are generally called hyper parameters because we need to tune them",
+      "source_chunks": [
+        "v28_c023"
+      ]
+    },
+    "overfitting": {
+      "text": "this is a classic sign of overfitting",
+      "source_chunks": [
+        "v28_c025"
+      ]
+    },
+    "memorizes the training data": {
+      "text": "the model memorizes the training data",
+      "source_chunks": [
+        "v28_c027"
+      ]
+    },
+    "decoding strategies": {
+      "text": "these are called as decoding strategies",
+      "source_chunks": [
+        "v28_c029"
+      ]
+    },
+    "temperature scaling": {
+      "text": "strategies such as temperature scaling",
+      "source_chunks": [
+        "v28_c029"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM pre-training stage",
+      "description": "we have found out or rather we have understood the method which which is used to calculate the training and the validation losses for a large language model",
+      "source_chunks": [
+        "v28_c001"
+      ]
+    },
+    {
+      "name": "input and Target pairs",
+      "description": "the training data and the validation data itself needs to be divided into input and targets within the data itself and we do that using something which is called as the data loader",
+      "source_chunks": [
+        "v28_c002"
+      ]
+    },
+    {
+      "name": "data loader",
+      "description": "what the data loader does is that it looks at a data set and it creates these input and Target pairs",
+      "source_chunks": [
+        "v28_c002"
+      ]
+    },
+    {
+      "name": "LLM architecture",
+      "description": "we take the first batch take the second batch take the third batch Etc and pass all of these batches into this LLM architecture which we have built",
+      "source_chunks": [
+        "v28_c004"
+      ]
+    },
+    {
+      "name": "Transformer block",
+      "description": "all the magic happens the Transformer has multiple layers such as normalization multi-ad attention Dropout shortcut connection feedforward Network Dropout another shortcut connection Etc",
+      "source_chunks": [
+        "v28_c004"
+      ]
+    },
+    {
+      "name": "output head",
+      "description": "followed by a output head or output neural network",
+      "source_chunks": [
+        "v28_c004"
+      ]
+    },
+    {
+      "name": "softmax",
+      "description": "we need to implement the softmax and convert this into Vector of probabilities",
+      "source_chunks": [
+        "v28_c005"
+      ]
+    },
+    {
+      "name": "negative log likelihood",
+      "description": "we employ the cross-entropy loss and we find this negative log likelihood",
+      "source_chunks": [
+        "v28_c007"
+      ]
+    },
+    {
+      "name": "GPT architecture",
+      "description": "all the parameters in the GPT architecture here all of the parameters we'll take a look at them shortly we are going to optimize them",
+      "source_chunks": [
+        "v28_c007"
+      ]
+    },
+    {
+      "name": "pre-training loop",
+      "description": "we are going to try to minimize the loss function as much as possible",
+      "source_chunks": [
+        "v28_c008"
+      ]
+    },
+    {
+      "name": "gradient descent",
+      "description": "the way to update the model weights so this is just a simple gradient descent which I have shown in the actual code we'll use a version which is called Adam",
+      "source_chunks": [
+        "v28_c015"
+      ]
+    },
+    {
+      "name": "loss function landscape",
+      "description": "if this is the loss function landscape and if we start from somewhere here our goal is to make the optimization so that at the end we reach this Minima where the loss function is minimized",
+      "source_chunks": [
+        "v28_c010"
+      ]
+    },
+    {
+      "name": "token embeddings",
+      "description": "the embedding parameters have the token embeddings whose size is equal to the vocabulary size multiplied by the embedding Dimension",
+      "source_chunks": [
+        "v28_c012"
+      ]
+    },
+    {
+      "name": "positional embeddings",
+      "description": "the positional embedding which is defined by the context size multiplied by the embedding Dimension",
+      "source_chunks": [
+        "v28_c012"
+      ]
+    },
+    {
+      "name": "multi-head attention",
+      "description": "we have the query key and value trainable weights so there are three matrices here and each M each each matrice has dimension of 768 which is the input embedding and the output embed embedding which are generally same in this multi- tension and multiplied by three because we have query key and value three matrices",
+      "source_chunks": [
+        "v28_c013"
+      ]
+    },
+    {
+      "name": "feedforward neural network",
+      "description": "the feedforward neural network is like this expansion contraction type of a setting where we have the input equal to the embedding Dimension that's projected into an hidden layer which whose dimensions are four times the embedding Dimension and then we compress it back to the original Dimension",
+      "source_chunks": [
+        "v28_c013"
+      ]
+    },
+    {
+      "name": "weight decay",
+      "description": "Adam W is another version of Adam where we specify the learning rate and we specify the weight decay",
+      "source_chunks": [
+        "v28_c023"
+      ]
+    },
+    {
+      "name": "evaluate model function",
+      "description": "calculate the loss over the training and the validation set and we ensure that the mod model is in evaluation mode with gradient tracking and Dropout disabled",
+      "source_chunks": [
+        "v28_c017",
+        "v28_c020"
+      ]
+    },
+    {
+      "name": "generate and print sample function",
+      "description": "it's a convenience function that we use to track whether the model improves during training because we will be able to see what text is being generated",
+      "source_chunks": [
+        "v28_c019",
+        "v28_c020"
+      ]
+    },
+    {
+      "name": "GPT model class",
+      "description": "the model which we are defining is an instance of the GPT model class which we have already defined before",
+      "source_chunks": [
+        "v28_c021"
+      ]
+    },
+    {
+      "name": "GPT configuration",
+      "description": "this is the GPT configuration which I'm using",
+      "source_chunks": [
+        "v28_c022"
+      ]
+    },
+    {
+      "name": "Adam optimizer",
+      "description": "for all modern machine learning algorithms for classification regression Adam has now become the go-to optimizer of choice for all of these algorithms because it works very well it avoids local Minima and it leads to faster convergence as well",
+      "source_chunks": [
+        "v28_c022"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "P new = P old - step_size * loss_gradient",
+      "language": "python",
+      "complete": true,
+      "description": "the new value of a parameter is calculated by subtracting the product of the step size and the loss gradient from the old value.",
+      "source_chunks": [
+        "v28_c009"
+      ]
+    },
+    {
+      "code": "loss.backward()",
+      "language": "python",
+      "complete": true,
+      "description": "computes the entire backward pass in just one line of command",
+      "source_chunks": [
+        "v28_c011",
+        "v28_c016",
+        "v28_c019"
+      ]
+    },
+    {
+      "code": "optimizer.step()",
+      "language": "python",
+      "complete": true,
+      "description": "it essentially looks at this update Rule and it will update the parameter values based on the gradient values which are obtained",
+      "source_chunks": [
+        "v28_c016"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The dataset used is 'The Verdict', an open-source book with approximately 5,000-5,500 tokens and 20,000 characters.",
+      "source_chunks": [
+        "v28_c001"
+      ]
+    },
+    {
+      "point": "The dataset is divided into training (90%) and validation (10%) sets.",
+      "source_chunks": [
+        "v28_c002"
+      ]
+    },
+    {
+      "point": "Input and target pairs are created by shifting the data by one token to the right, where the target is the input shifted.",
+      "source_chunks": [
+        "v28_c003"
+      ]
+    },
+    {
+      "point": "The LLM architecture includes tokenization, embedding, positional embedding, dropout, Transformer blocks, normalization, and an output head.",
+      "source_chunks": [
+        "v28_c004"
+      ]
+    },
+    {
+      "point": "The logit tensor's shape is (batch_size, context_size, vocabulary_size).",
+      "source_chunks": [
+        "v28_c005"
+      ]
+    },
+    {
+      "point": "Softmax is applied to the logit tensor to convert it into probabilities for the next token.",
+      "source_chunks": [
+        "v28_c005"
+      ]
+    },
+    {
+      "point": "The goal of training is to minimize the cross-entropy loss, making the predicted probabilities as close to 1 as possible for the target tokens.",
+      "source_chunks": [
+        "v28_c007"
+      ]
+    },
+    {
+      "point": "The pre-training loop involves multiple epochs, processing batches, calculating loss, performing backpropagation to get gradients, and updating model weights.",
+      "source_chunks": [
+        "v28_c008",
+        "v28_c009"
+      ]
+    },
+    {
+      "point": "The backward pass calculates the gradients of the loss with respect to all model parameters.",
+      "source_chunks": [
+        "v28_c009"
+      ]
+    },
+    {
+      "point": "Model weights are updated using the formula: P_new = P_old - step_size * loss_gradient.",
+      "source_chunks": [
+        "v28_c009"
+      ]
+    },
+    {
+      "point": "The total number of parameters in the GPT model discussed is around 161-162 million.",
+      "source_chunks": [
+        "v28_c011",
+        "v28_c012",
+        "v28_c014"
+      ]
+    },
+    {
+      "point": "The number of parameters comes from embedding layers (token and positional), Transformer blocks (multi-head attention, feedforward network), and the final output layer.",
+      "source_chunks": [
+        "v28_c012",
+        "v28_c013",
+        "v28_c014"
+      ]
+    },
+    {
+      "point": "The `loss.backward()` method in PyTorch/TensorFlow computes the entire backward pass in one line.",
+      "source_chunks": [
+        "v28_c011",
+        "v28_c016"
+      ]
+    },
+    {
+      "point": "The training loop processes batches, calculates loss, performs `loss.backward()`, and then `optimizer.step()` to update weights.",
+      "source_chunks": [
+        "v28_c016"
+      ]
+    },
+    {
+      "point": "Evaluation frequency determines how often training and validation losses are printed (e.g., every five batches).",
+      "source_chunks": [
+        "v28_c018"
+      ]
+    },
+    {
+      "point": "A sample text is generated and printed after each epoch to visualize the LLM's progress.",
+      "source_chunks": [
+        "v28_c019"
+      ]
+    },
+    {
+      "point": "The `evaluate_model` function calculates loss for both training and validation sets, ensuring the model is in evaluation mode with gradients and dropout disabled.",
+      "source_chunks": [
+        "v28_c020"
+      ]
+    },
+    {
+      "point": "The `generate_and_print_sample` function takes a starting text snippet and generates subsequent tokens to track model improvement.",
+      "source_chunks": [
+        "v28_c021"
+      ]
+    },
+    {
+      "point": "The GPT model instance is created using a defined GPT model class and configuration.",
+      "source_chunks": [
+        "v28_c021",
+        "v28_c022"
+      ]
+    },
+    {
+      "point": "The AdamW optimizer is used, which is a variation of Adam incorporating weight decay.",
+      "source_chunks": [
+        "v28_c022"
+      ]
+    },
+    {
+      "point": "Hyperparameters like learning rate, weight decay, and number of epochs can be tuned to influence training.",
+      "source_chunks": [
+        "v28_c023"
+      ]
+    },
+    {
+      "point": "Training a model with ~160 million parameters on a MacBook Air took 6.6 minutes for 10 epochs.",
+      "source_chunks": [
+        "v28_c024"
+      ]
+    },
+    {
+      "point": "The training loss decreased significantly, while the validation loss stagnated, indicating overfitting.",
+      "source_chunks": [
+        "v28_c025",
+        "v28_c027"
+      ]
+    },
+    {
+      "point": "Early in training, the LLM generated repetitive characters (commas); later, it started generating more coherent text.",
+      "source_chunks": [
+        "v28_c025",
+        "v28_c026"
+      ]
+    },
+    {
+      "point": "The model memorized parts of the training data, a sign of overfitting, especially with a small dataset.",
+      "source_chunks": [
+        "v28_c026",
+        "v28_c027",
+        "v28_c028"
+      ]
+    },
+    {
+      "point": "In practice, larger datasets (millions of tokens) are used for fewer epochs to mitigate overfitting.",
+      "source_chunks": [
+        "v28_c028"
+      ]
+    },
+    {
+      "point": "The next lecture will cover decoding strategies (like temperature scaling) to control randomness and improve model predictions.",
+      "source_chunks": [
+        "v28_c029"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-18T07:25:21.073629",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 30
+}

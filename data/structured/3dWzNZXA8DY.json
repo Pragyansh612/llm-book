@@ -1,0 +1,235 @@
+{
+  "video_id": "3dWzNZXA8DY",
+  "definitions": {
+    "large language model": {
+      "text": "at its simplest form an LLM is just a neural network which is designed to understand generate and respond to humanik text",
+      "source_chunks": [
+        "v02_c002"
+      ]
+    },
+    "neural network": {
+      "text": "we have input data which feeds into a layer of neurons and bunch of these layers are stacked together and we have the output layer the reason it's called a neural network it's because these neurons represent the circuitry in our brain",
+      "source_chunks": [
+        "v02_c003"
+      ]
+    },
+    "deep neural networks": {
+      "text": "deep neural networks are shown to have a huge number of applications in image detection text Generation Um self driving cars then let's say if you want to detect whether patient has brain tumor or not they have huge number of applications",
+      "source_chunks": [
+        "v02_c003"
+      ]
+    },
+    "LLM": {
+      "text": "they are deep neural networks trained on massive amount of data which help to do specific tasks such as understanding generating and respond to human like text and in many cases they also respond like humans",
+      "source_chunks": [
+        "v02_c005"
+      ]
+    },
+    "Transformer architecture": {
+      "text": "for LLMs the secret sauce is Transformer architecture",
+      "source_chunks": [
+        "v02_c010",
+        "v02_c011"
+      ]
+    },
+    "Artificial Intelligence": {
+      "text": "any machine which is remotely behaving like humans or it has some sort of intelligence that comes under the bucket of AI That's the biggest bucket",
+      "source_chunks": [
+        "v02_c013"
+      ]
+    },
+    "machine learning": {
+      "text": "basically machines which learn they adapt based on how the user is interacting with them",
+      "source_chunks": [
+        "v02_c014"
+      ]
+    },
+    "deep learning": {
+      "text": "deep learning usually only involves neural networks",
+      "source_chunks": [
+        "v02_c015"
+      ]
+    },
+    "generative AI": {
+      "text": "generative AI you you can think of as a mixture of large language models plus deep learning why because generative AI also deals with other modalities like image sound video Etc it deals with all of those modalities",
+      "source_chunks": [
+        "v02_c017"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM vs earlier NLP models",
+      "description": "earlier NLP models were designed for specific tasks modern LLMs can do a wide range of NLP tasks",
+      "source_chunks": [
+        "v02_c009"
+      ]
+    },
+    {
+      "name": "LLM vs earlier NLP models",
+      "description": "earlier LLM models or earlier language models I should say could not write an email from Custom instructions it was very difficult for them to do that now if you think of modern LLM such as chat GPT and this task is almost trivial for chat GPT",
+      "source_chunks": [
+        "v02_c009"
+      ]
+    },
+    {
+      "name": "LLM vs earlier NLP models",
+      "description": "they are broad they can do a wide range of generic tasks and second is their applications are endless much more than the earlier models",
+      "source_chunks": [
+        "v02_c010"
+      ]
+    },
+    {
+      "name": "AI, ML, DL, LLM hierarchy",
+      "description": "start from the outermost sphere or the broadest domain that is artificial intelligence that is the biggest umbrella under this big umbrella comes a smaller umbrella which is machine learning under this machine learning comes yet another smaller umbr umbrella which is called Deep learning and within that the smallest umbrella that's the large language models",
+      "source_chunks": [
+        "v02_c013"
+      ]
+    },
+    {
+      "name": "AI vs ML",
+      "description": "this is an example of AI because it covers intelligence right Lanza chat assistant can be thought of to be intelligent but this is Rule based intelligence it's not learning based on your responses",
+      "source_chunks": [
+        "v02_c014"
+      ]
+    },
+    {
+      "name": "ML vs DL",
+      "description": "deep learning usually only involves neural networks but machine learning involves neural networks plus other fields and one such field is decision trees",
+      "source_chunks": [
+        "v02_c015"
+      ]
+    },
+    {
+      "name": "DL vs LLM",
+      "description": "deep learning as we saw involves images also but large like this involved images even this project involved images but large language models do not involve images they only deal with text and that's why they are a further subset of deep learning",
+      "source_chunks": [
+        "v02_c017"
+      ]
+    },
+    {
+      "name": "Generative AI vs LLM",
+      "description": "generative AI can be thought of as a mixture of LLM and deep learning",
+      "source_chunks": [
+        "v02_c017"
+      ]
+    },
+    {
+      "name": "Generative AI vs LLM",
+      "description": "in the field of generative AI we don't just deal with text but we deal with other modalities of media like image like audio like video Etc",
+      "source_chunks": [
+        "v02_c018"
+      ]
+    },
+    {
+      "name": "LLM Applications",
+      "description": "LLMs can be used to create new content",
+      "source_chunks": [
+        "v02_c018"
+      ]
+    },
+    {
+      "name": "LLM Applications",
+      "description": "you can use LLMs as chat bots",
+      "source_chunks": [
+        "v02_c019"
+      ]
+    },
+    {
+      "name": "LLM Applications",
+      "description": "machine translation",
+      "source_chunks": [
+        "v02_c020"
+      ]
+    },
+    {
+      "name": "LLM Applications",
+      "description": "new text generation such as writing poems writing books writing media articles news articles",
+      "source_chunks": [
+        "v02_c020"
+      ]
+    },
+    {
+      "name": "LLM Applications",
+      "description": "LLMs can also be used for sentiment analysis",
+      "source_chunks": [
+        "v02_c020"
+      ]
+    }
+  ],
+  "code_snippets": [],
+  "key_points": [
+    {
+      "point": "LLMs are neural networks designed to understand, generate, and respond to human-like text.",
+      "source_chunks": [
+        "v02_c002"
+      ]
+    },
+    {
+      "point": "The 'large' in LLM refers to the massive number of parameters, often in the billions or trillions.",
+      "source_chunks": [
+        "v02_c005",
+        "v02_c006",
+        "v02_c007",
+        "v02_c008"
+      ]
+    },
+    {
+      "point": "LLMs are called 'language' models because they primarily deal with text and perform natural language processing tasks.",
+      "source_chunks": [
+        "v02_c008"
+      ]
+    },
+    {
+      "point": "LLMs have become popular because they can perform a wide range of NLP tasks, unlike earlier models designed for specific tasks.",
+      "source_chunks": [
+        "v02_c009"
+      ]
+    },
+    {
+      "point": "The Transformer architecture is considered the 'secret sauce' behind the success of LLMs.",
+      "source_chunks": [
+        "v02_c010",
+        "v02_c011"
+      ]
+    },
+    {
+      "point": "The paper 'Attention Is All You Need' introduced the Transformer architecture in 2017.",
+      "source_chunks": [
+        "v02_c011",
+        "v02_c012"
+      ]
+    },
+    {
+      "point": "AI is the broadest field, followed by Machine Learning, then Deep Learning, and finally LLMs as a subset of Deep Learning.",
+      "source_chunks": [
+        "v02_c013",
+        "v02_c017"
+      ]
+    },
+    {
+      "point": "Generative AI is a mixture of LLMs and Deep Learning, dealing with various modalities like text, images, sound, and video.",
+      "source_chunks": [
+        "v02_c017"
+      ]
+    },
+    {
+      "point": "LLM applications include content creation, chatbots, machine translation, new text generation, and sentiment analysis.",
+      "source_chunks": [
+        "v02_c018",
+        "v02_c019",
+        "v02_c020"
+      ]
+    },
+    {
+      "point": "Understanding the foundations and 'nuts and bolts' of LLMs is crucial for making a significant impact, rather than just using pre-written code.",
+      "source_chunks": [
+        "v02_c022",
+        "v02_c023"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:21:29.073452",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 23
+}

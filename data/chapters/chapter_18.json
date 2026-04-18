@@ -1,0 +1,50 @@
+{
+  "chapter_number": 18,
+  "title": "Multi-Head Attention Part 2: Efficient Implementation",
+  "content": "In this chapter, we explore an efficient implementation of Multi-Head Attention. Building on the foundational understanding of the self-attention mechanism, we will cover: the concept of multi-head attention with weight splits, input representation, output dimension and head configuration, weight matrix initialization, query, key, and value calculation, unrolling dimensions for heads, grouping by heads, attention score calculation, attention score matrix interpretation, and causal attention masking.\n\nIn the previous implementation of multi-head attention, multiple weight matrices were created for each attention head, leading to numerous matrix multiplications [v18_c001]. For instance, if a model used 96 attention heads, it would require 96 multiplications to obtain the queries matrix, another 96 for the keys matrix, and 96 for the values matrix, which is inefficient [v18_c001, v18_c002]. The new approach, termed multi-head attention with weight splits, significantly reduces these initial matrix multiplications [v18_c002, v18_c003].\n\nThe input to the attention mechanism has three dimensions: batch size, the number of tokens, and the input dimension (D_in), where D_in represents the dimension of the vector embedding for each token [v18_c007, v18_c008]. Two crucial decisions are made when configuring multi-head attention: the output dimension (D_out) for each token's context vector, and the number of attention heads [v18_c008, v18_c009]. The dimension of each attention head, known as head_dim, is calculated by dividing the output dimension (D_out) by the total number of heads [v18_c009, v18_c010].\n\nTrainable weight matrices (W_k, W_q, W_v) are initialized with dimensions D_in multiplied by D_out [v18_c010, v18_c011]. The input is then multiplied with these initialized weight matrices to obtain the keys, queries, and values matrices, each having dimensions of batch size, number of tokens, and D_out [v18_c012].\n\nTo accommodate multiple heads, the last dimension (D_out) of the keys, queries, and values is unrolled. This process expands the tensors from a 3D shape (batch, tokens, D_out) to a 4D shape (batch, tokens, num_heads, head_dim) [v18_c013, v18_c014, v18_c015, v18_c016]. Subsequently, the dimensions are transposed to group the data by the number of heads rather than by the number of tokens, changing the tensor shape from (batch, num_heads, tokens, head_dim) to (batch, tokens, num_heads, head_dim) [v18_c017, v18_c018, v18_c019, v18_c020]. This grouping is essential for the parallel computation of attention scores for each head.\n\nAttention scores are computed by multiplying the queries matrix with the transpose of the keys matrix, ensuring that each head's queries are multiplied with the corresponding head's keys transpose [v18_c020, v18_c021, v18_c022]. The resulting attention score matrix has dimensions (batch, num_heads, num_tokens, num_tokens) [v18_c022, v18_c023, v18_c024]. Each block within this matrix, corresponding to a specific head, illustrates the attention scores between each token (row) and all other tokens (column) [v18_c023, v18_c024].\n\nFor implementing causal attention, elements above the main diagonal in the attention scores matrix are set to negative infinity [v18_c025, v18_c026, v18_c029]. This masking ensures that a token can only attend to itself and preceding tokens in the sequence [v18_c025, v18_c026, v18_c029]. After applying the softmax function, the attention weights matrix retains the same dimensions as the attention scores: (batch size, number of heads, number of tokens, number of tokens) [v18_c028]. The ultimate aim of all attention mechanisms is to compute the context Vector matrix [v18_c031].\n\nThis efficient procedure, implementing multi-head attention with weight splits, is considerably more efficient than previous methods [v18_c002]. Instead of maintaining separate classes for multi-head attention wrappers and causal attention modules, both functionalities are integrated into a single multi-head attention class [v18_c005]. This consolidation, along with the weight splitting technique, streamlines the computation and reduces the number of initial matrix multiplications [v18_c003, v18_c005]. The larger initial weight matrices inherently include the head dimension, and the resulting queries, keys, and values are then split based on the number of heads [v18_c003, v18_c004]. The output dimension, D_out, is the dimension of the context vector for each token, and its value must be decided upon [v18_c009].",
+  "citations_used": [
+    "v18_c001",
+    "v18_c002",
+    "v18_c003",
+    "v18_c004",
+    "v18_c005",
+    "v18_c007",
+    "v18_c008",
+    "v18_c009",
+    "v18_c010",
+    "v18_c011",
+    "v18_c012",
+    "v18_c013",
+    "v18_c014",
+    "v18_c015",
+    "v18_c016",
+    "v18_c017",
+    "v18_c018",
+    "v18_c019",
+    "v18_c020",
+    "v18_c021",
+    "v18_c022",
+    "v18_c023",
+    "v18_c024",
+    "v18_c025",
+    "v18_c026",
+    "v18_c028",
+    "v18_c029",
+    "v18_c031"
+  ],
+  "new_terms_defined": [
+    "multi-head attention with weight splits",
+    "D out",
+    "head dim",
+    "context Vector",
+    "attention weights"
+  ],
+  "_meta": {
+    "video_id": "K5u9eEaoxFg",
+    "citation_coverage": 0.2692,
+    "cited_sentences": 7,
+    "total_sentences": 26,
+    "generated_at": "2026-04-18T13:19:11.798028",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

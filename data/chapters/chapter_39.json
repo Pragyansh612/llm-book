@@ -1,0 +1,36 @@
+{
+  "chapter_number": 39,
+  "title": "Data Loaders in Instruction Fine-Tuning",
+  "content": "In this chapter, we explore the creation and functionality of data loaders for instruction fine-tuning. Building on the previous steps of dataset download, formatting, and batching, we will cover: the role of data loaders in efficient batch access, the process of creating input-target pairs for next token prediction, handling padding and the ignore index, and integrating device transfer within data loaders.\n\nData loaders provide an efficient and sequential way to access batches of data, simplifying the LLM training process [v39_c001]. Using data loaders makes the process of training a large language model very easy because batches can be accessed in a sequential and much more efficient manner [v39_c001]. The PyTorch documentation describes data loaders as wrapping an iterable around a dataset, allowing iterative access to data samples [v39_c001]. The primary reason for using data sets and data loaders is the efficiency of data access, which significantly impacts the training of large models like LLMs with over 100 million parameters [v39_c001].\n\nInstruction fine-tuning aims to teach a pre-trained LLM to follow instructions better by training it on a dataset of instruction-input-output pairs [v39_c002]. The process involves formatting data using a prompt template, such as the Alpaca format, which converts instructions, inputs, and outputs into prompts for the LLM [v39_c002, v39_c004]. The Alpaca format is a specific template used to convert instruction, input, and output into prompts for LLMs [v39_c002]. When training the LLM, this formatted prompt serves as the input, and the LLM is trained on a next token prediction task [v39_c003]. This means that within the prompt itself, input and target pairs are created [v39_c003]. The goal is for the LLM to learn to segregate instructions and inputs from the response it needs to predict [v39_c005].\n\nData batching involves several components: formatting data using a prompt template (like Alpaca), tokenizing the formatted data, adjusting token lengths within a batch (padding), creating target pairs by shifting inputs, and replacing padding tokens with -100 [v39_c004, v39_c005, v39_c006]. After tokenizing the data, sequences within a batch must have the same length [v39_c005]. This is achieved by padding shorter sequences with an end-of-text token (ID 50256) up to the length of the longest sequence in the batch [v39_c005]. For loss calculation, these padding tokens are replaced with -100, which acts as an 'ignore index' in PyTorch's categorical cross-entropy loss [v39_c007]. The ignore index (-100) means that tokens associated with these IDs will not be counted when calculating the loss function [v39_c007].\n\nData loaders wrap an iterable around a dataset, allowing sequential and efficient access to batches, which is crucial for training large models and simplifies accessing input-target pairs [v39_c001, v39_c007, v39_c013]. A batch from a data loader typically has a shape like [batch_size, sequence_length], for instance, 8x61 indicates a batch of 8 samples, each with 61 tokens [v39_c013, v39_c014, v39_c015]. The sequence length can vary between batches as it's determined by the longest sequence within that specific batch [v39_c014, v39_c015, v39_c016].\n\nTransferring input and target tensors to a specific device (CPU, CUDA, MPS) can be integrated into the custom collate function of data loaders [v39_c009]. This allows device transfer to happen as a background process, preventing the GPU from being blocked during model training [v39_c009, v39_c010]. The device to be used for computation can be defined by prioritizing CUDA if available, otherwise falling back to CPU, as shown in the code `device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")` [v39_c010]. Furthermore, the `partial` function from Python's functional tools can be used to create a new version of a function with pre-filled arguments, such as `partial_colate_fn = partial(custom_colate_function, device=device, allowed_maximum_length=1024)` [v39_c011]. This allows specifying parameters like the device and allowed maximum length for the collate function [v39_c011].\n\nThe dataset is typically split into training, testing, and validation sets, with a common split being 85% for training, 10% for testing, and 5% for validation [v39_c012, v39_c013]. The maximum number of tokens considered at one time is referred to as the context length [v39_c011].",
+  "citations_used": [
+    "v39_c001",
+    "v39_c002",
+    "v39_c003",
+    "v39_c004",
+    "v39_c005",
+    "v39_c006",
+    "v39_c007",
+    "v39_c009",
+    "v39_c010",
+    "v39_c011",
+    "v39_c012",
+    "v39_c013",
+    "v39_c014",
+    "v39_c015",
+    "v39_c016"
+  ],
+  "new_terms_defined": [
+    "data loaders",
+    "alpaka format",
+    "context length",
+    "ignore index"
+  ],
+  "_meta": {
+    "video_id": "egFqsJQ9kuY",
+    "citation_coverage": 0.6667,
+    "cited_sentences": 18,
+    "total_sentences": 27,
+    "generated_at": "2026-04-18T13:27:48.052157",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

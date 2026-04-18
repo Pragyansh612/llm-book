@@ -1,0 +1,443 @@
+{
+  "video_id": "h94TQOK7NRA",
+  "definitions": {
+    "causal attention": {
+      "text": "it restricts the model to only consider the previous and the current inputs in a sequence when processing any given token",
+      "source_chunks": [
+        "v16_c007"
+      ]
+    },
+    "masked attention": {
+      "text": "causal attention is also called as mask attention",
+      "source_chunks": [
+        "v16_c007"
+      ]
+    },
+    "context embedding": {
+      "text": "the context Vector not only contains semantic meaning about Journey but it also encodes meaning about how Journey relates with all these other words",
+      "source_chunks": [
+        "v16_c003"
+      ]
+    },
+    "input embedding": {
+      "text": "the embedding vector or the input Vector for Journey contains no such information whereas the context Vector contains this information",
+      "source_chunks": [
+        "v16_c003"
+      ]
+    },
+    "Dropout": {
+      "text": "a deep learning technique where you take a neural network and you randomly switch on neurons in different layers to zero",
+      "source_chunks": [
+        "v16_c023"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Self-Attention Mechanism",
+      "description": "a simplified self-attention mechanism without trainable weights",
+      "source_chunks": [
+        "v16_c001"
+      ]
+    },
+    {
+      "name": "Self-Attention Mechanism with Trainable Weights",
+      "description": "the self attention mechanism with trainable weights",
+      "source_chunks": [
+        "v16_c001"
+      ]
+    },
+    {
+      "name": "Tokenization",
+      "description": "the first step of any um data processing pipeline for a large language model is to convert these words into tokens to convert these tokens into token IDs and to convert the token IDs into Vector embeddings",
+      "source_chunks": [
+        "v16_c002"
+      ]
+    },
+    {
+      "name": "Input Embeddings vs. Context Embeddings",
+      "description": "input embeddings encode semantic meaning about a token, while context embeddings encode semantic meaning about a token and how it relates to other words in the sequence.",
+      "source_chunks": [
+        "v16_c003"
+      ]
+    },
+    {
+      "name": "Attention Scores Calculation",
+      "description": "multiply the queries Matrix with the transpose of the keys Matrix",
+      "source_chunks": [
+        "v16_c004",
+        "v16_c005"
+      ]
+    },
+    {
+      "name": "Attention Weights Calculation",
+      "description": "divide by square root of the key Dimension and then we apply the softmax",
+      "source_chunks": [
+        "v16_c005",
+        "v16_c006"
+      ]
+    },
+    {
+      "name": "Context Vector Calculation",
+      "description": "take the attention weight Matrix and you multiply it by the values Matrix",
+      "source_chunks": [
+        "v16_c006"
+      ]
+    },
+    {
+      "name": "Causal Attention Masking",
+      "description": "mask out the attention weights above the diagonal",
+      "source_chunks": [
+        "v16_c009",
+        "v16_c010"
+      ]
+    },
+    {
+      "name": "Data Leakage Problem in Causal Attention",
+      "description": "when taking softmax before masking, future tokens can still influence previous token's attention scores due to the denominator including all weights.",
+      "source_chunks": [
+        "v16_c018"
+      ]
+    },
+    {
+      "name": "Efficient Causal Attention Implementation",
+      "description": "replace elements above the diagonal with negative infinity and then apply softmax",
+      "source_chunks": [
+        "v16_c019"
+      ]
+    },
+    {
+      "name": "Upper Triangular Matrix",
+      "description": "all the elements below the diagonal are zero",
+      "source_chunks": [
+        "v16_c014"
+      ]
+    },
+    {
+      "name": "Lower Triangular Matrix",
+      "description": "all the elements above the diagonal will be equal to zero",
+      "source_chunks": [
+        "v16_c014"
+      ]
+    },
+    {
+      "name": "Dropout in Attention Mechanism",
+      "description": "randomly zeros out some of the elements with probability P outputs are scaled by a factor of 1 upon 1 minus P",
+      "source_chunks": [
+        "v16_c027"
+      ]
+    },
+    {
+      "name": "Handling Batches in Causal Attention",
+      "description": "the class should be able to handle multiple sentences (batches) at once",
+      "source_chunks": [
+        "v16_c029",
+        "v16_c030"
+      ]
+    },
+    {
+      "name": "Register Buffer",
+      "description": "buffers are automatically moved to the appropriate device CPU or GPU along with our model which will be relevant when training the LLM in future chapters usually matrices are this matrices like this which are fixed which which need not need to be trained",
+      "source_chunks": [
+        "v16_c036"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "WQ w k and WV are weight matrices so these are the trainable weight Matrix this is the trainable query Matrix this is the trainable key Matrix and this is the trainable value Matrix you multiply the inputs Matrix with these trainable weight matrices and then you get the final queries Matrix the keys Matrix and the values Matrix",
+      "language": "python",
+      "complete": false,
+      "description": "Multiplying input matrices with trainable weight matrices (WQ, WK, WV) to obtain queries, keys, and values matrices.",
+      "source_chunks": [
+        "v16_c004"
+      ]
+    },
+    {
+      "code": "queries with the transpose of the keys Matrix",
+      "language": "python",
+      "complete": false,
+      "description": "Compute attention scores by multiplying the queries matrix with the transpose of the keys matrix.",
+      "source_chunks": [
+        "v16_c005"
+      ]
+    },
+    {
+      "code": "divide by square root of the key Dimension and then we apply the softmax",
+      "language": "python",
+      "complete": false,
+      "description": "Convert attention scores into attention weights by dividing by the square root of the key dimension and applying the softmax function.",
+      "source_chunks": [
+        "v16_c005"
+      ]
+    },
+    {
+      "code": "take the attention weight Matrix and you multiply it by the values Matrix",
+      "language": "python",
+      "complete": false,
+      "description": "Calculate the context vector matrix by multiplying the attention weight matrix with the values matrix.",
+      "source_chunks": [
+        "v16_c006"
+      ]
+    },
+    {
+      "code": "mask out the attention weights above the diagonal",
+      "language": "python",
+      "complete": false,
+      "description": "Masking out attention weights above the diagonal in the attention weight matrix.",
+      "source_chunks": [
+        "v16_c010"
+      ]
+    },
+    {
+      "code": "torch.tril",
+      "language": "python",
+      "complete": false,
+      "description": "Function to create a lower triangular matrix where all elements above the diagonal are zero.",
+      "source_chunks": [
+        "v16_c014",
+        "v16_c015"
+      ]
+    },
+    {
+      "code": "torch.triu",
+      "language": "python",
+      "complete": false,
+      "description": "Function to create an upper triangular matrix where all elements below the diagonal are zero.",
+      "source_chunks": [
+        "v16_c014"
+      ]
+    },
+    {
+      "code": "torch.ones(context_length, context_length)",
+      "language": "python",
+      "complete": false,
+      "description": "Creates a matrix of ones with dimensions equal to the context length.",
+      "source_chunks": [
+        "v16_c015"
+      ]
+    },
+    {
+      "code": "mask_simple = torch.tril(torch.ones(context_length, context_length))",
+      "language": "python",
+      "complete": false,
+      "description": "Creates a lower triangular mask of ones, where elements above the diagonal are zero.",
+      "source_chunks": [
+        "v16_c015"
+      ]
+    },
+    {
+      "code": "attention_weights * mask_simple",
+      "language": "python",
+      "complete": false,
+      "description": "Multiplies the attention weights matrix with the mask to set elements above the diagonal to zero.",
+      "source_chunks": [
+        "v16_c016"
+      ]
+    },
+    {
+      "code": "taking the sum of each row and then dividing all the elements in that row with the sum",
+      "language": "python",
+      "complete": false,
+      "description": "Normalizes the attention weights by dividing each element in a row by the sum of that row, ensuring rows sum to one.",
+      "source_chunks": [
+        "v16_c017"
+      ]
+    },
+    {
+      "code": "replace all the entries above the diagonal with negative Infinity",
+      "language": "python",
+      "complete": false,
+      "description": "Replaces all elements above the diagonal in the attention scores matrix with negative infinity.",
+      "source_chunks": [
+        "v16_c019"
+      ]
+    },
+    {
+      "code": "torch.softmax",
+      "language": "python",
+      "complete": false,
+      "description": "Applies the softmax function to the modified attention scores to obtain attention weights.",
+      "source_chunks": [
+        "v16_c022"
+      ]
+    },
+    {
+      "code": "torch.nn.Dropout(0.5)",
+      "language": "python",
+      "complete": false,
+      "description": "Initializes a Dropout layer with a dropout rate of 0.5.",
+      "source_chunks": [
+        "v16_c026"
+      ]
+    },
+    {
+      "code": "queries.transpose(1, 2)",
+      "language": "python",
+      "complete": false,
+      "description": "Transposes the keys matrix for batch processing in attention score calculation.",
+      "source_chunks": [
+        "v16_c031",
+        "v16_c032"
+      ]
+    },
+    {
+      "code": "torch.nn.Dropout(dropout_rate)",
+      "language": "python",
+      "complete": false,
+      "description": "Initializes a Dropout layer with a specified dropout rate.",
+      "source_chunks": [
+        "v16_c033"
+      ]
+    },
+    {
+      "code": "register_buffer",
+      "language": "python",
+      "complete": false,
+      "description": "A method used to register tensors that are part of the model's state but are not trainable parameters, ensuring they are moved to the correct device (CPU/GPU) along with the model.",
+      "source_chunks": [
+        "v16_c036"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The goal of any attention mechanism is to convert input embeddings into context embeddings.",
+      "source_chunks": [
+        "v16_c003"
+      ]
+    },
+    {
+      "point": "Context vectors encode not only semantic meaning but also how a word relates to other words in the sentence.",
+      "source_chunks": [
+        "v16_c003"
+      ]
+    },
+    {
+      "point": "The WQ, WK, and WV matrices are trainable weight matrices used to generate queries, keys, and values.",
+      "source_chunks": [
+        "v16_c004"
+      ]
+    },
+    {
+      "point": "Attention scores are computed by multiplying the queries matrix with the transpose of the keys matrix.",
+      "source_chunks": [
+        "v16_c005"
+      ]
+    },
+    {
+      "point": "Attention weights are derived from attention scores by dividing by the square root of the key dimension and applying softmax.",
+      "source_chunks": [
+        "v16_c005",
+        "v16_c006"
+      ]
+    },
+    {
+      "point": "Context vectors are obtained by multiplying the attention weight matrix with the values matrix.",
+      "source_chunks": [
+        "v16_c006"
+      ]
+    },
+    {
+      "point": "Causal attention restricts the model to only consider previous and current inputs in a sequence.",
+      "source_chunks": [
+        "v16_c007"
+      ]
+    },
+    {
+      "point": "In causal attention, when computing attention scores, only tokens at or before the current token are considered.",
+      "source_chunks": [
+        "v16_c008"
+      ]
+    },
+    {
+      "point": "Causal attention masks out future tokens by setting their attention scores to zero.",
+      "source_chunks": [
+        "v16_c008",
+        "v16_c009"
+      ]
+    },
+    {
+      "point": "The causal attention mask is applied by setting elements above the diagonal of the attention weight matrix to zero.",
+      "source_chunks": [
+        "v16_c009",
+        "v16_c010"
+      ]
+    },
+    {
+      "point": "After masking, attention weights are re-normalized so that each row sums to one.",
+      "source_chunks": [
+        "v16_c010",
+        "v16_c017"
+      ]
+    },
+    {
+      "point": "An efficient way to implement causal attention is to replace future token scores with negative infinity before applying softmax.",
+      "source_chunks": [
+        "v16_c019"
+      ]
+    },
+    {
+      "point": "Using negative infinity for future tokens ensures their softmax contribution is zero and maintains row sums of one.",
+      "source_chunks": [
+        "v16_c019",
+        "v16_c022"
+      ]
+    },
+    {
+      "point": "Dropout randomly switches neurons to zero during training to prevent overfitting and improve generalization.",
+      "source_chunks": [
+        "v16_c023",
+        "v16_c024"
+      ]
+    },
+    {
+      "point": "In attention, Dropout is typically applied after calculating attention weights or scores.",
+      "source_chunks": [
+        "v16_c024"
+      ]
+    },
+    {
+      "point": "When Dropout is applied, remaining weights are scaled up to compensate for the dropped-out weights.",
+      "source_chunks": [
+        "v16_c026",
+        "v16_c027"
+      ]
+    },
+    {
+      "point": "The causal attention class incorporates causal masking and Dropout.",
+      "source_chunks": [
+        "v16_c030"
+      ]
+    },
+    {
+      "point": "The causal attention class is designed to handle batches of inputs, processing multiple sentences simultaneously.",
+      "source_chunks": [
+        "v16_c029",
+        "v16_c030",
+        "v16_c031"
+      ]
+    },
+    {
+      "point": "Registering fixed matrices like masks using `register_buffer` ensures they are moved to the correct device (CPU/GPU) with the model.",
+      "source_chunks": [
+        "v16_c036"
+      ]
+    },
+    {
+      "point": "Multi-head attention is formed by stacking multiple causal attention heads in parallel.",
+      "source_chunks": [
+        "v16_c037"
+      ]
+    },
+    {
+      "point": "Understanding key, query, value, and causal attention is foundational for understanding multi-head attention.",
+      "source_chunks": [
+        "v16_c038"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:24:28.588356",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 39
+}

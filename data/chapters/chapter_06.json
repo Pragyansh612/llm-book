@@ -1,0 +1,27 @@
+{
+  "chapter_number": 6,
+  "title": "Stages of Building an LLM from Scratch",
+  "content": "In this chapter, we explore the stages involved in building a large language model (LLM) from scratch. Building on the foundational concepts and architectures discussed in previous chapters, we will cover:\n\n*   **Stage One: Building Blocks**\n*   **Stage Two: Pre-training**\n*   **Stage Three: Fine-tuning**\n\nWe will break down the playlist into three distinct stages to provide a detailed understanding of how LLMs are constructed [v06_c002].\n\n### Stage One: Building Blocks\n\nStage one focuses on the essential building blocks required for an LLM [v06_c003]. This stage involves data pre-processing and sampling, understanding the attention mechanism, and comprehending the LLM architecture [v06_c003].\n\n**Data Preparation and Sampling**\n\nWithin data preparation and sampling, we will first cover tokenization, which involves breaking down sentences into individual tokens, where a token is a unit of a sentence [v06_c003, v06_c004]. Following tokenization, we will delve into vector embedding, transforming each word into a high-dimensional vector space to capture semantic meaning between words [v06_c004]. Words with similar meanings will be positioned closer together in this vector space [v06_c004]. We will also learn about positional encoding, which is crucial for providing the pre-training model with information about the order of words in a sentence [v06_c004]. Finally, we will learn how to construct batches of data from a large dataset for efficient training [v06_c004, v06_c005]. This includes understanding the next word prediction task, the concept of context, and how to feed data in batches to the LLM [v06_c005].\n\n**Attention Mechanism**\n\nWe will then explore the attention mechanism, understanding concepts such as multi-head attention, masked multi-head attention, positional encoding, input embedding, and output embedding [v06_c005]. The attention mechanism gives the LLM selective access to the entire input sequence when generating output, allowing it to understand the importance of words not just in the current sentence but also in previous ones [v06_c012].\n\n**LLM Architecture**\n\nFinally, we will examine the LLM architecture, including how to stack different layers and where to position the attention head [v06_c003, v06_c005]. Understanding these components prepares us for the next stage [v06_c005].\n\n### Stage Two: Pre-training\n\nStage two is dedicated to pre-training the large language model on an underlying unlabeled dataset to create a foundational model [v06_c006, v06_c007, v06_c009]. This involves writing the code to train the LLM architecture that has been constructed [v06_c005]. The training procedure includes breaking down the dataset into epochs, computing gradients, and updating parameters [v06_c006]. We will also cover model evaluation, including text generation, training and validation losses, and implementing functions to save and load LLM weights [v06_c006].\n\n### Stage Three: Fine-tuning\n\nStage three involves fine-tuning the pre-trained large language model for specific applications using labeled data [v06_c007, v06_c008]. This stage enables the development of specialized applications such as building a text classifier (e.g., spam detection) or a chatbot that answers queries [v06_c007, v06_c008].\n\nDuring pre-training on unlabeled data, the model develops emergent properties, meaning it can perform tasks like text classification, translation, and summarization, even though it was only trained to predict the next word [v06_c009, v06_c013]. The Transformer architecture, with its attention mechanism, is the core innovation behind LLMs [v06_c011]. While the original Transformer had an encoder and a decoder, models like GPT utilize a decoder-only architecture [v06_c012]. The evolution of GPT models, from GPT in 2018 to GPT-4, showcases the rapid advancement in LLM capabilities [v06_c012, v06_c013].",
+  "citations_used": [
+    "v06_c002",
+    "v06_c003",
+    "v06_c004",
+    "v06_c005",
+    "v06_c006",
+    "v06_c007",
+    "v06_c008",
+    "v06_c009",
+    "v06_c011",
+    "v06_c012",
+    "v06_c013"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "z9fgKz1Drlc",
+    "citation_coverage": 0.625,
+    "cited_sentences": 15,
+    "total_sentences": 24,
+    "generated_at": "2026-04-18T13:14:35.775263",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

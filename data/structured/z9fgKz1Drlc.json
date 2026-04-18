@@ -1,0 +1,222 @@
+{
+  "video_id": "z9fgKz1Drlc",
+  "definitions": {
+    "token": {
+      "text": "a token can be thought of as a unit of a sentence",
+      "source_chunks": [
+        "v06_c003"
+      ]
+    },
+    "vector embedding": {
+      "text": "essentially after we do tokenization every word needs to be transformed into a very high dimensional Vector space so that the semantic meaning between words is captured",
+      "source_chunks": [
+        "v06_c004"
+      ]
+    },
+    "positional encoding": {
+      "text": "the order in which the word appears in a sentence is also very important and we need to give that information to the pre-training model",
+      "source_chunks": [
+        "v06_c004"
+      ]
+    },
+    "pre-training": {
+      "text": "which is after we have assembled all the data after we have constructed the large language model architecture which we are going to use we are going to write down a code which trains the large language model on the underlying data set that is also called as pre-training",
+      "source_chunks": [
+        "v06_c005"
+      ]
+    },
+    "foundational model": {
+      "text": "first we pre-train on an unlabeled data this is called as a foundational model",
+      "source_chunks": [
+        "v06_c006",
+        "v06_c009"
+      ]
+    },
+    "fine-tuning": {
+      "text": "if we want to build specific applications we will do fine-tuning",
+      "source_chunks": [
+        "v06_c007"
+      ]
+    },
+    "attention mechanism": {
+      "text": "gives the LLM selective access to the whole input sequence when generating output one word at a time basically attention mechanism allows the LLM to understand the importance of words and not just the word in the current sentence but in the previous sentences which have come long before also because context is important in predicting the next word the current sentence is not the only one which matters attention mechanism allows the LLM to give access to the entire context and select or give weightage to which words are important in predicting the next word",
+      "source_chunks": [
+        "v06_c012"
+      ]
+    },
+    "emergent properties": {
+      "text": "it turns out that it develops emergent properties which means that although they are only trained to predict the next word they show some amazing properties like ability to classify text translate text from one language into another language and even summarize texts",
+      "source_chunks": [
+        "v06_c009",
+        "v06_c013"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Stages of building a large language model",
+      "description": "The playlist will be divided into three stages: Stage one, Stage two, and Stage three.",
+      "source_chunks": [
+        "v06_c002"
+      ]
+    },
+    {
+      "name": "Stage one: Building Blocks",
+      "description": "Focuses on building blocks necessary for an LLM, including data pre-processing and sampling, understanding the attention mechanism, and understanding the LLM architecture.",
+      "source_chunks": [
+        "v06_c003"
+      ]
+    },
+    {
+      "name": "Data Preparation and Sampling",
+      "description": "Covers tokenization, vector embedding, and constructing batches of data for training.",
+      "source_chunks": [
+        "v06_c003",
+        "v06_c004",
+        "v06_c005"
+      ]
+    },
+    {
+      "name": "Attention Mechanism",
+      "description": "Understanding what is meant by multi-head attention, masked multi-head attention, positional encoding, input embedding, and output embedding.",
+      "source_chunks": [
+        "v06_c005"
+      ]
+    },
+    {
+      "name": "LLM Architecture",
+      "description": "Understanding how to stack different layers on top of each other and where the attention head should go.",
+      "source_chunks": [
+        "v06_c005"
+      ]
+    },
+    {
+      "name": "Stage two: Pre-training",
+      "description": "Training the large language model on the underlying unlabeled data to build a foundational model.",
+      "source_chunks": [
+        "v06_c006",
+        "v06_c007"
+      ]
+    },
+    {
+      "name": "Training Procedure",
+      "description": "Breaking down the training dataset into epochs, computing the gradient of the loss in each epoch, and updating parameters. Generating sample text for visual inspection.",
+      "source_chunks": [
+        "v06_c006"
+      ]
+    },
+    {
+      "name": "Model Evaluation and Loading Pre-trained Weights",
+      "description": "Includes text generation, evaluation, training and validation losses, implementing functions to save and load LLM weights, and loading pre-trained weights from OpenAI.",
+      "source_chunks": [
+        "v06_c006"
+      ]
+    },
+    {
+      "name": "Stage three: Fine-tuning",
+      "description": "Fine-tuning the large language model for specific applications using labeled data.",
+      "source_chunks": [
+        "v06_c007",
+        "v06_c008"
+      ]
+    },
+    {
+      "name": "Applications of Fine-tuning",
+      "description": "Building a classifier (e.g., spam detection) and building a chatbot that answers queries.",
+      "source_chunks": [
+        "v06_c007",
+        "v06_c008"
+      ]
+    },
+    {
+      "name": "Transformer Architecture",
+      "description": "The secret sauce behind large language models, with the key idea being the attention mechanism.",
+      "source_chunks": [
+        "v06_c011"
+      ]
+    },
+    {
+      "name": "Encoder-Decoder vs. Decoder-only",
+      "description": "The original Transformer had both an encoder and a decoder, while Generative Pre-trained Transformer (GPT) models only have the decoder.",
+      "source_chunks": [
+        "v06_c012"
+      ]
+    },
+    {
+      "name": "Evolution of GPT models",
+      "description": "GPT (2018) was the first generative pre-trained Transformer architecture, followed by GPT-2 (2019), GPT-3 (2020) with 175 billion parameters, and now GPT-4.",
+      "source_chunks": [
+        "v06_c012",
+        "v06_c013"
+      ]
+    }
+  ],
+  "code_snippets": [],
+  "key_points": [
+    {
+      "point": "The total pre-training cost for GPT-3 is around 4.6 million.",
+      "source_chunks": [
+        "v06_c001"
+      ]
+    },
+    {
+      "point": "The playlist will be divided into three stages: Stage one, Stage two, and Stage three.",
+      "source_chunks": [
+        "v06_c002"
+      ]
+    },
+    {
+      "point": "Stage one will focus on data pre-processing and sampling, the attention mechanism, and the LLM architecture.",
+      "source_chunks": [
+        "v06_c003"
+      ]
+    },
+    {
+      "point": "Stage two will focus on pre-training the LLM on unlabeled data to build a foundational model.",
+      "source_chunks": [
+        "v06_c006",
+        "v06_c007"
+      ]
+    },
+    {
+      "point": "Stage three will focus on fine-tuning the LLM for specific applications.",
+      "source_chunks": [
+        "v06_c007",
+        "v06_c008"
+      ]
+    },
+    {
+      "point": "Fine-tuned LLMs can outperform pre-trained LLMs on specific tasks.",
+      "source_chunks": [
+        "v06_c011"
+      ]
+    },
+    {
+      "point": "The Transformer architecture, with its attention mechanism, is the key to the power of modern LLMs.",
+      "source_chunks": [
+        "v06_c011"
+      ]
+    },
+    {
+      "point": "Generative Pre-trained Transformer (GPT) models only have the decoder architecture, unlike the original Transformer which had both encoder and decoder.",
+      "source_chunks": [
+        "v06_c012"
+      ]
+    },
+    {
+      "point": "LLMs are trained for predicting the next word but develop emergent properties like text classification, translation, and summarization.",
+      "source_chunks": [
+        "v06_c013"
+      ]
+    },
+    {
+      "point": "Lectures 1 to 6 are introductory, and from lecture 7, the series will dive deep into code, starting with Stage one.",
+      "source_chunks": [
+        "v06_c014"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:22:02.659675",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 14
+}

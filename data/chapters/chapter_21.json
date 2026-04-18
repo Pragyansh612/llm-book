@@ -1,0 +1,37 @@
+{
+  "chapter_number": 21,
+  "title": "The GELU Activation Function and Feedforward Networks",
+  "content": "In this chapter, we explore the GELU activation function and the feedforward neural network within the Transformer block. Building on our understanding of the Transformer block architecture, we will cover:\n* The GELU activation function and its mathematical definition.\n* The limitations of the ReLU activation function.\n* The feedforward neural network architecture and its operation.\n* The advantages of the GELU activation function.\n\nThe Transformer block is a fundamental component of the GPT architecture [v21_c001]. To understand the Transformer block, we must examine its constituent layers individually [v21_c002]. The Transformer block is composed of several stacked layers, beginning with layer normalization, followed by multi-head attention, and a dropout layer [v21_c002]. A shortcut connection is indicated by a plus sign, preceding another layer normalization layer [v21_c002]. Finally, the output of the second layer normalization is fed into a feedforward neural network, which is the focus of this lecture [v21_c002].\n\nUpon closer inspection, the feedforward neural network within the Transformer block comprises linear layers and a GELU (Gaussian Error Linear Unit) activation function [v21_c002]. While linear layers are standard in neural networks, the GELU activation function might be unfamiliar, as common alternatives like ReLU and sigmoid are more frequently encountered [v21_c002]. The objective of this lecture is to implement this feedforward neural network submodule [v21_c003].\n\nBefore delving into GELU, it's beneficial to understand the ReLU activation function [v21_c003]. For positive input values (X > 0), ReLU returns the input value itself, while for negative values (X < 0), it returns zero [v21_c004]. This results in a function that is flat for negative inputs and linear for positive inputs [v21_c004]. A drawback of ReLU is its non-differentiability at X=0 and the fact that it can lead to the \"dead neuron problem\" [v21_c004]. The dead neuron problem occurs when a neuron's output becomes negative, causing the ReLU activation to output zero, and subsequently, that neuron ceases to contribute to the learning process [v21_c004].\n\nUnderstanding ReLU's limitations motivates the exploration of the GELU activation function [v21_c005]. Mathematically, the GELU activation function is defined as the product of the input variable X and the cumulative distribution function (CDF) of the standard Gaussian distribution, denoted as \u03a6(X) [v21_c005]. Thus, GELU(X) = X * \u03a6(X) [v21_c005]. The CDF of a standard Gaussian distribution, \u03a6(X), approaches 1 for large positive values of X, meaning that for very high positive inputs, GELU(X) approximates X * 1, which is X [v21_c005].\n\nInstead of using the exact cumulative distribution function, an approximation is often employed for GELU, particularly in training models like GPT-2 [v21_c006]. This approximation, denoted as GELU(X), is given by 0.5 * X * (1 + tanh(sqrt(2/\u03c0) * (X + 0.044 * X^3))) [v21_c006]. The implementation of this approximation involves a forward pass calculation [v21_c008].\n\nThe GELU activation function offers several advantages over ReLU [v21_c007]. It is smooth and differentiable across all values of X [v21_c007]. Crucially, it does not output zero for negative inputs, thereby avoiding the dead neuron problem [v21_c007]. Experimental results with LLMs suggest that GELU generally performs better than ReLU [v21_c007].\n\nThe feedforward neural network within the Transformer block is a small neural network submodule [v21_c003]. It consists of two linear layers sandwiching a GELU activation function [v21_c010]. The input dimension typically matches the embedding dimension (e.g., 768 for GPT-2) [v21_c011]. The first linear layer expands the input dimension to a larger space, usually four times the original embedding dimension (e.g., 3072) [v21_c011]. This expansion is followed by the GELU activation function [v21_c010]. The second linear layer then contracts the output dimension back to the original embedding size [v21_c011]. This structure can be conceptualized as an expansion-contraction neural network [v21_c012].\n\nThe operation of this feedforward neural network involves modifying each dimension of a token's representation independently, without considering other tokens [v21_c013]. It performs an expansion, applies the GELU activation, and then a contraction [v21_c016]. This expansion-contraction design is powerful because it maintains the input's dimensionality while allowing for a richer exploration of the feature space [v21_c012]. The sequential construction of these layers, including the linear transformations and the GELU activation, is a common implementation pattern [v21_c014, v21_c015, v21_c016].\n\nA key aspect of the Transformer block's design is the uniformity of dimensions throughout its layers [v21_c018]. At each stage\u2014layer normalization, multi-head attention, dropout, and the feedforward neural network\u2014the dimensionality of the data is preserved [v21_c018]. This consistency simplifies the overall architecture, facilitates the stacking of multiple layers, and enhances the model's scalability [v21_c018].",
+  "citations_used": [
+    "v21_c001",
+    "v21_c002",
+    "v21_c003",
+    "v21_c004",
+    "v21_c005",
+    "v21_c006",
+    "v21_c007",
+    "v21_c008",
+    "v21_c010",
+    "v21_c011",
+    "v21_c012",
+    "v21_c013",
+    "v21_c014",
+    "v21_c015",
+    "v21_c016",
+    "v21_c018"
+  ],
+  "new_terms_defined": [
+    "GELU activation function",
+    "dead neuron problem",
+    "feedforward neural network",
+    "expansion contraction neural network"
+  ],
+  "_meta": {
+    "video_id": "d_PiwZe8UF4",
+    "citation_coverage": 0.8605,
+    "cited_sentences": 37,
+    "total_sentences": 43,
+    "generated_at": "2026-04-18T13:19:41.539705",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "chapter_number": 14,
+  "title": "Simplified Attention Mechanism",
+  "content": "In this chapter, we explore the mathematical foundations and a simplified implementation of the attention mechanism. Building on the previous lecture's intuition behind attention and the limitations of recurrent neural networks, we will cover: a simplified self-attention mechanism without trainable weights, the calculation of attention scores, and the derivation of context vectors.\n\nWe begin by outlining the plan for understanding the attention mechanism, starting with a simplified version without trainable weights to grasp the core idea [v14_c001]. In subsequent lectures, we will progress to self-attention with trainable weights as used in modern LLMs like GPT, followed by causal attention and multi-head attention [v14_c002].\n\nFor today's lecture, the primary goal is to implement a simple variant of the self-attention mechanism that is free from any trainable weights [v14_c002]. To motivate this, we will use the sentence \"your journey starts with one step\" [v14_c002].\n\nWhen a sentence is given to a large language model, several preprocessing steps occur [v14_c002]. First, the sentence is converted into individual tokens using a tokenizer, such as GPT's byte-pair encoder, resulting in token IDs for each token [v14_c002]. These token IDs are then transformed into vector representations, also known as vector embeddings [v14_c002]. Each word in the input sentence will have a vector embedding in a higher-dimensional space, which can be 500, 700, or even over a thousand dimensions in LLMs like GPT [v14_c003]. For simplicity in this demonstration, we will consider a three-dimensional vector space [v14_c003].\n\nThese vector embeddings capture the semantic meaning of each word, meaning semantically related words like \"cat\" and \"puppy\" will have closer vector representations [v14_c003]. However, a limitation of these embedding vectors is that they do not inherently contain information about how a specific word relates to other words in the sentence, nor their relative importance [v14_c003]. This contextual information is crucial for tasks like predicting the next word in a sequence [v14_c003].\n\nThe attention mechanism addresses this limitation by transforming the vector embedding of a word into a context vector [v14_c004]. The context vector is an enriched embedding that includes not only the semantic meaning but also information about the word's relationships with other words in the sentence [v14_c004]. This contextual information significantly aids in predicting the next word in LLM tasks [v14_c004]. A context vector is generated for each of the initial embedding vectors [v14_c004].\n\nThe fundamental goal of all attention mechanisms, from the simplified version to complex multi-head attention in modern LLMs, is to convert embedding vectors into context vectors, which then serve as inputs to the LLM [v14_c005].\n\nLet's consider the input sentence \"your journey starts with one step\" [v14_c002]. Each token is converted into a three-dimensional vector embedding, denoted as X1, X2, X3, and so on, for each token [v14_c005]. For simplicity in this lecture, the terms \"token\" and \"word\" will be used interchangeably, although in practice, one token does not always equal one word due to subword tokenization [v14_c005].\n\nThe first step in implementing the attention mechanism is to compute intermediate values, referred to as attention scores [v14_c010]. These scores quantify the importance of each word in the input for a given query word [v14_c011]. For instance, when considering the query word \"journey,\" we need to determine how much attention to pay to other words like \"your,\" \"starts,\" \"with,\" \"one,\" and \"step\" [v14_c011].\n\nTo calculate these attention scores, we can utilize the dot product between vectors [v14_c014]. The dot product of two vectors is maximized when they are aligned (angle is zero, cosine is one) and minimized (zero) when they are perpendicular (angle is 90 degrees, cosine is zero) [v14_c014]. Therefore, a higher dot product indicates greater alignment or similarity between vectors [v14_c014].\n\nIn the context of attention, we often use query, key, and value vectors derived from the input embeddings [v14_c007]. The query vector represents the token for which we are calculating the context vector [v14_c009]. The key vectors are used to calculate the attention scores by comparing them with the query vector [v14_c012]. The value vectors contain the actual information that will be aggregated based on the attention weights [v14_c013].\n\nTo compute the attention scores (W), we take the dot product of the query vector (Q) with each key vector (K) [v14_c015]. This results in a set of scores, where each score indicates the relevance of a particular key (and its associated word) to the query [v14_c015].\n\nThese raw attention scores are then normalized using the softmax function to obtain attention weights [v14_c021]. The softmax function ensures that the attention weights are positive and sum up to one, representing a probability distribution over the input tokens [v14_c021]. These normalized attention weights signify how much attention should be paid to each input token when constructing the context vector for the query token [v14_c021].\n\nFinally, the context vector (Z) is computed as a weighted sum of the value vectors (V), where the weights are the calculated attention weights [v14_c022]. This process effectively aggregates information from the input sequence, prioritizing tokens that are more relevant to the query, as determined by the attention weights [v14_c022]. The resulting context vector provides a richer, context-aware representation of the query token [v14_c004].",
+  "citations_used": [
+    "v14_c001",
+    "v14_c002",
+    "v14_c003",
+    "v14_c004",
+    "v14_c005",
+    "v14_c007",
+    "v14_c009",
+    "v14_c010",
+    "v14_c011",
+    "v14_c012",
+    "v14_c013",
+    "v14_c014",
+    "v14_c015",
+    "v14_c021",
+    "v14_c022"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "eSRhpYLerw4",
+    "citation_coverage": 0.95,
+    "cited_sentences": 38,
+    "total_sentences": 40,
+    "generated_at": "2026-04-18T13:16:06.786180",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

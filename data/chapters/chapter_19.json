@@ -1,0 +1,51 @@
+{
+  "chapter_number": 19,
+  "title": "Birds Eye View of the LLM Architecture",
+  "content": "In this chapter, we explore the high-level architecture of Large Language Models (LLMs). Building on the foundational concepts of attention mechanisms and embeddings from previous chapters, we will cover:\n\n*   The stages of LLM development.\n*   The components of a Transformer block.\n*   The workflow from tokenization to output generation.\n*   A conceptual overview of a GPT model.\n\nWe are currently in Stage 1 of building an LLM from scratch, which involves laying the foundations [v19_c001]. This stage includes data preparation, sampling, tokenization, vector embeddings, positional embeddings, and the attention mechanism [v19_c001]. The attention mechanism is crucial as it serves as the fundamental building block for understanding LLMs and is at the heart of Transformers [v19_c001, v19_c002, v19_c006, v19_c007].\n\nTo understand how all the learned components like input embeddings and positional embeddings come together, we need to delve into the LLM architecture [v19_c002]. Large language models are essentially deep neural networks, and the Transformer architecture is central to their design [v19_c002]. The process begins with tokenizing input text, followed by generating token IDs [v19_c003]. These token IDs are then converted into vector embeddings [v19_c003].\n\nThe final embedding vectors for each token are transformed into context vectors through masked multi-head attention [v19_c004]. The primary goal of attention, specifically multi-head attention, is to convert input embedding vectors into context vectors [v19_c004]. Context vectors provide a richer representation than simple embedding vectors because they capture not only the semantic meaning of a token but also its relationship to all other tokens in the sentence [v19_c004].\n\nThe masked multi-head attention is a key part of the Transformer block [v19_c004]. The Transformer block is the most critical component of the LLM architecture, integrating various linked aspects [v19_c004]. Within a Transformer block, after the initial embedding vectors are processed, a layer normalization is applied [v19_c005]. Following this is the masked multi-head attention, which converts input embedding tokens into context vectors [v19_c005]. These context vectors then pass through a dropout layer [v19_c005]. Shortcut connections, indicated by plus signs and arrows, are present, feeding the output to another layer normalization [v19_c005]. Subsequently, a feed-forward neural network is utilized, followed by another dropout layer and an additional shortcut connection [v19_c005]. Further examination of the feed-forward neural network reveals the presence of a JLo activation function [v19_c005].\n\nTo visualize how these components fit together, a dummy GPT model architecture can be created [v19_c014, v19_c015, v19_c016]. The forward method of this GPT model is designed to take an input and produce the next word as output [v19_c015, v19_c016, v19_c017]. The workflow involves tokenizing the input, generating token IDs, and converting these IDs into vector embeddings [v19_c017]. These embeddings are then processed by the Transformer block, and the output is decoded to predict the next word [v19_c017].\n\nFor instance, the GPT-2 small model features 124 million parameters and 12 Transformer blocks, with a D-model (vector embedding size) of 768 [v19_c008, v19_c009, v19_c013]. The token embedding matrix has rows equal to the model's vocabulary size, where each row corresponds to a token ID, and the length of each row is 768 [v19_c018]. This token embedding matrix is also referred to as the lookup matrix, as it directly provides vector embeddings when token IDs are input [v19_c019]. The number of rows in this matrix equals the vocabulary size, and the number of columns equals the embedding dimension, meaning each token ID is associated with a 768-dimensional vector [v19_c021].\n\nThe context length defines the maximum number of words used to predict the next word [v19_c011]. The embedding dimension refers to each token in the vocabulary being projected into a vector space [v19_c011]. The vocabulary size indicates the total number of subwords present, as exemplified by GPT-2's use of a byte-pair encoder, which is a subword tokenizer [v19_c010]. The \"out of vocabulary\" problem arises when input text contains tokens not present in the model's vocabulary [v19_c011].\n\nKey hyperparameters include the number of layers, which corresponds to the number of Transformer blocks, and the number of heads, referring to the number of attention heads [v19_c012]. Other parameters include the drop rate, which is the dropout rate, and the query key value bias (Q KV bias), which is the bias term used during the initialization of the query, key, and value matrices [v19_c013]. The final output of the model is referred to as logits [v19_c026].",
+  "citations_used": [
+    "v19_c001",
+    "v19_c002",
+    "v19_c003",
+    "v19_c004",
+    "v19_c005",
+    "v19_c006",
+    "v19_c007",
+    "v19_c008",
+    "v19_c009",
+    "v19_c010",
+    "v19_c011",
+    "v19_c012",
+    "v19_c013",
+    "v19_c014",
+    "v19_c015",
+    "v19_c016",
+    "v19_c017",
+    "v19_c018",
+    "v19_c019",
+    "v19_c021",
+    "v19_c026"
+  ],
+  "new_terms_defined": [
+    "context vectors",
+    "Transformer block",
+    "token embedding Matrix",
+    "lookup Matrix",
+    "out of vocabulary problem",
+    "context length",
+    "embedding Dimension",
+    "number of heads",
+    "number of layers",
+    "drop rate",
+    "Q KV bias",
+    "vocabulary size",
+    "logits"
+  ],
+  "_meta": {
+    "video_id": "4i23dYoXp-A",
+    "citation_coverage": 0.7632,
+    "cited_sentences": 29,
+    "total_sentences": 38,
+    "generated_at": "2026-04-18T13:19:21.573602",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

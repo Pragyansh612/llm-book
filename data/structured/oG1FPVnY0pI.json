@@ -1,0 +1,241 @@
+{
+  "video_id": "oG1FPVnY0pI",
+  "definitions": {
+    "temperature scaling": {
+      "text": "temperature scaling is just a fancy description for dividing the logits by a number greater than zero",
+      "source_chunks": [
+        "v29_c011"
+      ]
+    },
+    "greedy decoding": {
+      "text": "this is called as greedy decoding",
+      "source_chunks": [
+        "v29_c006"
+      ]
+    },
+    "sampling": {
+      "text": "what the sampling mean to give you an example let's look at the goian distribution right and if I ask you to sample values from a goian distribution you I cannot tell you right now what the value will be because I'm sampling it from this distribution what I can tell you is that most of my samples will probably be close to the mean Point like here very few will probably be at the tail end of the goian distribution this is what sampling from a distribution means",
+      "source_chunks": [
+        "v29_c004"
+      ]
+    },
+    "multinomial probability distribution": {
+      "text": "the multinomial distribution essentially uh is for a number of different mutually exclusive outcomes so when we have K possible mutually exclusive outcomes with corresponding probabilities think of these as the next token here also we have the outcomes equal to the vocabulary size right K possible outcomes because anything can be the next token and all of them have a probability associated with them right uh and let's say we conduct thousand or n independent trials to predict the next token then we will have a probability distribution that is essentially called as the multinomial probability distribution",
+      "source_chunks": [
+        "v29_c004",
+        "v29_c005"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Temperature Scaling",
+      "description": "Temperature scaling is a technique used in large language models to control the randomness in the output tokens. Instead of selecting the token with the maximum probability, temperature scaling modifies the probability distribution before sampling, allowing for more diverse or more focused outputs.",
+      "source_chunks": [
+        "v29_c001",
+        "v29_c002",
+        "v29_c003",
+        "v29_c011",
+        "v29_c017",
+        "v29_c018"
+      ]
+    },
+    {
+      "name": "Probabilistic Sampling",
+      "description": "Instead of deterministically choosing the token with the highest probability (argmax), probabilistic sampling involves selecting the next token from a probability distribution. This introduces randomness and diversity into the generated text.",
+      "source_chunks": [
+        "v29_c003",
+        "v29_c006",
+        "v29_c007",
+        "v29_c008",
+        "v29_c017"
+      ]
+    },
+    {
+      "name": "Logits",
+      "description": "Before applying the softmax function to convert them into probabilities, the model outputs a tensor of values called logits.",
+      "source_chunks": [
+        "v29_c002",
+        "v29_c010",
+        "v29_c011",
+        "v29_c013",
+        "v29_c014",
+        "v29_c017"
+      ]
+    },
+    {
+      "name": "Softmax Function",
+      "description": "The softmax function is used to convert a tensor of logits into a probability distribution, where all values are between 0 and 1 and sum up to 1.",
+      "source_chunks": [
+        "v29_c002",
+        "v29_c007",
+        "v29_c011",
+        "v29_c012",
+        "v29_c013",
+        "v29_c017"
+      ]
+    },
+    {
+      "name": "Effect of Temperature on Probability Distribution",
+      "description": "When temperature is low (e.g., 0.1), the probability distribution becomes sharper, concentrating probability on the most likely tokens. When temperature is high (e.g., 5), the probability distribution flattens, giving more uniform probability to all tokens.",
+      "source_chunks": [
+        "v29_c011",
+        "v29_c012",
+        "v29_c013",
+        "v29_c014",
+        "v29_c015",
+        "v29_c016",
+        "v29_c017",
+        "v29_c018"
+      ]
+    },
+    {
+      "name": "Entropy and Temperature",
+      "description": "Increasing temperature leads to higher entropy, resulting in a more flattened and diffused probability distribution where tokens have more equal probabilities. Lowering temperature leads to lower entropy, resulting in sharper distributions where one token is significantly more probable.",
+      "source_chunks": [
+        "v29_c016",
+        "v29_c017",
+        "v29_c018"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "next token logits 2 is equal to next token logits divided by 0.1",
+      "language": "python",
+      "complete": true,
+      "description": "This code snippet demonstrates dividing the logits by a low temperature value (0.1) to observe the effect on the probability distribution.",
+      "source_chunks": [
+        "v29_c013"
+      ]
+    },
+    {
+      "code": "next token logits three I'm dividing the next token logits by five",
+      "language": "python",
+      "complete": true,
+      "description": "This code snippet demonstrates dividing the logits by a high temperature value (5) to observe the effect on the probability distribution.",
+      "source_chunks": [
+        "v29_c014"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The goal is to reduce randomness in output tokens and make them make sense.",
+      "source_chunks": [
+        "v29_c001"
+      ]
+    },
+    {
+      "point": "Previously, the generated token was selected corresponding to the largest probability score (argmax).",
+      "source_chunks": [
+        "v29_c002",
+        "v29_c006"
+      ]
+    },
+    {
+      "point": "Selecting the token with the largest probability score leads to a lot of randomness and diversity.",
+      "source_chunks": [
+        "v29_c003"
+      ]
+    },
+    {
+      "point": "Temperature scaling and top-k sampling are two techniques to control randomness.",
+      "source_chunks": [
+        "v29_c003"
+      ]
+    },
+    {
+      "point": "The main idea behind temperature scaling is to replace argmax with sampling from a probability distribution, specifically the multinomial probability distribution.",
+      "source_chunks": [
+        "v29_c003",
+        "v29_c007"
+      ]
+    },
+    {
+      "point": "The multinomial function samples the next token proportional to its probability score.",
+      "source_chunks": [
+        "v29_c008",
+        "v29_c009"
+      ]
+    },
+    {
+      "point": "Repeating the sampling process multiple times (e.g., 1000 trials) reveals the effect of sampling, where the most likely token is chosen most often, but other tokens are also selected sometimes.",
+      "source_chunks": [
+        "v29_c008",
+        "v29_c009",
+        "v29_c010"
+      ]
+    },
+    {
+      "point": "Integrating the multinomial function improves creativity and can lead to better outputs by allowing exploration of other tokens.",
+      "source_chunks": [
+        "v29_c010"
+      ]
+    },
+    {
+      "point": "Temperature is a number greater than zero by which the logits tensor is divided before applying softmax.",
+      "source_chunks": [
+        "v29_c011"
+      ]
+    },
+    {
+      "point": "When temperature is very low (e.g., 0.1), the probability distribution becomes sharper, concentrating probability on the most likely token.",
+      "source_chunks": [
+        "v29_c013",
+        "v29_c015"
+      ]
+    },
+    {
+      "point": "When temperature is very high (e.g., 5), the probability distribution flattens, making probabilities more uniform across tokens.",
+      "source_chunks": [
+        "v29_c014",
+        "v29_c016"
+      ]
+    },
+    {
+      "point": "An ideal temperature value balances creativity and coherence, avoiding overly sharp (deterministic) or overly flat (nonsensical) distributions.",
+      "source_chunks": [
+        "v29_c015",
+        "v29_c016",
+        "v29_c018"
+      ]
+    },
+    {
+      "point": "Low temperature corresponds to low entropy and sharp distributions, similar to argmax.",
+      "source_chunks": [
+        "v29_c016",
+        "v29_c017"
+      ]
+    },
+    {
+      "point": "High temperature corresponds to high entropy and flattened distributions, leading to more randomness and creativity.",
+      "source_chunks": [
+        "v29_c016",
+        "v29_c017",
+        "v29_c018"
+      ]
+    },
+    {
+      "point": "The sequential workflow for temperature scaling is: logits -> scale logits by temperature -> apply softmax -> sample using multinomial distribution.",
+      "source_chunks": [
+        "v29_c017"
+      ]
+    },
+    {
+      "point": "Low temperature means less creativity and more deterministic output, while high temperature means more variety but also a higher chance of nonsensical output.",
+      "source_chunks": [
+        "v29_c018"
+      ]
+    },
+    {
+      "point": "Top-k sampling is another technique used with temperature scaling to control randomization during decoding.",
+      "source_chunks": [
+        "v29_c018"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-18T07:25:29.096276",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 19
+}

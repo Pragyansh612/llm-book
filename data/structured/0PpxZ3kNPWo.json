@@ -1,0 +1,582 @@
+{
+  "definitions": {
+    "token IDs": {
+      "text": "token IDs corresponding to each text message",
+      "source_chunks": [
+        "v36_c002"
+      ]
+    },
+    "end of text token": {
+      "text": "the token ID corresponding to the end of text token",
+      "source_chunks": [
+        "v36_c002"
+      ]
+    },
+    "logits": {
+      "text": "the two output values",
+      "source_chunks": [
+        "v36_c009",
+        "v36_c014"
+      ]
+    },
+    "categorical cross-entropy loss": {
+      "text": "negative of Sigma which is adding over all the class labels and minus Yi into log of Pi",
+      "source_chunks": [
+        "v36_c012"
+      ]
+    },
+    "epoch": {
+      "text": "one Epoch is going through the entire data set once",
+      "source_chunks": [
+        "v36_c017"
+      ]
+    },
+    "evaluation frequency": {
+      "text": "specifies how after how many batches are completed we print the training and the validation loss",
+      "source_chunks": [
+        "v36_c021"
+      ]
+    },
+    "evaluation iteration": {
+      "text": "the number of batches you want to use for evaluation",
+      "source_chunks": [
+        "v36_c021"
+      ]
+    },
+    "AdamW optimizer": {
+      "text": "a modification of the Adam Optimizer with weight decay",
+      "source_chunks": [
+        "v36_c022"
+      ]
+    },
+    "fine-tuning": {
+      "text": "changing the model parameters training it again on specific data so that it performs well on that data set",
+      "source_chunks": [
+        "v33"
+      ]
+    },
+    "instruction fine-tuning": {
+      "text": "a major category of fine-tuning where we build our own chatbot which can answer or reply to specific instructions",
+      "source_chunks": [
+        "v36_c034"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "SMS Spam Collection Dataset",
+      "description": "A dataset consisting of text messages that are either spam or not spam, downloaded from the UCL machine learning repository.",
+      "source_chunks": [
+        "v36_c001"
+      ]
+    },
+    {
+      "name": "Data Balancing",
+      "description": "Balancing the dataset so that the number of messages in the 'no spam' and 'spam' categories are equal. In this case, both categories were set to 747 messages.",
+      "source_chunks": [
+        "v36_c001",
+        "v36_c002"
+      ]
+    },
+    {
+      "name": "Data Loaders",
+      "description": "Implementing data loaders to batch the entire dataset into input and target, splitting it into training, testing, and validation sets (70% training, 20% testing, 10% validation). Batches contain a specified number of samples and token IDs, with padding applied to shorter messages.",
+      "source_chunks": [
+        "v36_c001",
+        "v36_c002"
+      ]
+    },
+    {
+      "name": "Model Architecture Modification for Classification",
+      "description": "Replacing the final output layer of a neural network (originally sized for vocabulary size) with a classification head that outputs two values (spam or no spam) for each token.",
+      "source_chunks": [
+        "v36_c003"
+      ]
+    },
+    {
+      "name": "Using the Last Token's Output",
+      "description": "Focusing on the output corresponding to the last token in a sequence because it contains information from all other tokens through attention weights.",
+      "source_chunks": [
+        "v36_c004"
+      ]
+    },
+    {
+      "name": "Converting Model Outputs to Class Labels",
+      "description": "Applying a softmax function to model outputs to get probabilities, then identifying the index with the highest probability to predict the class label (spam or no spam). Alternatively, directly using argmax on the raw outputs.",
+      "source_chunks": [
+        "v36_c005",
+        "v36_c006",
+        "v36_c007"
+      ]
+    },
+    {
+      "name": "Classification Accuracy Calculation",
+      "description": "Measuring the percentage of correct predictions by comparing model predictions (obtained via argmax) with the actual target labels across a dataset. This involves iterating through batches, comparing predicted and target labels, and calculating the ratio of correct predictions to total examples.",
+      "source_chunks": [
+        "v36_c007",
+        "v36_c008",
+        "v36_c009",
+        "v36_c010"
+      ]
+    },
+    {
+      "name": "Loss Function",
+      "description": "A function used to quantify the error between the true values and the predicted values. For classification tasks, categorical cross-entropy loss is commonly used.",
+      "source_chunks": [
+        "v36_c005",
+        "v36_c011",
+        "v36_c012",
+        "v36_c014",
+        "v36_c015"
+      ]
+    },
+    {
+      "name": "Backpropagation",
+      "description": "The process of calculating the gradient of the loss function with respect to the model's trainable weights. This gradient is then used to update the weights to minimize the loss.",
+      "source_chunks": [
+        "v36_c005",
+        "v36_c011",
+        "v36_c014",
+        "v36_c015",
+        "v36_c016",
+        "v36_c017",
+        "v36_c018",
+        "v36_c019"
+      ]
+    },
+    {
+      "name": "Gradient Descent (Adam/AdamW)",
+      "description": "Optimization algorithms used to update model parameters by minimizing the loss function. Variations like Adam or AdamW are used in practice, which incorporate information from previous gradients to improve optimization.",
+      "source_chunks": [
+        "v36_c011",
+        "v36_c012",
+        "v36_c019"
+      ]
+    },
+    {
+      "name": "Categorical Cross-Entropy Loss Calculation",
+      "description": "Calculating the loss by summing over all class labels, multiplying the true value (Yi) by the log of the predicted probability (Pi), and taking the negative. This is implemented using PyTorch's `torch.nn.functional.cross_entropy`.",
+      "source_chunks": [
+        "v36_c012",
+        "v36_c013",
+        "v36_c014",
+        "v36_c015"
+      ]
+    },
+    {
+      "name": "Training Loop",
+      "description": "The process of iterating through the dataset multiple times (epochs) to train the model. In each epoch, the model processes batches of data, calculates the loss, performs backpropagation to update weights, and prints training/validation metrics.",
+      "source_chunks": [
+        "v36_c016",
+        "v36_c017",
+        "v36_c018",
+        "v36_c019",
+        "v36_c020"
+      ]
+    },
+    {
+      "name": "Model Training Mode",
+      "description": "Setting the model to training mode before starting the training process. This ensures that layers like dropout behave correctly during training.",
+      "source_chunks": [
+        "v36_c019"
+      ]
+    },
+    {
+      "name": "Resetting Loss Gradients",
+      "description": "Clearing the loss gradients from the previous batch iteration before calculating gradients for the current batch. This is crucial for correct weight updates.",
+      "source_chunks": [
+        "v36_c019"
+      ]
+    },
+    {
+      "name": "Optimizer Step",
+      "description": "The step where the optimizer updates the model's weights based on the calculated gradients. This is part of the training loop.",
+      "source_chunks": [
+        "v36_c019"
+      ]
+    },
+    {
+      "name": "Tracking Number of Examples Seen",
+      "description": "Keeping a count of the total number of text samples processed during training. This is used for calculating metrics and potentially for learning rate scheduling.",
+      "source_chunks": [
+        "v36_c019",
+        "v36_c020"
+      ]
+    },
+    {
+      "name": "Evaluation Frequency",
+      "description": "A parameter that determines how often to print training and validation metrics during the training process. It's specified as a number of batches after which evaluation occurs.",
+      "source_chunks": [
+        "v36_c020"
+      ]
+    },
+    {
+      "name": "Training and Validation Loss/Accuracy Printing",
+      "description": "Training loss and validation loss are printed after every 50 batches. Training accuracy and validation accuracy are printed after every Epoch.",
+      "source_chunks": [
+        "v36_c021",
+        "v36_c022",
+        "v36_c023"
+      ]
+    },
+    {
+      "name": "AdamW Optimizer",
+      "description": "A modification of the Adam Optimizer with weight decay, good for avoiding local minima, converges smoothly, and leads to faster convergence.",
+      "source_chunks": [
+        "v36_c022"
+      ]
+    },
+    {
+      "name": "Model Training Parameters",
+      "description": "Parameters that can be experimented with include the optimizer (Adam, AdamW), learning rate, weight decay, dropout rate, and which layers to unfreeze for training.",
+      "source_chunks": [
+        "v36_c022",
+        "v36_c026"
+      ]
+    },
+    {
+      "name": "Evaluation Iteration vs. Full Dataset Evaluation",
+      "description": "Using a small 'evaluation iteration' (e.g., 5 batches) provides quick feedback during training but is not representative of the entire dataset's accuracy. For accurate metrics, a separate function should be used to evaluate on all batches of the training, validation, and test sets.",
+      "source_chunks": [
+        "v36_c023",
+        "v36_c024",
+        "v36_c025"
+      ]
+    },
+    {
+      "name": "Overfitting Detection",
+      "description": "Overfitting is indicated when the validation loss is significantly higher than the training loss. A small difference (e.g., 2%) between training and test accuracy might suggest a slight amount of overfitting.",
+      "source_chunks": [
+        "v36_c024",
+        "v36_c026"
+      ]
+    },
+    {
+      "name": "Text Preprocessing for Inference",
+      "description": "New text is converted into token IDs using a tokenizer, its length is compared to the supported context length and maximum training length, padded with end-of-text tokens if necessary to match the maximum length, and then converted into a tensor.",
+      "source_chunks": [
+        "v36_c028",
+        "v36_c029",
+        "v36_c030"
+      ]
+    },
+    {
+      "name": "Model Inference",
+      "description": "The preprocessed input tensor is passed through the trained model to predict the label (e.g., spam or not spam) by taking the argmax of the logit tensor.",
+      "source_chunks": [
+        "v36_c030",
+        "v36_c031"
+      ]
+    },
+    {
+      "name": "Saving and Loading Models",
+      "description": "Models can be saved using `torch.save` and loaded using `torch.load` to preserve trained parameters, allowing for later inference or further fine-tuning without retraining.",
+      "source_chunks": [
+        "v36_c032"
+      ]
+    },
+    {
+      "name": "Pre-training vs. Fine-tuning",
+      "description": "Pre-training uses general data, while fine-tuning involves additional training on a specific dataset to adapt the model for a particular task (e.g., spam classification). Fine-tuning is necessary because a pre-trained model might not perform well on specific tasks without adaptation.",
+      "source_chunks": [
+        "v36_c032",
+        "v36_c033"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "input_batch.shape[0]",
+      "language": "python",
+      "complete": true,
+      "description": "Retrieves the number of samples in the current batch.",
+      "source_chunks": [
+        "v36_c020"
+      ]
+    },
+    {
+      "code": "t. optim AdamW",
+      "language": "python",
+      "complete": true,
+      "description": "Instantiates the AdamW optimizer.",
+      "source_chunks": [
+        "v36_c022"
+      ]
+    },
+    {
+      "code": "model. positional embedding weight shape",
+      "language": "python",
+      "complete": true,
+      "description": "Accesses the shape of the positional embedding weight matrix to determine context length.",
+      "source_chunks": [
+        "v36_c028"
+      ]
+    },
+    {
+      "code": "torch. arac",
+      "language": "python",
+      "complete": false,
+      "description": "Applies the argmax function to the logit tensor for prediction.",
+      "source_chunks": [
+        "v36_c030"
+      ]
+    },
+    {
+      "code": "tor. save",
+      "language": "python",
+      "complete": false,
+      "description": "Function to save model parameters.",
+      "source_chunks": [
+        "v36_c032"
+      ]
+    },
+    {
+      "code": "tor. load",
+      "language": "python",
+      "complete": false,
+      "description": "Function to load model parameters.",
+      "source_chunks": [
+        "v36_c032"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The lecture series focuses on building Large Language Models from scratch, with this specific lecture continuing a fine-tuning based classification project.",
+      "source_chunks": [
+        "v36_c001"
+      ]
+    },
+    {
+      "point": "The project involves a spam/no spam email classification task using the SMS Spam Collection dataset.",
+      "source_chunks": [
+        "v36_c001"
+      ]
+    },
+    {
+      "point": "The dataset was initially imbalanced and was balanced to have an equal number of spam and non-spam messages (747 each).",
+      "source_chunks": [
+        "v36_c001",
+        "v36_c002"
+      ]
+    },
+    {
+      "point": "Data loaders were implemented to batch the data into inputs and targets, with padding applied to ensure consistent token ID lengths.",
+      "source_chunks": [
+        "v36_c001",
+        "v36_c002"
+      ]
+    },
+    {
+      "point": "The model architecture was modified by replacing the final output layer with a classification head for spam/no spam prediction.",
+      "source_chunks": [
+        "v36_c003"
+      ]
+    },
+    {
+      "point": "For classification, only the output corresponding to the last token is considered as it aggregates information from all tokens.",
+      "source_chunks": [
+        "v36_c004"
+      ]
+    },
+    {
+      "point": "Model outputs are converted to class label predictions by applying softmax to get probabilities and then using argmax to find the most likely class, or by directly using argmax on the raw outputs.",
+      "source_chunks": [
+        "v36_c005",
+        "v36_c006",
+        "v36_c007"
+      ]
+    },
+    {
+      "point": "Classification accuracy is calculated by comparing the model's predicted labels with the true labels across the dataset.",
+      "source_chunks": [
+        "v36_c007",
+        "v36_c008",
+        "v36_c009",
+        "v36_c010"
+      ]
+    },
+    {
+      "point": "Before optimization, the initial accuracy values (training, validation, test) were low (around 45-48%), indicating the need for fine-tuning.",
+      "source_chunks": [
+        "v36_c010",
+        "v36_c011"
+      ]
+    },
+    {
+      "point": "To improve predictions, the model needs to be fine-tuned by defining a loss function and performing backpropagation to update parameters.",
+      "source_chunks": [
+        "v36_c011"
+      ]
+    },
+    {
+      "point": "Categorical cross-entropy loss is a suitable differentiable loss function for classification tasks.",
+      "source_chunks": [
+        "v36_c012",
+        "v36_c014"
+      ]
+    },
+    {
+      "point": "The cross-entropy loss is minimized to improve accuracy, aiming to make the predicted probability of the correct class as close to one as possible.",
+      "source_chunks": [
+        "v36_c013",
+        "v36_c014"
+      ]
+    },
+    {
+      "point": "The `torch.nn.functional.cross_entropy` function in PyTorch is used to calculate the cross-entropy loss.",
+      "source_chunks": [
+        "v36_c015"
+      ]
+    },
+    {
+      "point": "A `calculate_loss_batch` function is used to compute the loss for a single batch, and this can be extended to calculate the average loss over multiple batches.",
+      "source_chunks": [
+        "v36_c015"
+      ]
+    },
+    {
+      "point": "Initial loss values (training, validation, test) are high before backpropagation and optimization.",
+      "source_chunks": [
+        "v36_c016"
+      ]
+    },
+    {
+      "point": "The training loop involves iterating through epochs and batches, calculating loss, performing backpropagation, and updating model weights using an optimizer like Adam or AdamW.",
+      "source_chunks": [
+        "v36_c017",
+        "v36_c018",
+        "v36_c019"
+      ]
+    },
+    {
+      "point": "The backward pass is the most critical step in training, as it calculates the gradients needed for parameter updates.",
+      "source_chunks": [
+        "v36_c018"
+      ]
+    },
+    {
+      "point": "Fine-tuning involves a second training process on supervised data, distinct from the initial pre-training of the LLM.",
+      "source_chunks": [
+        "v36_c018"
+      ]
+    },
+    {
+      "point": "Key steps in the training loop include setting the model to training mode, resetting gradients, calculating gradients and updating weights (optimizer step), and tracking the number of examples seen.",
+      "source_chunks": [
+        "v36_c019"
+      ]
+    },
+    {
+      "point": "An evaluation frequency parameter is used to specify how often to print training and validation metrics during training.",
+      "source_chunks": [
+        "v36_c020"
+      ]
+    },
+    {
+      "point": "Evaluation frequency determines how often training and validation loss are printed (e.g., every 50 batches).",
+      "source_chunks": [
+        "v36_c021"
+      ]
+    },
+    {
+      "point": "Evaluation iteration specifies the number of batches used for a quick evaluation during training.",
+      "source_chunks": [
+        "v36_c021",
+        "v36_c023"
+      ]
+    },
+    {
+      "point": "Training loss and validation loss are printed after every 50 batches, while training and validation accuracy are printed after every epoch.",
+      "source_chunks": [
+        "v36_c021",
+        "v36_c022"
+      ]
+    },
+    {
+      "point": "The AdamW optimizer is a modification of Adam with weight decay, known for smooth convergence and avoiding local minima.",
+      "source_chunks": [
+        "v36_c022"
+      ]
+    },
+    {
+      "point": "Experimenting with parameters like learning rate, weight decay, and dropout rate can improve model performance and is a key aspect of research.",
+      "source_chunks": [
+        "v36_c022",
+        "v36_c026"
+      ]
+    },
+    {
+      "point": "A training time of around 8.8 minutes was observed on a MacBook Air 2020, with estimates of 7-10 minutes for similar laptops.",
+      "source_chunks": [
+        "v36_c022"
+      ]
+    },
+    {
+      "point": "The modified GPT architecture includes a classification head on top.",
+      "source_chunks": [
+        "v36_c023"
+      ]
+    },
+    {
+      "point": "Low training and validation loss, with minimal gap between them, indicates good training and little overfitting.",
+      "source_chunks": [
+        "v36_c024"
+      ]
+    },
+    {
+      "point": "Accuracy values from a small evaluation iteration are not representative of the entire dataset's performance.",
+      "source_chunks": [
+        "v36_c024",
+        "v36_c025"
+      ]
+    },
+    {
+      "point": "To get representative accuracy metrics, a function like `calculate_accuracy_loader` should be used to evaluate on the entire training, validation, and test sets.",
+      "source_chunks": [
+        "v36_c025"
+      ]
+    },
+    {
+      "point": "A slight discrepancy between training and test accuracy (e.g., 2% difference) can indicate a small amount of overfitting.",
+      "source_chunks": [
+        "v36_c026"
+      ]
+    },
+    {
+      "point": "Fine-tuning involves adapting a pre-trained model by training it further on a specific dataset.",
+      "source_chunks": [
+        "v36_c032",
+        "v36_c033"
+      ]
+    },
+    {
+      "point": "Saving and loading model parameters using `torch.save` and `torch.load` is crucial to avoid retraining.",
+      "source_chunks": [
+        "v36_c032"
+      ]
+    },
+    {
+      "point": "Fine-tuning is necessary to adapt a general pre-trained model to perform well on specific classification tasks.",
+      "source_chunks": [
+        "v36_c033"
+      ]
+    },
+    {
+      "point": "Instruction fine-tuning is a category of fine-tuning used to build chatbots that respond to specific instructions.",
+      "source_chunks": [
+        "v36_c034"
+      ]
+    },
+    {
+      "point": "The same code structure can be applied to various classification tasks with different datasets, opening research opportunities.",
+      "source_chunks": [
+        "v36_c034"
+      ]
+    }
+  ],
+  "video_id": "0PpxZ3kNPWo",
+  "extracted_at": "2026-04-18T13:05:35.481891",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 34
+}

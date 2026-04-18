@@ -1,0 +1,270 @@
+{
+  "video_id": "cPaBCoNdCtE",
+  "definitions": {
+    "context vectors": {
+      "text": "Context vectors are a more enriched form of input embedding vectors The input embedding vectors contain semantic meaning of the particular word but do not carry any information about how that word is related to the other words in the sequence so for example if you look at the input embedding for journey it does capture some semantic meaning of Journey but it does not really encode any information about when you look at Journey how much attention should be paid to the other words such as step such as your um such as with and such as one the context Vector encodes this information also and that's why it's an enriched representation as compared to the input embedding Vector",
+      "source_chunks": [
+        "v17_c002",
+        "v17_c003"
+      ]
+    },
+    "attention scores": {
+      "text": "the attention scores are computed by the multiplication of queries multiplied by the keys transpose so uh the way to interpret the attention score Matrix is you look at each individual row so you'll see that there are six rows and six columns right so if you look at the second row the second row corresponds to the second token which is Journey so your your journey begins with one step so the second row corresponds to journey and each element in the second row basically encodes information about how much that particular token relates to Journey or how much importance should we pay to that particular token or input embedding when we are looking at Journey",
+      "source_chunks": [
+        "v17_c004"
+      ]
+    },
+    "attention weights": {
+      "text": "all the elements above the diagonal should be equal to zero",
+      "source_chunks": [
+        "v17_c005",
+        "v17_c006"
+      ]
+    },
+    "multi-head attention": {
+      "text": "the term multi-head essentially refers to dividing the attention mechanism itself into multiple heads um and each head will be operating independently",
+      "source_chunks": [
+        "v17_c010"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Multi-Head Attention Mechanism",
+      "description": "The first type is basically by just concatenating the context Vector matrices which is obtained from different query key and value matrices and the second approach is a more unified approach which is more commonly implemented in modern LLMs and modern code bases",
+      "source_chunks": [
+        "v17_c001",
+        "v17_c002"
+      ]
+    },
+    {
+      "name": "Causal Attention Mechanism",
+      "description": "The way causal attention works is as follows we have inputs which basically are input embedding vectors corresponding to every single token which we have so if the tokens are your journey starts with one step we have threedimensional Vector embeddings for each of these tokens these Vector embeddings can be represented in a three-dimensional Vector space as can be shown here the goal of causal attention multi-head attention and any type of attention mechanism is to start with these input embedding vectors and convert them into context vectors",
+      "source_chunks": [
+        "v17_c002"
+      ]
+    },
+    {
+      "name": "Trainable Weight Matrices",
+      "description": "The first step is to basically take the inputs and multiply them with trainable weight matrices we have three trainable weight matrices one for the queries one for the key and one for the values",
+      "source_chunks": [
+        "v17_c003"
+      ]
+    },
+    {
+      "name": "Attention Scores Computation",
+      "description": "The next step in the causal attention mechanism after getting the queries keys and values is to essentially compute the attention scores",
+      "source_chunks": [
+        "v17_c004"
+      ]
+    },
+    {
+      "name": "Causal Attention Weight Modification",
+      "description": "in the causal attention mechanism we do what we do is that we take these attention scores and we look at all the attention scores above the diagonal and we make these attention scores above the diagonal to be equal to zero",
+      "source_chunks": [
+        "v17_c005"
+      ]
+    },
+    {
+      "name": "Context Vector Matrix Calculation",
+      "description": "when we multiply the attention weights with the values we get the context Vector Matrix",
+      "source_chunks": [
+        "v17_c006"
+      ]
+    },
+    {
+      "name": "Batch Processing in Causal Attention",
+      "description": "there is a provision in the causal attention mechanism where we can do batch where we can process batches",
+      "source_chunks": [
+        "v17_c007"
+      ]
+    },
+    {
+      "name": "Causal Attention Class Implementation",
+      "description": "the causal attention class which we developed in the previous lecture also can handle the second batch which also let's say has six tokens",
+      "source_chunks": [
+        "v17_c007"
+      ]
+    },
+    {
+      "name": "Multi-Head Attention Implementation Strategy",
+      "description": "we will create multiple instances of the causal self-attention mechanism each with its own weights and then combine their outputs",
+      "source_chunks": [
+        "v17_c010"
+      ]
+    },
+    {
+      "name": "Stacking Attention Heads",
+      "description": "instead of one trainable weight Matrix for the query key and value we have two so here you see we have two trainable weight matrices for the query we have two trainable weight matrixes for the key and we have two trainable weight matrices for the values",
+      "source_chunks": [
+        "v17_c011"
+      ]
+    },
+    {
+      "name": "Concatenation of Context Vectors",
+      "description": "we'll get these two context vectors and we'll concatenate them together to give the ultimate context Vector Matrix",
+      "source_chunks": [
+        "v17_c012"
+      ]
+    },
+    {
+      "name": "Multi-Head Attention Wrapper Class",
+      "description": "we will actually Implement a multi-head attention wrapper class that Stacks multiple instances of our previously implemented causal attention module",
+      "source_chunks": [
+        "v17_c015"
+      ]
+    },
+    {
+      "name": "Sequential Processing of Attention Heads",
+      "description": "note that these are processed sequentially why the head X for each head right so each output is processed sequentially we first find the output for the first attention head then we find the output for the second attention head Etc",
+      "source_chunks": [
+        "v17_c020",
+        "v17_c021"
+      ]
+    },
+    {
+      "name": "Parallel Processing of Attention Heads",
+      "description": "we can improve this implementation by processing the different attention heads in parallel uh one way to achieve this is by Computing the outputs for all attention heads simultaneously via matrix multiplication",
+      "source_chunks": [
+        "v17_c021"
+      ]
+    },
+    {
+      "name": "Multi-Head Attention with Weight Splits",
+      "description": "this is the actual multi-head attention mechanism which is implemented in GPT uh the multier attenion with weight splits because it's much more efficient",
+      "source_chunks": [
+        "v17_c021"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "torch.cat(..., dim=-1)",
+      "language": "python",
+      "complete": true,
+      "description": "concatenation along the columns",
+      "source_chunks": [
+        "v17_c015"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Multi-head attention is an extension of causal attention.",
+      "source_chunks": [
+        "v17_c002"
+      ]
+    },
+    {
+      "point": "Input embedding vectors are converted into context vectors, which are enriched representations.",
+      "source_chunks": [
+        "v17_c002",
+        "v17_c003"
+      ]
+    },
+    {
+      "point": "Trainable weight matrices for query, key, and value are initialized randomly and optimized through backpropagation.",
+      "source_chunks": [
+        "v17_c003"
+      ]
+    },
+    {
+      "point": "Attention scores are computed by multiplying queries with the transpose of keys.",
+      "source_chunks": [
+        "v17_c004"
+      ]
+    },
+    {
+      "point": "In causal attention, attention weights above the diagonal are set to zero.",
+      "source_chunks": [
+        "v17_c005",
+        "v17_c006"
+      ]
+    },
+    {
+      "point": "The context vector matrix is obtained by multiplying attention weights with the values matrix.",
+      "source_chunks": [
+        "v17_c006"
+      ]
+    },
+    {
+      "point": "The causal attention class can handle batch processing.",
+      "source_chunks": [
+        "v17_c007"
+      ]
+    },
+    {
+      "point": "Multi-head attention involves dividing the attention mechanism into multiple independent heads.",
+      "source_chunks": [
+        "v17_c010"
+      ]
+    },
+    {
+      "point": "Multi-head attention stacks multiple single attention head layers together.",
+      "source_chunks": [
+        "v17_c010"
+      ]
+    },
+    {
+      "point": "Modern LLMs like ChatGPT use multiple attention heads.",
+      "source_chunks": [
+        "v17_c011"
+      ]
+    },
+    {
+      "point": "In multi-head attention, multiple sets of trainable weight matrices for query, key, and value are used.",
+      "source_chunks": [
+        "v17_c011"
+      ]
+    },
+    {
+      "point": "The context vectors from multiple heads are concatenated to form the final context vector matrix.",
+      "source_chunks": [
+        "v17_c012",
+        "v17_c013",
+        "v17_c014"
+      ]
+    },
+    {
+      "point": "Implementing multi-head attention involves creating multiple instances of the self-attention mechanism and combining their outputs.",
+      "source_chunks": [
+        "v17_c015"
+      ]
+    },
+    {
+      "point": "The final dimension of the context vector is D_out multiplied by the number of heads.",
+      "source_chunks": [
+        "v17_c016",
+        "v17_c017",
+        "v17_c020"
+      ]
+    },
+    {
+      "point": "The sequential computation of attention heads can be inefficient.",
+      "source_chunks": [
+        "v17_c021"
+      ]
+    },
+    {
+      "point": "Parallel processing of attention heads can be achieved via matrix multiplication.",
+      "source_chunks": [
+        "v17_c021"
+      ]
+    },
+    {
+      "point": "GPT-3 had 96 attention heads in its largest version.",
+      "source_chunks": [
+        "v17_c022"
+      ]
+    },
+    {
+      "point": "Training large language models requires significant computational resources due to the number of attention heads.",
+      "source_chunks": [
+        "v17_c022"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:24:37.929411",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 23
+}

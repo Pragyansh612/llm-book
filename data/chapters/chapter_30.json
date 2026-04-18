@@ -1,0 +1,42 @@
+{
+  "chapter_number": 30,
+  "title": "Top-K Sampling",
+  "content": "In this chapter, we explore Top-K sampling as a strategy for LLM decoding. Building on the concepts of LLM decoding strategies and temperature scaling from previous discussions, we will cover: the naive decoding strategy, probabilistic sampling using multinomial distributions, the effects and limitations of temperature scaling, and the implementation and benefits of Top-K sampling.\n\nLLM decoding strategies are employed to reduce randomness in generated text [v30_c001]. The naive decoding strategy involves selecting the token with the highest probability score as the next token [v30_c001]. However, this deterministic approach can lead to random and nonsensical output because it overemphasizes the token with the maximum probability [v30_c002].\n\nA more effective approach is probabilistic sampling, where the next token is sampled from a probability distribution [v30_c002]. This is achieved using a multinomial distribution, which samples the next token proportional to its probability score [v30_c002]. This method allows for more creativity and control over randomness in LLM output compared to deterministic prediction [v30_c003].\n\nTemperature scaling is a technique used in conjunction with probabilistic sampling [v30_c001]. It involves dividing the logits by a temperature value before applying the softmax function [v30_c003]. Increasing the temperature leads to a more uniform probability distribution, where all tokens have a similar chance of being selected [v30_c003]. Conversely, a very low temperature results in a sharper distribution, favoring a single token [v30_c003].\n\nHowever, temperature scaling alone has a significant issue: even completely random tokens can retain a probability of being selected as the next token [v30_c004]. This means that all tokens remain in consideration, which is undesirable when we want to ensure coherence and relevance [v30_c004].\n\nTo address this limitation, Top-K sampling is introduced [v30_c004]. Top-K sampling restricts the selection of the next token to only the top K most likely tokens, excluding all others [v30_c004, v30_c005]. The implementation involves replacing the logits of tokens not within the top K with negative infinity before applying the softmax function [v30_c005, v30_c008, v30_c011, v30_c016]. When softmax is applied, these negative infinity values effectively become zero, ensuring that only the top K tokens have a chance to be selected [v30_c005]. For instance, the `torch.where` function can be used to replace logits below a certain threshold with negative infinity [v30_c007, v30_c008]. The `t.topK` function can identify these top K values [v30_c007]. This process removes tokens that are highly unlikely to be relevant, such as 'pizza' in the context of 'every effort moves you' [v30_c005].\n\nThe workflow for Top-K sampling with temperature scaling and multinomial distribution begins with the logits tensor from the LLM output [v30_c009]. Top-K sampling is then applied, retaining only the K logits with the highest values and replacing others with negative infinity [v30_c009, v30_c015]. Subsequently, the remaining logits are divided by the temperature, followed by the softmax function [v30_c009, v30_c016]. Finally, a token is sampled from the resulting multinomial distribution [v30_c009, v30_c016].\n\nThese probabilistic decoding strategies, including Top-K sampling, are crucial for avoiding overfitting [v30_c014, v30_c015, v30_c016]. Because the sampling process is probabilistic, the LLM is less likely to memorize specific passages when predicting subsequent words [v30_c014, v30_c015, v30_c016]. Generation can also stop early if an end-of-sequence token is encountered; otherwise, generation continues until a specified condition is met [v30_c012].",
+  "citations_used": [
+    "v30_c001",
+    "v30_c002",
+    "v30_c003",
+    "v30_c004",
+    "v30_c005",
+    "v30_c007",
+    "v30_c008",
+    "v30_c009",
+    "v30_c011",
+    "v30_c012",
+    "v30_c014",
+    "v30_c015",
+    "v30_c016"
+  ],
+  "new_terms_defined": [
+    "top K sampling",
+    "multinomial distribution",
+    "temperature scaling",
+    "LLM decoding strategies",
+    "naive decoding strategy",
+    "probabilistic sampling",
+    "temperature effect",
+    "issue with temperature scaling",
+    "top K sampling implementation",
+    "top K sampling with temperature scaling and multinomial distribution workflow",
+    "end of sequence token",
+    "avoiding overfitting"
+  ],
+  "_meta": {
+    "video_id": "EhU32O7DkA4",
+    "citation_coverage": 0.6429,
+    "cited_sentences": 18,
+    "total_sentences": 28,
+    "generated_at": "2026-04-18T13:21:10.900814",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

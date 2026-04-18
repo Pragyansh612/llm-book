@@ -1,0 +1,216 @@
+{
+  "video_id": "-bsa3fCNGg4",
+  "definitions": {
+    "LLMs": {
+      "text": "large language models",
+      "source_chunks": [
+        "v03_c001"
+      ]
+    },
+    "raw text": {
+      "text": "regular text without any labeling information",
+      "source_chunks": [
+        "v03_c016"
+      ]
+    },
+    "foundational model": {
+      "text": "pre-trained model",
+      "source_chunks": [
+        "v03_c011",
+        "v03_c013",
+        "v03_c016"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Stages of building LLMs",
+      "description": "There are basically two stages: creating an LLM involves the first stage which is called as pre-training and second stage which is called as fine tuning.",
+      "source_chunks": [
+        "v03_c002"
+      ]
+    },
+    {
+      "name": "Pre-training",
+      "description": "training on a large and diverse data set",
+      "source_chunks": [
+        "v03_c002"
+      ]
+    },
+    {
+      "name": "Fine-tuning",
+      "description": "a refinement on the pre-training on a much narrower data set",
+      "source_chunks": [
+        "v03_c009"
+      ]
+    },
+    {
+      "name": "Data for Pre-training",
+      "description": "Internet text, books, media, research articles. This data set can include billions or even trillions of words.",
+      "source_chunks": [
+        "v03_c013"
+      ]
+    },
+    {
+      "name": "Computational Cost of Pre-training",
+      "description": "Requires computational power, computational units, and is not possible for normal students or people without access to powerful GPUs. The total pre-training cost for gpt3 is $4.6 million.",
+      "source_chunks": [
+        "v03_c013"
+      ]
+    },
+    {
+      "name": "Steps in building an LLM",
+      "description": "1. Collecting huge amount of data. 2. Training the LLM (pre-training). 3. Fine-tuning on specific tasks.",
+      "source_chunks": [
+        "v03_c013",
+        "v03_c014"
+      ]
+    },
+    {
+      "name": "Unlabeled vs Labeled Data",
+      "description": "Pre-training is done on unlabeled text Data whereas finetuning is mostly done on labelled text Data.",
+      "source_chunks": [
+        "v03_c014",
+        "v03_c018"
+      ]
+    },
+    {
+      "name": "Instruction Fine-tuning",
+      "description": "Giving instruction answer pairs as a labeled data set. For example, 'this is the English language and you convert it into the French language'.",
+      "source_chunks": [
+        "v03_c017"
+      ]
+    },
+    {
+      "name": "Fine-tuning for Classification Tasks",
+      "description": "Providing a labeled data set which consists of the text and the associated labels. For example, classifying emails into spam and no spam.",
+      "source_chunks": [
+        "v03_c017",
+        "v03_c018"
+      ]
+    }
+  ],
+  "code_snippets": [],
+  "key_points": [
+    {
+      "point": "Pre-training answers the question how can an LLM interact so effectively, understand human language, and respond accurately.",
+      "source_chunks": [
+        "v03_c002"
+      ]
+    },
+    {
+      "point": "LLMs are trained on a huge and diverse set of data.",
+      "source_chunks": [
+        "v03_c002",
+        "v03_c003"
+      ]
+    },
+    {
+      "point": "GPT-3 had 175 billion parameters and was trained on a huge corpus of data.",
+      "source_chunks": [
+        "v03_c003"
+      ]
+    },
+    {
+      "point": "Common Crawl is a huge and open repository of all the data on the internet.",
+      "source_chunks": [
+        "v03_c003"
+      ]
+    },
+    {
+      "point": "WebText2 consists of Reddit submissions, blog posts, Stack Overflow articles, and code.",
+      "source_chunks": [
+        "v03_c004"
+      ]
+    },
+    {
+      "point": "GPT-3 was trained on 300 billion tokens or approximately 300 billion words.",
+      "source_chunks": [
+        "v03_c004"
+      ]
+    },
+    {
+      "point": "Initially, LLMs were trained for the task of word completion.",
+      "source_chunks": [
+        "v03_c004",
+        "v03_c005"
+      ]
+    },
+    {
+      "point": "Even when trained for predicting the next word, LLMs can perform a wide range of other tasks like translation, answering multiple-choice questions, and summarizing text.",
+      "source_chunks": [
+        "v03_c005",
+        "v03_c006"
+      ]
+    },
+    {
+      "point": "Unlike traditional NLP models that require separate training for each task, pre-trained LLMs can perform multiple tasks without specific training for them.",
+      "source_chunks": [
+        "v03_c006"
+      ]
+    },
+    {
+      "point": "Fine-tuning is needed when a specific response to a company's data or application is required, rather than a generic response.",
+      "source_chunks": [
+        "v03_c008"
+      ]
+    },
+    {
+      "point": "Fine-tuning allows for the creation of LLMs that are better suited for specific applications or domains.",
+      "source_chunks": [
+        "v03_c008",
+        "v03_c009"
+      ]
+    },
+    {
+      "point": "Companies like SK Telecom, Harvey (legal AI tool), and JP Morgan Chase use fine-tuning for their specific applications.",
+      "source_chunks": [
+        "v03_c009",
+        "v03_c010",
+        "v03_c011"
+      ]
+    },
+    {
+      "point": "Pre-trained models are also called foundational models.",
+      "source_chunks": [
+        "v03_c011",
+        "v03_c013"
+      ]
+    },
+    {
+      "point": "Fine-tuning is usually done on a labeled data set.",
+      "source_chunks": [
+        "v03_c014",
+        "v03_c018"
+      ]
+    },
+    {
+      "point": "Pre-training is an unsupervised learning task and is also called auto-regression.",
+      "source_chunks": [
+        "v03_c014"
+      ]
+    },
+    {
+      "point": "Pre-training is done on raw text, which is text without any labeling information.",
+      "source_chunks": [
+        "v03_c016"
+      ]
+    },
+    {
+      "point": "Fine-tuning is essential for production-level applications and for models trained specifically on a company's data.",
+      "source_chunks": [
+        "v03_c017",
+        "v03_c019"
+      ]
+    },
+    {
+      "point": "Big companies never only use foundational models; they always go the extra step of fine-tuning.",
+      "source_chunks": [
+        "v03_c019"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:21:39.697872",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 20
+}

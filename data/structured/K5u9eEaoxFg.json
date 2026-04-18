@@ -1,0 +1,427 @@
+{
+  "video_id": "K5u9eEaoxFg",
+  "definitions": {
+    "multi-head attention with weight splits": {
+      "text": "this procedure is called implementing multi-head attention with weight splits and it's definitely much more efficient than the multi-head attention which we saw previously",
+      "source_chunks": [
+        "v18_c002"
+      ]
+    },
+    "D out": {
+      "text": "This output Dimension is basically we have the input input embedding Vector for each token right ultimately we will get a context Vector for every token so ultimately similar to this input embedding Matrix which is 3x which is 3x 6 we will have a context embedding Vector which is three because we have three tokens multiplied by D out so now we have to also decide what is D out which is the so each each token will have a context vector what is the dimension of that Vector we have to decide",
+      "source_chunks": [
+        "v18_c009"
+      ]
+    },
+    "head dim": {
+      "text": "each head will have a dimension which is called as head dim and we'll look at that also later each each head will have a dimension of head dim which is equal to head dim which is equal to essentially the D out divided by the number of heads",
+      "source_chunks": [
+        "v18_c009"
+      ]
+    },
+    "context Vector": {
+      "text": "remember the aim of all the attention mechanisms is to ultimately compute the context Vector Matrix",
+      "source_chunks": [
+        "v18_c031"
+      ]
+    },
+    "attention weights": {
+      "text": "after we are going to apply soft Max uh the attention weights have exactly the same dimensions as the attention scores which is going to be the batch size number of heads number of token tokens and number of tokens",
+      "source_chunks": [
+        "v18_c028"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Multi-head Attention Implementation Comparison",
+      "description": "In the previous implementation of multi-head attention, multiple weight matrices were created for each attention head, leading to multiple matrix multiplications. The new approach involves creating larger initial weight matrices that include the head dimension, and then splitting the resulting queries, keys, and values based on the number of heads, reducing the number of initial matrix multiplications.",
+      "source_chunks": [
+        "v18_c001",
+        "v18_c002",
+        "v18_c003",
+        "v18_c004",
+        "v18_c005"
+      ]
+    },
+    {
+      "name": "Input Representation",
+      "description": "The input has three dimensions: batch size, number of tokens, and input dimension (D_in). D_in is the dimension of the vector embedding for each token.",
+      "source_chunks": [
+        "v18_c007",
+        "v18_c008"
+      ]
+    },
+    {
+      "name": "Output Dimension and Number of Heads",
+      "description": "Two key decisions are made: the output dimension (D_out) for each token's context vector, and the number of attention heads.",
+      "source_chunks": [
+        "v18_c008",
+        "v18_c009"
+      ]
+    },
+    {
+      "name": "Head Dimension Calculation",
+      "description": "The dimension of each attention head (head_dim) is calculated by dividing the output dimension (D_out) by the number of heads.",
+      "source_chunks": [
+        "v18_c009",
+        "v18_c010"
+      ]
+    },
+    {
+      "name": "Weight Matrix Initialization",
+      "description": "Trainable weight matrices (W_k, W_q, W_v) are initialized. Their dimensions are D_in multiplied by D_out.",
+      "source_chunks": [
+        "v18_c010",
+        "v18_c011"
+      ]
+    },
+    {
+      "name": "Query, Key, Value Calculation",
+      "description": "The input is multiplied with the initialized weight matrices (W_k, W_q, W_v) to obtain the keys, queries, and values matrices. The dimensions of these matrices are batch size, number of tokens, and D_out.",
+      "source_chunks": [
+        "v18_c012"
+      ]
+    },
+    {
+      "name": "Unrolling Dimensions for Heads",
+      "description": "The last dimension (D_out) of the keys, queries, and values is unrolled to include the number of heads and the head dimension. This transforms the tensors from 3D (batch, tokens, D_out) to 4D (batch, tokens, num_heads, head_dim).",
+      "source_chunks": [
+        "v18_c013",
+        "v18_c014",
+        "v18_c015",
+        "v18_c016"
+      ]
+    },
+    {
+      "name": "Grouping by Heads",
+      "description": "The dimensions are transposed to group by the number of heads instead of the number of tokens. This changes the tensor shape from (batch, num_heads, tokens, head_dim) to (batch, tokens, num_heads, head_dim). This grouping is necessary for parallel computation of attention scores for each head.",
+      "source_chunks": [
+        "v18_c017",
+        "v18_c018",
+        "v18_c019",
+        "v18_c020"
+      ]
+    },
+    {
+      "name": "Attention Score Calculation",
+      "description": "Attention scores are calculated by multiplying the queries matrix with the transpose of the keys matrix. The multiplication is performed such that each head's queries are multiplied with the corresponding head's keys transpose.",
+      "source_chunks": [
+        "v18_c020",
+        "v18_c021",
+        "v18_c022"
+      ]
+    },
+    {
+      "name": "Attention Score Matrix Interpretation",
+      "description": "The attention score matrix has dimensions (batch, num_heads, num_tokens, num_tokens). Each block corresponding to a head shows the attention scores between each token (row) and all other tokens (column).",
+      "source_chunks": [
+        "v18_c022",
+        "v18_c023",
+        "v18_c024"
+      ]
+    },
+    {
+      "name": "Causal Attention Masking",
+      "description": "To implement causal attention, elements above the diagonal in the attention scores matrix are replaced with negative infinity. This ensures that a token only attends to itself and preceding tokens.",
+      "source_chunks": [
+        "v18_c025",
+        "v18_c026",
+        "v18_c028",
+        "v18_c029"
+      ]
+    },
+    {
+      "name": "Scaling and Softmax",
+      "description": "Before applying softmax, the attention scores are divided by the square root of the head dimension to stabilize variance. Softmax is then applied to each row to obtain attention weights, ensuring they sum up to one.",
+      "source_chunks": [
+        "v18_c026",
+        "v18_c027",
+        "v18_c029"
+      ]
+    },
+    {
+      "name": "Context Vector Calculation",
+      "description": "The context vector matrix is computed by multiplying the attention weights with the values matrix.",
+      "source_chunks": [
+        "v18_c031",
+        "v18_c032"
+      ]
+    },
+    {
+      "name": "Reformatting Context Vectors",
+      "description": "The context vector matrix, initially shaped as (batch, num_heads, num_tokens, head_dim), is reformatted by swapping the 'num_heads' and 'num_tokens' dimensions to (batch, num_tokens, num_heads, head_dim). This brings the head dimension closer to the head dimension for merging.",
+      "source_chunks": [
+        "v18_c033",
+        "v18_c034"
+      ]
+    },
+    {
+      "name": "Merging Head Outputs",
+      "description": "The outputs from multiple heads for each token are combined (flattened) to reconstruct the D_out dimension, resulting in a final context vector matrix of shape (batch, num_tokens, D_out).",
+      "source_chunks": [
+        "v18_c035",
+        "v18_c036"
+      ]
+    },
+    {
+      "name": "Output Projection",
+      "description": "An optional linear layer can be applied at the end for output projection, allowing further learning of parameters.",
+      "source_chunks": [
+        "v18_c037"
+      ]
+    },
+    {
+      "name": "Batch Processing",
+      "description": "The multi-head attention class can handle multiple batches of input data simultaneously.",
+      "source_chunks": [
+        "v18_c040"
+      ]
+    },
+    {
+      "name": "GPT Model Scaling",
+      "description": "GPT models use significantly larger embedding sizes and numbers of attention heads compared to the example shown. For instance, GPT-2 models range from 12 to 25 heads with embedding sizes of 768 to 1600, and GPT-3 uses 96 heads.",
+      "source_chunks": [
+        "v18_c040",
+        "v18_c041"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "keys.view(B, num_tokens, num_heads, head_dim)",
+      "language": "python",
+      "complete": true,
+      "description": "This line reshapes the keys tensor to include the number of heads and head dimension, converting it from a 3D tensor to a 4D tensor.",
+      "source_chunks": [
+        "v18_c016"
+      ]
+    },
+    {
+      "code": "keys.transpose(1, 2)",
+      "language": "python",
+      "complete": true,
+      "description": "This transposes the keys tensor to group by the number of heads instead of the number of tokens, changing the shape from (batch, num_tokens, num_heads, head_dim) to (batch, num_heads, num_tokens, head_dim).",
+      "source_chunks": [
+        "v18_c018"
+      ]
+    },
+    {
+      "code": "queries @ keys.transpose(-2, -1)",
+      "language": "python",
+      "complete": true,
+      "description": "This calculates the attention scores by performing a dot product between queries and the transpose of keys. The transpose is applied to the last two dimensions.",
+      "source_chunks": [
+        "v18_c024"
+      ]
+    },
+    {
+      "code": "attention_scores / torch.sqrt(head_dim)",
+      "language": "python",
+      "complete": true,
+      "description": "Divides the attention scores by the square root of the head dimension for scaling.",
+      "source_chunks": [
+        "v18_c029"
+      ]
+    },
+    {
+      "code": "torch.softmax(attention_scores, dim=-1)",
+      "language": "python",
+      "complete": true,
+      "description": "Applies the softmax function along the last dimension to obtain attention weights.",
+      "source_chunks": [
+        "v18_c029"
+      ]
+    },
+    {
+      "code": "context_vector = attention_weights @ values",
+      "language": "python",
+      "complete": true,
+      "description": "Calculates the context vector by multiplying the attention weights with the values matrix.",
+      "source_chunks": [
+        "v18_c031"
+      ]
+    },
+    {
+      "code": "context_vector.transpose(1, 2)",
+      "language": "python",
+      "complete": true,
+      "description": "Transposes the context vector matrix to reformat it from (batch, num_heads, num_tokens, head_dim) to (batch, num_tokens, num_heads, head_dim).",
+      "source_chunks": [
+        "v18_c034"
+      ]
+    },
+    {
+      "code": "context_vector.reshape(B, tokens, self.d_out)",
+      "language": "python",
+      "complete": true,
+      "description": "Reshapes the context vector to combine the number of heads and head dimension into the final D_out dimension, resulting in a shape of (batch, num_tokens, D_out).",
+      "source_chunks": [
+        "v18_c037"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The previous implementation of multi-head attention was inefficient due to multiple matrix multiplications for each head.",
+      "source_chunks": [
+        "v18_c001"
+      ]
+    },
+    {
+      "point": "The improved method, 'multi-head attention with weight splits', reduces the number of initial matrix multiplications by using larger weight matrices and then splitting the results.",
+      "source_chunks": [
+        "v18_c002",
+        "v18_c003"
+      ]
+    },
+    {
+      "point": "The implementation combines multi-head attention wrapper and causal attention functionalities into a single class.",
+      "source_chunks": [
+        "v18_c005"
+      ]
+    },
+    {
+      "point": "The input tensor has dimensions: batch size, number of tokens, and input dimension (D_in).",
+      "source_chunks": [
+        "v18_c007"
+      ]
+    },
+    {
+      "point": "Key decisions include the output dimension (D_out) and the number of attention heads.",
+      "source_chunks": [
+        "v18_c008",
+        "v18_c009"
+      ]
+    },
+    {
+      "point": "The head dimension (head_dim) is D_out divided by the number of heads.",
+      "source_chunks": [
+        "v18_c009"
+      ]
+    },
+    {
+      "point": "Trainable weight matrices (W_k, W_q, W_v) are initialized with dimensions D_in * D_out.",
+      "source_chunks": [
+        "v18_c010",
+        "v18_c011"
+      ]
+    },
+    {
+      "point": "Multiplying input with weight matrices yields keys, queries, and values of shape (batch, num_tokens, D_out).",
+      "source_chunks": [
+        "v18_c012"
+      ]
+    },
+    {
+      "point": "The last dimension (D_out) is unrolled to incorporate the number of heads and head dimension, creating 4D tensors (batch, num_tokens, num_heads, head_dim).",
+      "source_chunks": [
+        "v18_c013",
+        "v18_c014",
+        "v18_c016"
+      ]
+    },
+    {
+      "point": "Tensors are transposed to group by heads (batch, num_heads, num_tokens, head_dim) for parallel computation.",
+      "source_chunks": [
+        "v18_c017",
+        "v18_c018"
+      ]
+    },
+    {
+      "point": "Attention scores are computed by multiplying queries with the transpose of keys.",
+      "source_chunks": [
+        "v18_c020",
+        "v18_c021"
+      ]
+    },
+    {
+      "point": "The attention score matrix has dimensions (batch, num_heads, num_tokens, num_tokens).",
+      "source_chunks": [
+        "v18_c022"
+      ]
+    },
+    {
+      "point": "Causal attention is implemented by masking elements above the diagonal with negative infinity before softmax.",
+      "source_chunks": [
+        "v18_c025",
+        "v18_c026"
+      ]
+    },
+    {
+      "point": "Attention scores are scaled by the square root of the head dimension before applying softmax.",
+      "source_chunks": [
+        "v18_c026",
+        "v18_c029"
+      ]
+    },
+    {
+      "point": "Softmax is applied to obtain attention weights, where each row sums to one.",
+      "source_chunks": [
+        "v18_c027",
+        "v18_c029"
+      ]
+    },
+    {
+      "point": "Context vectors are calculated by multiplying attention weights with the values matrix.",
+      "source_chunks": [
+        "v18_c031"
+      ]
+    },
+    {
+      "point": "The context vector matrix is reformatted by transposing dimensions to group tokens and heads together.",
+      "source_chunks": [
+        "v18_c033",
+        "v18_c034"
+      ]
+    },
+    {
+      "point": "Outputs from multiple heads are merged to reconstruct the D_out dimension.",
+      "source_chunks": [
+        "v18_c035",
+        "v18_c036"
+      ]
+    },
+    {
+      "point": "The final context vector matrix has dimensions (batch, num_tokens, D_out).",
+      "source_chunks": [
+        "v18_c036",
+        "v18_c037"
+      ]
+    },
+    {
+      "point": "An optional output projection layer can be used.",
+      "source_chunks": [
+        "v18_c037"
+      ]
+    },
+    {
+      "point": "The multi-head attention class can handle multiple batches.",
+      "source_chunks": [
+        "v18_c040"
+      ]
+    },
+    {
+      "point": "GPT models use much larger embedding sizes and numbers of attention heads than the example shown.",
+      "source_chunks": [
+        "v18_c040",
+        "v18_c041"
+      ]
+    },
+    {
+      "point": "Understanding dimensions and linear algebra is crucial for becoming a strong ML engineer.",
+      "source_chunks": [
+        "v18_c042"
+      ]
+    },
+    {
+      "point": "Writing down dimensions and concepts helps in understanding and remembering them.",
+      "source_chunks": [
+        "v18_c042"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:24:52.471698",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 42
+}

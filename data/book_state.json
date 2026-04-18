@@ -1,0 +1,2335 @@
+{
+  "terms_defined": {
+    "LLM": {
+      "definition": "large language models",
+      "source_chunk": "v01_c001",
+      "introduced_in_chapter": 1
+    },
+    "generative AI": {
+      "definition": "generative AI is a broader subset and it includes language it includes video audio 3D models all the things",
+      "source_chunk": "v01_c001",
+      "introduced_in_chapter": 1
+    },
+    "neural network": {
+      "definition": "we have input data which feeds into a layer of neurons and bunch of these layers are stacked together and we have the output layer the reason it's called a neural network it's because these neurons represent the circuitry in our brain",
+      "source_chunk": "v02_c001",
+      "introduced_in_chapter": 2
+    },
+    "deep neural networks": {
+      "definition": "deep neural networks are shown to have a huge number of applications in image detection text Generation Um self driving cars then let's say if you want to detect whether patient has brain tumor or not they have huge number of applications",
+      "source_chunk": "v02_c001",
+      "introduced_in_chapter": 2
+    },
+    "Transformer architecture": {
+      "definition": "for LLMs the secret sauce is Transformer architecture",
+      "source_chunk": "v02_c001",
+      "introduced_in_chapter": 2
+    },
+    "Artificial Intelligence": {
+      "definition": "any machine which is remotely behaving like humans or it has some sort of intelligence that comes under the bucket of AI That's the biggest bucket",
+      "source_chunk": "v02_c001",
+      "introduced_in_chapter": 2
+    },
+    "machine learning": {
+      "definition": "basically machines which learn they adapt based on how the user is interacting with them",
+      "source_chunk": "v02_c001",
+      "introduced_in_chapter": 2
+    },
+    "deep learning": {
+      "definition": "deep learning usually only involves neural networks",
+      "source_chunk": "v02_c001",
+      "introduced_in_chapter": 2
+    },
+    "LLMs": {
+      "definition": "large language models",
+      "source_chunk": "v03_c001",
+      "introduced_in_chapter": 3
+    },
+    "tokenization": {
+      "definition": "we have used sentences right which might be let's say we have input data from billions of data sets as we saw in the previous lecture such transform perers are usually trained on huge amounts of data and let's say the input data is in the form of documents and documents have sentences right so the entire sentence cannot be fed into the model the sentence needs to be broken down into simpler words or tokens this process is called as the process of tokenization",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "vector embedding": {
+      "definition": "",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "self-attention mechanism": {
+      "definition": "it allows the model to weigh the importance of different words and tokens relative to each other",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "BERT": {
+      "definition": "by directional encoder representations from Transformers",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "GPT": {
+      "definition": "generative pre-trained Transformers",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "bidirectional": {
+      "definition": "it looks at the sentence from both directions",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "pre-training": {
+      "definition": "pre-training involves training on a large diverse data set",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "fine-tuning": {
+      "definition": "fine-tuning is basically refinement by training on a narrower data set specific to a particular task or a particular domain",
+      "source_chunk": "v04_c001",
+      "introduced_in_chapter": 4
+    },
+    "zero shot learning": {
+      "definition": "zero shot is basically the ability to generalize to completely unseen tasks without any prior specific examples",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "few shot learning": {
+      "definition": "few shot is basically learning from a minimum number of examples which the user provides as input",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "token": {
+      "definition": "a token is a unit of a text which the model reads",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "pre-trained models": {
+      "definition": "the pre-trained models are also called as the base models or foundational models which can be used later for fine-tuning",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Emergent Behavior": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Generative Pre-training": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Self-Attention Mechanism": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Encoder-Decoder Architecture": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Unsupervised Learning": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Zero Shot vs. Few Shot Learning": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "One Shot Learning": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Tokenization": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Open Source vs. Closed Source LLMs": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "GPT Architecture": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Autoregression": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "Self-Supervised Learning": {
+      "definition": "",
+      "source_chunk": "v05_c001",
+      "introduced_in_chapter": 5
+    },
+    "token IDs": {
+      "definition": "numerical representations assigned to each unique token.",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "vocabulary": {
+      "definition": "it's simply a dictionary um and it's a mapping from the tokens into the token IDs",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "decoder": {
+      "definition": "a reverse mapping which is called as a decoder",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "encode method": {
+      "definition": "sample text will be converted into tokens and then tokens will be assigned token IDs based on the vocabulary",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "decode method": {
+      "definition": "we start with token IDs we convert it into individual tokens and then we get back the sample text",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "UNK token": {
+      "definition": "unknown for an unknown word",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "end of text token": {
+      "definition": "whenever there are multiple text sources when we feed the text to the encoder we can separate them with the end text tokens",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "BOS token": {
+      "definition": "this token marks the start of a text it signifies to the LLM where a piece of context begins or where a piece of content begins",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "EOS token": {
+      "definition": "this token is positioned at the end of a text and especially useful where concatenating multiple unrelated text it's similar to end of text",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "padding token": {
+      "definition": "when training LLMs with batch sizes larger than one the batch might contain texts of varying lengths so to ensure that all the texts in different batches have the same length the shorter texts are extended or padded using the pad token up to the length of the longest text in the batch",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "token ID": {
+      "definition": "each unique token is mapped to a unique integer called token ID",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "unknown token": {
+      "definition": "if some word is encountered which is not known we add the unknown token",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "subword tokens": {
+      "definition": "breaking down one word itself into subwords and then using the subwords as the tokens",
+      "source_chunk": "v07_c001",
+      "introduced_in_chapter": 7
+    },
+    "input-target pairs": {
+      "definition": "",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "input-output pairs": {
+      "definition": "",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "auto-regressive model": {
+      "definition": "",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "self-supervised learning": {
+      "definition": "self-supervised learning",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "unsupervised learning": {
+      "definition": "unsupervised learning",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "context length": {
+      "definition": "context length",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "stride": {
+      "definition": "stride determines how much we slide",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "tensor": {
+      "definition": "you can just think of it as a two-dimensional array for now or multi-dimensional array",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "batch size": {
+      "definition": "batch size is basically the number of batches the model processes at once before updating its parameters",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "num workers": {
+      "definition": "num workers is different it is basically for parallel processing on different threads of your CPU",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "Dataset": {
+      "definition": "",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "DataLoader": {
+      "definition": "",
+      "source_chunk": "v09_c001",
+      "introduced_in_chapter": 9
+    },
+    "token embeddings": {
+      "definition": "token embeddings people also call these as vector embeddings or word embeddings calling them Vector embeddings is fine but word embeddings is not entirely accurate uh tokens Can Be words can be subwords or even can be characters and token is a more broader term and that's why I prefer to use the word token embeddings",
+      "source_chunk": "v10_c001",
+      "introduced_in_chapter": 10
+    },
+    "vector embeddings": {
+      "definition": "vectors can definitely capture semantic meaning",
+      "source_chunk": "v10_c001",
+      "introduced_in_chapter": 10
+    },
+    "embedding layer weight Matrix": {
+      "definition": "this is called as the embedding layer weight Matrix",
+      "source_chunk": "v10_c001",
+      "introduced_in_chapter": 10
+    },
+    "lookup table": {
+      "definition": "it's a simple lookup table that stores embedding of a fixed dictionary and size",
+      "source_chunk": "v10_c001",
+      "introduced_in_chapter": 10
+    },
+    "data pre-processing": {
+      "definition": "the whole procedure of processing the data before it is fed as input to the large language model is called as data pre-processing",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "positional embeddings": {
+      "definition": "the third is called positional embeddings",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "input embeddings": {
+      "definition": "token embeddings plus positional embeddings",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "word based tokenizer": {
+      "definition": "very simply speaking word based tokenization is just converting the entire data set into chunks of words that's it",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "context size": {
+      "definition": "the maximum length of the input which the LLM Sees at one time which basically means how many tokens will the LLM process C to predict the next World",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "token embedding": {
+      "definition": "vectors can essentially capture semantic meaning",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "absolute positional encoding": {
+      "definition": "for each position in the input sequence a unique embedding Vector is added to the Token embedding",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "relative positional encoding": {
+      "definition": "the emphasis here is on the relative position or the distance between tokens",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "positional encoding": {
+      "definition": "vectors that encode information about the position",
+      "source_chunk": "v12_c001",
+      "introduced_in_chapter": 12
+    },
+    "attention mechanism": {
+      "definition": "the engine which drives the car this is the mechanism I think which gives so much power to large language models",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "long-term dependencies": {
+      "definition": "complex sentences which are also called long-term dependencies",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "context Vector": {
+      "definition": "the context Vector essentially captures meaning so it has memory and it captures meaning of okay instead of just word by word translation what does this sentence represent",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "hidden State": {
+      "definition": "this hidden State essentially captures the memory",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "loss of context": {
+      "definition": "this leads to a loss or this leads to a loss of context especially in complex sentences where dependencies might span long distances",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "Bada attention mechanism": {
+      "definition": "the decoder can selectively access different parts of the input sequence at each decoding step",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "Dynamic Focus": {
+      "definition": "for every decoder for every decoding step we can selectively choose which inputs to focus on and how much attention to give to it each input",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "self-attention": {
+      "definition": "a mechanism that allows each position of the input sequence to attend to all positions in the same sequence",
+      "source_chunk": "v13_c001",
+      "introduced_in_chapter": 13
+    },
+    "query": {
+      "definition": "it's analogous to search query in a database so it represents the current token the model is focusing on",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "key": {
+      "definition": "each item in the input sequence has a key so keys are used to match with the query",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "value": {
+      "definition": "value represents the actual content or representation of the input items themselves",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "scaled dot product attention": {
+      "definition": "The self-attention mechanism is also called as scaled do product attention",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "attention weights": {
+      "definition": "attention weights sum up to one",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Attention Scores": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Context Vectors": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Trainable Weights": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Query, Key, Value": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Projection of Inputs": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Scaled Dot Product Attention": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Attention Scores Calculation": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Scaling by Square Root of Dimension": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Softmax Function": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Variance in Dot Product": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Context Vector Calculation": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Self-Attention Class Implementation": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "NN.Module": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "NN.Linear Layer": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Query, Key, Value Analogy": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Causal Attention": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "Multi-Head Attention": {
+      "definition": "",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "context vector": {
+      "definition": "the context Vector can be thought of as an enriched input embedding Vector",
+      "source_chunk": "v15_c001",
+      "introduced_in_chapter": 15
+    },
+    "causal attention": {
+      "definition": "it restricts the model to only consider the previous and the current inputs in a sequence when processing any given token",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "masked attention": {
+      "definition": "causal attention is also called as mask attention",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "context embeddings": {
+      "definition": "",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "context vectors": {
+      "definition": "",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "attention scores": {
+      "definition": "",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "causal attention mask": {
+      "definition": "",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "data leakage": {
+      "definition": "",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "upper triangular matrix": {
+      "definition": "",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "lower triangular matrix": {
+      "definition": "",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "Dropout": {
+      "definition": "a deep learning technique where you take a neural network and you randomly switch on neurons in different layers to zero",
+      "source_chunk": "v16_c001",
+      "introduced_in_chapter": 16
+    },
+    "multi-head attention": {
+      "definition": "the term multi-head essentially refers to dividing the attention mechanism itself into multiple heads um and each head will be operating independently",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "causal attention mechanism": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "trainable weight matrices": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "attention scores computation": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "causal attention weight modification": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "context vector matrix calculation": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "batch processing in causal attention": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "causal attention class implementation": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "multi-head attention implementation strategy": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "stacking attention heads": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "concatenation of context vectors": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "multi-head attention wrapper class": {
+      "definition": "",
+      "source_chunk": "v17_c001",
+      "introduced_in_chapter": 17
+    },
+    "multi-head attention with weight splits": {
+      "definition": "this procedure is called implementing multi-head attention with weight splits and it's definitely much more efficient than the multi-head attention which we saw previously",
+      "source_chunk": "v18_c001",
+      "introduced_in_chapter": 18
+    },
+    "D out": {
+      "definition": "This output Dimension is basically we have the input input embedding Vector for each token right ultimately we will get a context Vector for every token so ultimately similar to this input embedding Matrix which is 3x which is 3x 6 we will have a context embedding Vector which is three because we have three tokens multiplied by D out so now we have to also decide what is D out which is the so each each token will have a context vector what is the dimension of that Vector we have to decide",
+      "source_chunk": "v18_c001",
+      "introduced_in_chapter": 18
+    },
+    "head dim": {
+      "definition": "each head will have a dimension which is called as head dim and we'll look at that also later each each head will have a dimension of head dim which is equal to head dim which is equal to essentially the D out divided by the number of heads",
+      "source_chunk": "v18_c001",
+      "introduced_in_chapter": 18
+    },
+    "Transformer block": {
+      "definition": "Transformer block is the most important part of the large language model architecture and it's a block which actually consists of many different aspects which are linked together",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "token embedding Matrix": {
+      "definition": "it creates this Matrix which is called as the token embedding Matrix it has rows which is equal to the model vocabulary size and every row basically corresponds to one token ID and every Row the length of every row is essentially 768",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "lookup Matrix": {
+      "definition": "that's why this token embedding Matrix is also called as the lookup Matrix you just pass in the token IDs and it gives you the vector embeddings",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "out of vocabulary problem": {
+      "definition": "if some text does not belong to the vocabulary that's called as the out of vocabulary problem",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "embedding Dimension": {
+      "definition": "Every token in this vocabulary which we have will be projected into a vector space",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "number of heads": {
+      "definition": "these are the number of attention heads",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "number of layers": {
+      "definition": "number of layers is the number of Transformer blocks",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "drop rate": {
+      "definition": "drop rate is basically the dropout rate",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "Q KV bias": {
+      "definition": "query key value bias is or Q KV bias is the bias term when we initialize the query key and the value matrix",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "vocabulary size": {
+      "definition": "vocabulary size this means that uh every we start with a vocabulary so um the gpt2 uses a bite pair encoder right so it's a subword tokenizer so the vocabulary is how many subwords are basically there",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "logits": {
+      "definition": "the output which we have which are called as logits",
+      "source_chunk": "v19_c001",
+      "introduced_in_chapter": 19
+    },
+    "layer normalization": {
+      "definition": "layer normalization in which the outputs coming from every layer are normalized",
+      "source_chunk": "v20_c001",
+      "introduced_in_chapter": 20
+    },
+    "internal coate shift": {
+      "definition": "as training proceeds the inputs to every layer can change",
+      "source_chunk": "v20_c001",
+      "introduced_in_chapter": 20
+    },
+    "gradient explosion": {
+      "definition": "if the gradient here becomes too large by the time we reach the first layer the gradient would have exploded to a very large value",
+      "source_chunk": "v20_c001",
+      "introduced_in_chapter": 20
+    },
+    "Epsilon": {
+      "definition": "a small variable added to the denominator in layer normalization to prevent division by zero.",
+      "source_chunk": "v20_c001",
+      "introduced_in_chapter": 20
+    },
+    "scale and shift": {
+      "definition": "two trainable parameters which have the same dimension as the input that the LLM automatically adjusts during training if it is determined that doing so would improve the model's performance on the training task. They allow the model to learn appropriate scaling and shifting that best suits the data it is processing.",
+      "source_chunk": "v20_c001",
+      "introduced_in_chapter": 20
+    },
+    "Bessel's correction": {
+      "definition": "a method used in variance calculation where you divide by n-1 instead of n.",
+      "source_chunk": "v20_c001",
+      "introduced_in_chapter": 20
+    },
+    "GELU activation function": {
+      "definition": "",
+      "source_chunk": "v21_c001",
+      "introduced_in_chapter": 21
+    },
+    "dead neuron problem": {
+      "definition": "if the output from one layer is negative and if Ru activation function is applied to it the output becomes zero and then it stays zero because uh because we cannot do any learning of after that so the neurons which are associated with that particular output they don't contribute anything to the learning process once the output of the neuron becomes negative and that's called as the dead neuron problem",
+      "source_chunk": "v21_c001",
+      "introduced_in_chapter": 21
+    },
+    "feedforward neural network": {
+      "definition": "a small neural network subm module that is part of the LLM Transformer block",
+      "source_chunk": "v21_c001",
+      "introduced_in_chapter": 21
+    },
+    "expansion contraction neural network": {
+      "definition": "you can think of this neural network as an expansion contraction neural network and remember that expansion contraction neural networks are very powerful because they preserve the size of the input but at the same time uh they allow to explore a re they allow for a richer exploration space",
+      "source_chunk": "v21_c001",
+      "introduced_in_chapter": 21
+    },
+    "shortcut connections": {
+      "definition": "shortcut connections really make our life very easy when training the large language model",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "skip connections": {
+      "definition": "you may have if you have studied machine learning or deep learning before you may have come across this term as skip connections or residual connections essentially it means the same thing",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "residual connections": {
+      "definition": "you may have if you have studied machine learning or deep learning before you may have come across this term as skip connections or residual connections essentially it means the same thing",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "vanishing gradients": {
+      "definition": "initially when shortcut connections were first discovered they were proposed in the field of computer vision to solve the problem of Vanishing gradients now this this is the main problem which shortcut connections solve",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "vanishing gradient problem": {
+      "definition": "the gradients become progressively smaller as we propagate backwards through a neural network and when gradients become very small then weight updates are not made learning becomes stagnant and so convergence is delayed and the LLM does not learn very well",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "mean gradient": {
+      "definition": "I'm going to find the mean of these nine values and that I'm going to call as the mean gradient in that particular layer",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "gradient flow direction": {
+      "definition": "",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "weight update rule": {
+      "definition": "",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "alternative path for gradient": {
+      "definition": "",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "loss landscape": {
+      "definition": "",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "nn.sequential": {
+      "definition": "",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "backward pass": {
+      "definition": "",
+      "source_chunk": "v22_c001",
+      "introduced_in_chapter": 22
+    },
+    "Transformer Block": {
+      "definition": "The Transformer Block is a key component of the entire GPT model.",
+      "source_chunk": "v24_c001",
+      "introduced_in_chapter": 24
+    },
+    "LayerNorm": {
+      "definition": "Layer normalization is also called as the LayerNorm.",
+      "source_chunk": "v24_c001",
+      "introduced_in_chapter": 24
+    },
+    "context Vector embedding": {
+      "definition": "The context Vector embedding captures the meaning of how much attention should be given to all the other tokens in the sentence.",
+      "source_chunk": "v24_c001",
+      "introduced_in_chapter": 24
+    },
+    "logits Matrix": {
+      "definition": "the resultant output which you get it's called as the logits Matrix",
+      "source_chunk": "v24_c001",
+      "introduced_in_chapter": 24
+    },
+    "weight tying": {
+      "definition": "weight tying that is used in the original gpt2 architecture so which means that the original gpt2 architecture is reusing the weights from the token embedding layer in its output layer",
+      "source_chunk": "v24_c001",
+      "introduced_in_chapter": 24
+    },
+    "logits vector": {
+      "definition": "this is called as the logits vector",
+      "source_chunk": "v25_c001",
+      "introduced_in_chapter": 25
+    },
+    "loss function": {
+      "definition": "a quantitative metric that quantifies how good or how bad our LLM performance is",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Stage Two: Training": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Text Generation": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Text Evaluation": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "GPT Model Architecture": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Logits": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Input Tensor Format": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Target Tensor Format": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Target values": {
+      "definition": "the True Values",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Output Token IDs": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Target vs. Actual Output": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Loss Function Definition": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Probability Tensor and Target Indices": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Collecting Probabilities at Target Indices": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Goal of Training": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Logarithms and Cross-Entropy": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "Minimizing Loss": {
+      "definition": "",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "negative log likelihood": {
+      "definition": "the negative log likelihood",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "cross-entropy loss": {
+      "definition": "this cross-entropy loss we want to be as low as possible and as close to zero as possible",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "perplexity": {
+      "definition": "perplexity so perplexity actually measures how well the probability distribution predicted by by the model matches the actual distribution of words in the data set and so in that sense it is more interpretable and it's more interpretable way of understanding model uncertainty in predicting the next token",
+      "source_chunk": "v26_c001",
+      "introduced_in_chapter": 26
+    },
+    "bite pair encoding": {
+      "definition": "a subword based tokenization scheme where even characters can be tokens just uh pairs of letters such as T and H this can be one token just T can be one token Etc",
+      "source_chunk": "v27_c001",
+      "introduced_in_chapter": 27
+    },
+    "logits tensor": {
+      "definition": "when the logits tensor come out of the GPT architecture they are not normalized so if you look at the logits for I they don't add up to one",
+      "source_chunk": "v27_c001",
+      "introduced_in_chapter": 27
+    },
+    "drop last": {
+      "definition": "if the last batch size is very small and some very small data is left at the last batch and it's not equal to the full batch size then it just drops that last last batch",
+      "source_chunk": "v27_c001",
+      "introduced_in_chapter": 27
+    },
+    "shuffle": {
+      "definition": "it shuffles the data set order when batches are created",
+      "source_chunk": "v27_c001",
+      "introduced_in_chapter": 27
+    },
+    "logit tensor": {
+      "definition": "the output tensor which is called as the logit tensor",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "epoch": {
+      "definition": "one Epoch is going through the entire training set once",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "AdamW": {
+      "definition": "AdamW is a variation of Adam which uses weight Decay",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "hyper parameters": {
+      "definition": "these are generally called hyper parameters because we need to tune them",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "overfitting": {
+      "definition": "this is a classic sign of overfitting",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "memorizes the training data": {
+      "definition": "the model memorizes the training data",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "decoding strategies": {
+      "definition": "these are called as decoding strategies",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "temperature scaling": {
+      "definition": "strategies such as temperature scaling",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "LLM pre-training stage": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "input and Target pairs": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "data loader": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "LLM architecture": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "output head": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "softmax": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "GPT architecture": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "pre-training loop": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "gradient descent": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "loss function landscape": {
+      "definition": "",
+      "source_chunk": "v28_c001",
+      "introduced_in_chapter": 28
+    },
+    "greedy decoding": {
+      "definition": "this is called as greedy decoding",
+      "source_chunk": "v29_c001",
+      "introduced_in_chapter": 29
+    },
+    "sampling": {
+      "definition": "what the sampling mean to give you an example let's look at the goian distribution right and if I ask you to sample values from a goian distribution you I cannot tell you right now what the value will be because I'm sampling it from this distribution what I can tell you is that most of my samples will probably be close to the mean Point like here very few will probably be at the tail end of the goian distribution this is what sampling from a distribution means",
+      "source_chunk": "v29_c001",
+      "introduced_in_chapter": 29
+    },
+    "multinomial probability distribution": {
+      "definition": "the multinomial distribution essentially uh is for a number of different mutually exclusive outcomes so when we have K possible mutually exclusive outcomes with corresponding probabilities think of these as the next token here also we have the outcomes equal to the vocabulary size right K possible outcomes because anything can be the next token and all of them have a probability associated with them right uh and let's say we conduct thousand or n independent trials to predict the next token then we will have a probability distribution that is essentially called as the multinomial probability distribution",
+      "source_chunk": "v29_c001",
+      "introduced_in_chapter": 29
+    },
+    "Temperature Scaling": {
+      "definition": "",
+      "source_chunk": "v29_c001",
+      "introduced_in_chapter": 29
+    },
+    "Probabilistic Sampling": {
+      "definition": "",
+      "source_chunk": "v29_c001",
+      "introduced_in_chapter": 29
+    },
+    "Effect of Temperature on Probability Distribution": {
+      "definition": "",
+      "source_chunk": "v29_c001",
+      "introduced_in_chapter": 29
+    },
+    "Entropy and Temperature": {
+      "definition": "",
+      "source_chunk": "v29_c001",
+      "introduced_in_chapter": 29
+    },
+    "top K sampling": {
+      "definition": "we restrict the sample tokens to the top K most likely tokens and we will exclude all the other tokens",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "multinomial distribution": {
+      "definition": "it samples the next token proportional to its probability score",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "LLM decoding strategies": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "naive decoding strategy": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "probabilistic sampling": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "temperature effect": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "issue with temperature scaling": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "top K sampling implementation": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "top K sampling with temperature scaling and multinomial distribution workflow": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "end of sequence token": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "avoiding overfitting": {
+      "definition": "",
+      "source_chunk": "v30_c001",
+      "introduced_in_chapter": 30
+    },
+    "instruction fine tuning": {
+      "definition": "training the language model on a set of tasks using Specific Instructions",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "classification fine-tuning": {
+      "definition": "where we just classify into categories using large language models",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "parameter efficient fine-tuning": {
+      "definition": "it's a form of instruction fine-tuning which is more efficient than full fine-tuning essentially what is done in parameter efficient fine-tuning is that we only update a subset of parameters and freeze the rest of the parameters at a time",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "ham": {
+      "definition": "no spam messages",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "LLM Fine-tuning Stages": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Need for Fine-tuning": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Fine-tuning Process": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Practical Example of Fine-tuning": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Categories of Fine-tuning": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Instruction Fine-tuning Examples": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Classification Fine-tuning Examples": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Parameter Efficient Fine-tuning (PEFT)": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "LoRA (Low-Rank Adaptation)": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "QLoRA (Quantized LoRA)": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Classification Fine-tuning Workflow": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "SMS Spam Collection Dataset": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Dataset Balancing": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Label Encoding": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Data Splitting": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "Model Augmentation for Classification": {
+      "definition": "",
+      "source_chunk": "v33_c001",
+      "introduced_in_chapter": 33
+    },
+    "spam": {
+      "definition": "spam",
+      "source_chunk": "v35_c001",
+      "introduced_in_chapter": 35
+    },
+    "classification head": {
+      "definition": "this can be thought of as the classification head",
+      "source_chunk": "v35_c001",
+      "introduced_in_chapter": 35
+    },
+    "Data Balancing": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Data Loaders": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Model Architecture Modification for Classification": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Using the Last Token's Output": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Converting Model Outputs to Class Labels": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Classification Accuracy Calculation": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Loss Function": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Backpropagation": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Gradient Descent (Adam/AdamW)": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Categorical Cross-Entropy Loss Calculation": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "Training Loop": {
+      "definition": "",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "evaluation frequency": {
+      "definition": "specifies how after how many batches are completed we print the training and the validation loss",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "evaluation iteration": {
+      "definition": "the number of batches you want to use for evaluation",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "AdamW optimizer": {
+      "definition": "a modification of the Adam Optimizer with weight decay",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "instruction fine-tuning": {
+      "definition": "a major category of fine-tuning where we build our own chatbot which can answer or reply to specific instructions",
+      "source_chunk": "v36_c001",
+      "introduced_in_chapter": 36
+    },
+    "pre-trained model": {
+      "definition": "Foundation model is also called as pre-trained model",
+      "source_chunk": "v37_c001",
+      "introduced_in_chapter": 37
+    },
+    "classification based fine-tuning": {
+      "definition": "one type of f fine-tuning which is called as classification based fine-tuning in which we were given a set of emails and then the task was to fine-tune our pre-train model so that it can classify any new email as whether it's a Spam or not a Spam",
+      "source_chunk": "v37_c001",
+      "introduced_in_chapter": 37
+    },
+    "instruction based fine-tuning": {
+      "definition": "another category of fine-tuning which is is much more common and that's called as instruction based fine tuning",
+      "source_chunk": "v37_c001",
+      "introduced_in_chapter": 37
+    },
+    "supervised instruction fine-tuning": {
+      "definition": "this approach is has also another terminology which is called as supervised instruction fine-tuning the reason it's called supervised is that we are providing it a pair or a big set of instructions and the responses which we expect",
+      "source_chunk": "v37_c001",
+      "introduced_in_chapter": 37
+    },
+    "data loaders": {
+      "definition": "an efficient way to just collect the different batches whenever we need to do so using data loaders the process of training a large language model becomes very easy because then you can access batches in a sequential Manner and in a much more efficient manner",
+      "source_chunk": "v39_c001",
+      "introduced_in_chapter": 39
+    },
+    "alpaka format": {
+      "definition": "a template which is called as alpaka format and what this template essentially does is that when we are going to do instruction fine-tuning",
+      "source_chunk": "v39_c001",
+      "introduced_in_chapter": 39
+    },
+    "ignore index": {
+      "definition": "in P torch when you use the categorical cross entropy loss this minus 100 is the ignore index which means that when we use these inputs and Target pairs to calculate the loss the token tokens associated with these IDs will not be counted for getting the loss function",
+      "source_chunk": "v39_c001",
+      "introduced_in_chapter": 39
+    },
+    "instruction finetuning": {
+      "definition": "employ instruction finetuning",
+      "source_chunk": "v41_c001",
+      "introduced_in_chapter": 41
+    },
+    "instruction data set": {
+      "definition": "this is the instruction data set which we have been using in this Hands-On example and which we will finetune the lmon",
+      "source_chunk": "v41_c001",
+      "introduced_in_chapter": 41
+    },
+    "instruction data": {
+      "definition": "this instruction data",
+      "source_chunk": "v41_c001",
+      "introduced_in_chapter": 41
+    },
+    "hyperparameters": {
+      "definition": "these are hyper parameters which means that you can change them and you might obtain better results",
+      "source_chunk": "v41_c001",
+      "introduced_in_chapter": 41
+    },
+    "evaluation iterations": {
+      "definition": "evaluation iterations which also shows essentially evaluation iterations is after how many iterations you're calculating the loss on the evaluation data set",
+      "source_chunk": "v41_c001",
+      "introduced_in_chapter": 41
+    },
+    "start context": {
+      "definition": "start context",
+      "source_chunk": "v41_c001",
+      "introduced_in_chapter": 41
+    },
+    "simile": {
+      "definition": "rewrite the sentence using a simile simile means using similar kind of meaning",
+      "source_chunk": "v41_c001",
+      "introduced_in_chapter": 41
+    },
+    "MMLU": {
+      "definition": "measuring massive multitask language understanding",
+      "source_chunk": "v42_c001",
+      "introduced_in_chapter": 42
+    },
+    "MML": {
+      "definition": "a benchmark for measuring language model knowledge it is designed to evaluate a text model's ability to learn and apply Knowledge from various domains",
+      "source_chunk": "v42_c001",
+      "introduced_in_chapter": 42
+    },
+    "human preference comparison": {
+      "definition": "humans look at the answers given by multiple LLMs and then they compare the performance between the large language models",
+      "source_chunk": "v42_c001",
+      "introduced_in_chapter": 42
+    },
+    "inference": {
+      "definition": "the model is already pre-trained you just look at the responses or uh you look at the output which is given by the model you use the model in inference mode using AMA you do not use it in pre-training mode",
+      "source_chunk": "v42_c001",
+      "introduced_in_chapter": 42
+    },
+    "o Lama": {
+      "definition": "a tool that allows you to run LLMs on your laptop",
+      "source_chunk": "v42_c001",
+      "introduced_in_chapter": 42
+    },
+    "query model": {
+      "definition": "a function that helps you to pass in a prompt to Lama 3 or whichever LLM which we are using through o Lama and to give us the responses",
+      "source_chunk": "v42_c001",
+      "introduced_in_chapter": 42
+    },
+    "mlu": {
+      "definition": "measuring massive multitask language understanding",
+      "source_chunk": "v42_c001",
+      "introduced_in_chapter": 42
+    }
+  },
+  "concepts_introduced": [
+    "Building LLMs from scratch philosophy",
+    "Common mistake in learning LLMs",
+    "Elisa chatbot",
+    "Open-source vs. Closed-source LLMs",
+    "Generative AI capabilities",
+    "Importance of building LLMs from scratch",
+    "LLM vs earlier NLP models",
+    "AI, ML, DL, LLM hierarchy",
+    "AI vs ML",
+    "ML vs DL",
+    "DL vs LLM",
+    "Generative AI vs LLM",
+    "LLM Applications",
+    "Stages of building LLMs",
+    "Pre-training",
+    "Fine-tuning",
+    "Data for Pre-training",
+    "Computational Cost of Pre-training",
+    "Steps in building an LLM",
+    "Unlabeled vs Labeled Data",
+    "Instruction Fine-tuning",
+    "Fine-tuning for Classification Tasks",
+    "Transformer Architecture Schematic",
+    "Encoder and Decoder Blocks",
+    "Self-Attention Mechanism Intuition",
+    "BERT vs. GPT",
+    "Transformer vs. LLM",
+    "Generative Pre-training",
+    "Self-Attention Mechanism",
+    "Encoder-Decoder Architecture",
+    "Unsupervised Learning",
+    "Zero Shot vs. Few Shot Learning",
+    "One Shot Learning",
+    "Tokenization",
+    "Open Source vs. Closed Source LLMs",
+    "GPT Architecture",
+    "Autoregression",
+    "Self-Supervised Learning",
+    "Emergent Behavior",
+    "Stages of building a large language model",
+    "Stage one: Building Blocks",
+    "Data Preparation and Sampling",
+    "Attention Mechanism",
+    "LLM Architecture",
+    "Stage two: Pre-training",
+    "Training Procedure",
+    "Model Evaluation and Loading Pre-trained Weights",
+    "Stage three: Fine-tuning",
+    "Applications of Fine-tuning",
+    "Transformer Architecture",
+    "Encoder-Decoder vs. Decoder-only",
+    "Evolution of GPT models",
+    "Stages of Building an LLM",
+    "Data Preparation for LLMs",
+    "Tokenization Steps",
+    "Input Text Preparation for LLMs",
+    "Using Regular Expressions for Tokenization",
+    "Handling Whitespace in Tokenization",
+    "Building a Vocabulary",
+    "Token ID Assignment",
+    "Token IDs",
+    "Encoding and Decoding",
+    "Tokenizer Class",
+    "Tokenizer Initialization",
+    "String to Integer Mapping (str_to_int)",
+    "Integer to String Mapping (int_to_str)",
+    "Tokenizer Preprocessing",
+    "Handling Unknown Words",
+    "End of Text Token",
+    "Augmenting Vocabulary",
+    "Special Context Tokens",
+    "Special Tokens in Tokenization",
+    "GPT Tokenizer Differences",
+    "Byte Pair Encoding (BPE)",
+    "Tokenizer Class Implementation",
+    "Bite Pair Encoding (BPE)",
+    "Tokenization Algorithms",
+    "Word Based Tokenizer",
+    "Character Based Tokenizer",
+    "Subword Based Tokenization",
+    "Bite Pair Encoding Algorithm (Data Compression)",
+    "BPE for LLMs",
+    "Data Pre-processing Stage",
+    "Input Target Pair Creation for LLMs",
+    "Iterative Prediction in LLMs",
+    "Auto-regressive Nature of LLMs",
+    "Self-Supervised Learning in LLMs",
+    "Input Target Pair Construction",
+    "Masking in LLM Training",
+    "Data Loader and Sliding Window",
+    "Token ID Conversion",
+    "Simple Input Output Pair Creation",
+    "Context Size in LLMs",
+    "Input Output Pair Construction with Context Size",
+    "Multiple Prediction Tasks per Pair",
+    "Data Loader Implementation",
+    "Data Set and Data Loader Classes",
+    "Sliding Window for Input Output Pairs",
+    "Input and Target Tensors",
+    "Next Word Prediction Task",
+    "Sliding Window Mechanism",
+    "Data Set Class Arguments",
+    "Chunking Data Set",
+    "Stride in Batch Creation",
+    "Get Item Method",
+    "Map Style Data Set",
+    "GPT Data Set V1 Class",
+    "Batch Processing",
+    "Create Data Loader Function",
+    "Parallel Processing with Workers",
+    "Tick Tokenizer",
+    "Data Loader Functionality",
+    "Batch Size vs. Number of Workers",
+    "Noisy Model Updates",
+    "Overlapping Batches and Overfitting",
+    "Stride Effect on Overlap",
+    "Stride vs. Context Length",
+    "Parallel Computing with Workers",
+    "Token IDs to Token Embeddings Conversion",
+    "Semantic Relationship in Language",
+    "Spatial Relation in Images",
+    "One-Hot Encoding Limitations",
+    "Vector Representation of Words",
+    "Feature-Based Vector Dimensions",
+    "Word-to-Vector Transformation",
+    "Vector Arithmetic for Meaning",
+    "Vector Similarity",
+    "Magnitude of Vector Difference",
+    "Embedding Layer Initialization",
+    "Embedding Layer as a Lookup Operation",
+    "Embedding Layer vs. Linear Layer",
+    "Positional Embeddings",
+    "Vocabulary and Token IDs",
+    "Token Embedding Layer",
+    "Positional Encoding/Embedding",
+    "Absolute Positional Embedding",
+    "Relative Positional Embedding",
+    "Input Embeddings",
+    "Data Loader",
+    "Broadcasting Operation",
+    "LLM Stages",
+    "Data Processing Steps",
+    "Tokenization Types",
+    "Input Embeddings Calculation",
+    "Word-based Tokenization Goal",
+    "Limitations of Simple Word-based Tokenization",
+    "Improved Tokenization Strategy",
+    "Token ID Generation",
+    "Tokenizer Class Functionality",
+    "Tokenizer Class Implementation Details",
+    "Encode Method Logic",
+    "Decode Method Logic",
+    "Disadvantage of Word-based Tokenizer",
+    "Augmenting Vocabulary with Special Tokens",
+    "Role of End of Text Token",
+    "Modified Encode Method for Unknown Tokens",
+    "Handling Multiple Text Sources in GPT",
+    "GPT Tokenizer Characteristics",
+    "Word-based tokenization problems",
+    "Character-based tokenization",
+    "Subword-based tokenization",
+    "Input Target Pairs",
+    "Sliding Window Approach",
+    "Token Embeddings Rationale",
+    "Embedding Layer Matrix Construction",
+    "Token Embeddings Training",
+    "Positional Encoding Rationale",
+    "Absolute Positional Encoding",
+    "Relative Positional Encoding",
+    "Positional Embedding Matrix Size",
+    "Adding Token and Positional Embeddings",
+    "Optimization of Embeddings",
+    "LLM Data Pre-processing Pipeline",
+    "LLM Pipeline Stages",
+    "Motivation for Attention Mechanism",
+    "Limitations of RNNs without Attention",
+    "Types of Attention Mechanisms",
+    "Problem with Word-by-Word Translation",
+    "Need for Memory in Sequence Models",
+    "RNN Encoder-Decoder Process",
+    "RNN Limitations with Long Sequences",
+    "Loss of Context in RNNs",
+    "Longer Dependencies",
+    "Bada Attention Mechanism Idea",
+    "Attention Weights",
+    "Self-Attention vs. Traditional Attention",
+    "History of Sequence Modeling",
+    "Self-Attention Definition",
+    "Self-Attention in LLMs",
+    "Meaning of 'Self' in Self-Attention",
+    "simplified self-attention mechanism without trainable weights",
+    "self-attention with trainable weights",
+    "causal attention",
+    "multi-head attention",
+    "tokenization",
+    "vector embeddings and semantic meaning",
+    "limitations of embedding vectors",
+    "goal of attention mechanism",
+    "contextual information in LLMs",
+    "generating context vectors",
+    "attention weights and context vector computation",
+    "query in attention",
+    "attention scores calculation",
+    "quantifying attention importance",
+    "dot product for vector alignment",
+    "dot product and vector alignment",
+    "dot product for attention scores",
+    "dot product and similarity",
+    "dot product in self-attention",
+    "attention scores and similarity",
+    "normalization of attention scores",
+    "interpretability of attention weights",
+    "normalization for training stability",
+    "summation-based normalization",
+    "attention scores vs attention weights",
+    "softmax function",
+    "softmax normalization for extreme values",
+    "softmax calculation",
+    "PyTorch softmax implementation",
+    "numerical stability in softmax",
+    "naive softmax implementation",
+    "softmax dimension parameter",
+    "attention weight matrix",
+    "context vector calculation via matrix multiplication",
+    "context vector matrix",
+    "limitations of dot product for attention",
+    "trainable weights for context capture",
+    "trainable weights and context",
+    "trainable weights and long-range dependencies",
+    "Attention Scores",
+    "Context Vectors",
+    "Trainable Weights",
+    "Query, Key, Value",
+    "Projection of Inputs",
+    "Scaled Dot Product Attention",
+    "Attention Scores Calculation",
+    "Scaling by Square Root of Dimension",
+    "Softmax Function",
+    "Variance in Dot Product",
+    "Context Vector Calculation",
+    "Self-Attention Class Implementation",
+    "NN.Module",
+    "NN.Linear Layer",
+    "Query, Key, Value Analogy",
+    "Causal Attention",
+    "Multi-Head Attention",
+    "Self-Attention Mechanism with Trainable Weights",
+    "Input Embeddings vs. Context Embeddings",
+    "Attention Weights Calculation",
+    "Causal Attention Masking",
+    "Data Leakage Problem in Causal Attention",
+    "Efficient Causal Attention Implementation",
+    "Upper Triangular Matrix",
+    "Lower Triangular Matrix",
+    "Dropout in Attention Mechanism",
+    "Handling Batches in Causal Attention",
+    "Register Buffer",
+    "Multi-Head Attention Mechanism",
+    "Causal Attention Mechanism",
+    "Trainable Weight Matrices",
+    "Attention Scores Computation",
+    "Causal Attention Weight Modification",
+    "Context Vector Matrix Calculation",
+    "Batch Processing in Causal Attention",
+    "Causal Attention Class Implementation",
+    "Multi-Head Attention Implementation Strategy",
+    "Stacking Attention Heads",
+    "Concatenation of Context Vectors",
+    "Multi-Head Attention Wrapper Class",
+    "Sequential Processing of Attention Heads",
+    "Parallel Processing of Attention Heads",
+    "Multi-Head Attention with Weight Splits",
+    "Multi-head Attention Implementation Comparison",
+    "Input Representation",
+    "Output Dimension and Number of Heads",
+    "Head Dimension Calculation",
+    "Weight Matrix Initialization",
+    "Query, Key, Value Calculation",
+    "Unrolling Dimensions for Heads",
+    "Grouping by Heads",
+    "Attention Score Calculation",
+    "Attention Score Matrix Interpretation",
+    "Scaling and Softmax",
+    "Reformatting Context Vectors",
+    "Merging Head Outputs",
+    "Output Projection",
+    "GPT Model Scaling",
+    "LLM Architecture Stages",
+    "Attention Mechanism Importance",
+    "Transformer Block Components",
+    "GPT-2 Configuration",
+    "Tokenization and Embeddings Workflow",
+    "Dummy GPT Model",
+    "Forward Pass",
+    "Token Embedding Matrix",
+    "Positional Embedding",
+    "Dropout Embedding",
+    "Transformer Block",
+    "Output Head",
+    "Prediction Tasks",
+    "GPT Architecture Overview",
+    "Layer Normalization Placement in GPT",
+    "Reasons for Layer Normalization",
+    "Layer Normalization Mechanism",
+    "Gradient Stability",
+    "Internal Covariate Shift Problem",
+    "Scale and Shift in Layer Normalization",
+    "Epsilon for Numerical Stability",
+    "Layer Normalization",
+    "Batch Normalization vs. Layer Normalization",
+    "Unbiased Variance Calculation",
+    "Transformer block architecture",
+    "Reu activation function",
+    "JLo activation function approximation",
+    "Advantages of JLo activation function",
+    "Feedforward neural network architecture",
+    "Feedforward neural network operation",
+    "Uniformity of dimensions in Transformer block",
+    "Transformer block",
+    "gradient flow direction",
+    "weight update rule",
+    "alternative path for gradient",
+    "loss landscape",
+    "nn.sequential",
+    "backward pass",
+    "Transformer block components",
+    "Multi-head attention mechanism",
+    "Layer normalization purpose",
+    "Dropout purpose",
+    "Feedforward neural network structure",
+    "Jalu activation function properties",
+    "Shortcut connection purpose",
+    "Transformer block dimensionality preservation",
+    "Difference between self-attention and feedforward networks",
+    "GPT-2 configuration parameters",
+    "Layer normalization implementation detail",
+    "Jalu activation function approximation in GPT-2",
+    "Transformer block forward pass sequence",
+    "Pre-LayerNorm vs. Post LayerNorm",
+    "Transformer block output characteristics",
+    "Relationship between Attention, Transformer Block, and GPT",
+    "GPT Model Goal",
+    "GPT Model Workflow",
+    "Token Embeddings",
+    "Dropout",
+    "Mask Multi-Head Attention",
+    "Shortcut Connections",
+    "Feed-Forward Neural Network",
+    "Vocabulary Size",
+    "Subword Tokenizer (BPE)",
+    "Embedding Size",
+    "Transformer block output dimensions",
+    "Transformer block steps",
+    "Layer normalization function",
+    "Output head input",
+    "Output head neural network size",
+    "Logits Matrix dimensions",
+    "Prediction task",
+    "Output head dimension change",
+    "Multiple prediction tasks",
+    "Output tensor dimensions with batch size",
+    "GPT configuration parameters",
+    "Transformer block composition",
+    "Layer normalization implementation",
+    "Feedforward block expansion-contraction",
+    "J activation function",
+    "Transformer block steps (detailed)",
+    "Input to GPT model",
+    "Token and positional embedding addition",
+    "GPT model forward pass steps",
+    "Chaining Transformer blocks",
+    "GPT model output logits shape",
+    "Output tensor shape example",
+    "Parameter count calculation",
+    "Weight tying in GPT-2",
+    "Memory footprint calculation",
+    "LLM size comparison",
+    "Transformer blocks",
+    "token embeddings",
+    "positional embeddings",
+    "Dropout layer",
+    "layer normalization",
+    "output head",
+    "Logits",
+    "LLM text generation process",
+    "GPT architecture overview",
+    "Output tensor to next word prediction",
+    "Transformer block details",
+    "Output tensor dimensions",
+    "Multiple prediction tasks in LLM",
+    "Output tensor size",
+    "Logits to probabilities conversion",
+    "Text generation steps",
+    "generate_text_simple function",
+    "Input token restriction by context size",
+    "Extracting the last row from logits tensor",
+    "Softmax redundancy",
+    "Importance of softmax",
+    "Evaluation mode in PyTorch",
+    "GPT model configuration",
+    "Output length calculation",
+    "Randomness in generated text",
+    "Stage Two: Training",
+    "Text Generation",
+    "Text Evaluation",
+    "GPT Model Architecture",
+    "Input Tensor Format",
+    "Target Tensor Format",
+    "Output Token IDs",
+    "Logits Tensor Shape",
+    "Argmax Function",
+    "Target vs. Actual Output",
+    "Loss Function Definition",
+    "Probability Tensor and Target Indices",
+    "Collecting Probabilities at Target Indices",
+    "Goal of Training",
+    "Logarithms and Cross-Entropy",
+    "Minimizing Loss",
+    "Cross-Entropy as Distribution Difference",
+    "Flattening Tensors",
+    "Torch.nn.functional.cross_entropy",
+    "Perplexity Interpretation",
+    "Lower Perplexity is Better",
+    "Training Stages",
+    "LLM Training Stage 2",
+    "Input-Output Pair Construction for LLMs",
+    "Transformer Block in GPT Architecture",
+    "Logits to Probabilities Conversion",
+    "Cross-Entropy Loss Calculation",
+    "Batch Processing for Loss Calculation",
+    "Data Loader Processing",
+    "Dataset Splitting",
+    "Batch Size and Context Length",
+    "Loss Calculation",
+    "Aggregate Loss Calculation",
+    "LLM Model Architecture",
+    "LLM pre-training stage",
+    "input and Target pairs",
+    "data loader",
+    "LLM architecture",
+    "softmax",
+    "negative log likelihood",
+    "GPT architecture",
+    "pre-training loop",
+    "gradient descent",
+    "loss function landscape",
+    "feedforward neural network",
+    "weight decay",
+    "evaluate model function",
+    "generate and print sample function",
+    "GPT model class",
+    "GPT configuration",
+    "Adam optimizer",
+    "Temperature Scaling",
+    "Probabilistic Sampling",
+    "Effect of Temperature on Probability Distribution",
+    "Entropy and Temperature",
+    "LLM decoding strategies",
+    "naive decoding strategy",
+    "probabilistic sampling",
+    "temperature effect",
+    "issue with temperature scaling",
+    "top K sampling implementation",
+    "top K sampling with temperature scaling and multinomial distribution workflow",
+    "end of sequence token",
+    "avoiding overfitting",
+    "Loading and Saving PyTorch Model Weights",
+    "Overfitting in LLMs",
+    "Text Generation Strategies",
+    "Pre-trained Weights",
+    "Optimizer State",
+    "Adaptive Optimizers",
+    "LLM pre-training loop",
+    "Decoding strategies",
+    "OpenAI GPT-2 weights",
+    "TensorFlow checkpoint",
+    "Vocabulary",
+    "Bite Pair Encoder (BPE)",
+    "Model configuration (ham.json)",
+    "Multi-head attention",
+    "Feed-forward neural network",
+    "Params dictionary",
+    "Settings dictionary",
+    "loading GPT-2 weights",
+    "integrating downloaded weights with GPT model class",
+    "testing the model",
+    "hyperparameter tuning and experimentation",
+    "LLM Fine-tuning Stages",
+    "Need for Fine-tuning",
+    "Fine-tuning Process",
+    "Practical Example of Fine-tuning",
+    "Categories of Fine-tuning",
+    "Instruction Fine-tuning Examples",
+    "Classification Fine-tuning Examples",
+    "Parameter Efficient Fine-tuning (PEFT)",
+    "LoRA (Low-Rank Adaptation)",
+    "QLoRA (Quantized LoRA)",
+    "Classification Fine-tuning Workflow",
+    "SMS Spam Collection Dataset",
+    "Dataset Balancing",
+    "Label Encoding",
+    "Data Splitting",
+    "Model Augmentation for Classification",
+    "Email Classification",
+    "Data Preprocessing for LLMs",
+    "Data Loaders in PyTorch",
+    "Tokenization and Padding",
+    "GPT-2 Vocabulary and Token IDs",
+    "PyTorch Dataset Class Implementation",
+    "Data Loader Instantiation and Usage",
+    "Batch Dimensions",
+    "Calculating Number of Batches",
+    "data loaders",
+    "LLM Classification Project Steps",
+    "Data Preprocessing for Spam Classification",
+    "GPT-2 Model Initialization and Weight Loading",
+    "GPT-2 Model Configuration",
+    "Parameters Dictionary Structure",
+    "Modifying LLM for Classification",
+    "Fine-tuning Strategy",
+    "Extracting Output for Classification",
+    "Freezing Model Parameters",
+    "final layer normalization",
+    "last output token",
+    "backpropagation",
+    "Data Balancing",
+    "Data Loaders",
+    "Model Architecture Modification for Classification",
+    "Using the Last Token's Output",
+    "Converting Model Outputs to Class Labels",
+    "Classification Accuracy Calculation",
+    "Loss Function",
+    "Backpropagation",
+    "Gradient Descent (Adam/AdamW)",
+    "Categorical Cross-Entropy Loss Calculation",
+    "Training Loop",
+    "Model Training Mode",
+    "Resetting Loss Gradients",
+    "Optimizer Step",
+    "Tracking Number of Examples Seen",
+    "Evaluation Frequency",
+    "Training and Validation Loss/Accuracy Printing",
+    "AdamW Optimizer",
+    "Model Training Parameters",
+    "Evaluation Iteration vs. Full Dataset Evaluation",
+    "Overfitting Detection",
+    "Text Preprocessing for Inference",
+    "Model Inference",
+    "Saving and Loading Models",
+    "Pre-training vs. Fine-tuning",
+    "Pre-training Loop",
+    "Foundation Model",
+    "Limitations of Pre-trained LLMs",
+    "Instruction Following",
+    "Customer Support Chatbot",
+    "Personalized Healthcare Assistant",
+    "Domain Specific Instructions",
+    "Alpaca Prompt Style",
+    "53 Prompt Style",
+    "Instruction Data Set Formatting",
+    "Data Splitting for Training",
+    "Instruction vs. Input",
+    "Data Formatting for Fine-tuning",
+    "Batching Data",
+    "Padding Token Sequences",
+    "Vocabulary Size and End of Text Token ID",
+    "Target Token ID Construction",
+    "Instruction Fine-tuning vs. Pre-training",
+    "Role of -100 in Loss Calculation",
+    "Data Batching Steps",
+    "Instruction Data Set Class",
+    "Custom Collate Function",
+    "Padding",
+    "Target Token IDs Creation",
+    "Replacing Padding Tokens with Placeholders",
+    "Cross-Entropy Loss with Ignore Index",
+    "Cross-Entropy Loss and Padding Tokens",
+    "Batching Process for Instruction Fine-Tuning",
+    "Masking Target Token IDs",
+    "Research on Masking Instructions",
+    "Importance of Foundational Learning",
+    "Instruction Fine-Tuning Steps",
+    "Data Batching Components",
+    "Next Token Prediction Task",
+    "Padding and Ignore Index",
+    "Device Transfer in Data Loaders",
+    "Data Splitting for Fine-Tuning",
+    "Batch Shape in Data Loaders",
+    "Loading a pre-trained LLM",
+    "Trainable weights in LLM architecture",
+    "Benefits of reusing pre-trained weights",
+    "GPT-2 model configurations",
+    "GPT-2 medium (355 million parameters)",
+    "Loading weights into GPT architecture",
+    "Model selection for different hardware",
+    "Checking pre-trained LLM performance",
+    "passive tense",
+    "active tense",
+    "context length",
+    "generate function",
+    "Stages of LLM Fine-tuning",
+    "Stage 1: Preparing the Dataset",
+    "Stage 2: Fine-tuning the LLM",
+    "Benefits of Pre-training",
+    "Trainable Parameters in LLM Architecture",
+    "Loss Function in Next Token Prediction",
+    "Optimizer (AdamW)",
+    "Hyperparameter Tuning",
+    "Evaluation Frequency and Iterations",
+    "Start Context for Evaluation",
+    "Impact of Hardware on Training Time",
+    "Loss Plot Interpretation",
+    "Qualitative Evaluation of LLM Responses",
+    "Instruction Following Improvement",
+    "Stage 3: Evaluating the LLM",
+    "Instruction Fine-Tuning Project Stages",
+    "GPT-2 Model",
+    "Impact of Epochs on LLM Performance",
+    "Challenges in LLM Evaluation",
+    "Stages of LLM Evaluation",
+    "Extracting and Saving LLM Responses",
+    "Qualitative Assessment of LLM Responses",
+    "Methods for Evaluating Instruction Fine-Tuned LLMs",
+    "MMLU Benchmark",
+    "MML benchmark tasks",
+    "LLM evaluation methods",
+    "Method 3 for LLM evaluation",
+    "instruction data with response.json file",
+    "Saving fine-tuned models",
+    "Automated response evaluation using another LLM",
+    "AMA application",
+    "Using Lama 3 8 billion instruction fine-tuned model for evaluation",
+    "Olama command for running Lama 3",
+    "Running LLMs Locally",
+    "API Interaction with LLMs",
+    "LLM Evaluation using another LLM",
+    "Prompt Engineering for Evaluation",
+    "Computational Resources for LLMs",
+    "Subjectivity in LLM Evaluation",
+    "Instruction Fine-tuning Pipeline",
+    "Quantitative Evaluation using AMA",
+    "Improving Fine-tuning Performance",
+    "LLM Evaluation Metrics",
+    "Parameter Efficient Fine-tuning Techniques",
+    "LLM Building Stages",
+    "Data Pre-processing Pipeline for LLM",
+    "LLM Training Loop",
+    "LLM Fine-tuning",
+    "LLM Evaluation"
+  ],
+  "chapters_completed": [
+    {
+      "chapter_number": 1,
+      "video_id": "Xpr8D6LeAtw",
+      "title": "Introduction to Building LLMs from Scratch",
+      "completed_at": "2026-04-18T13:13:44.476521"
+    },
+    {
+      "chapter_number": 2,
+      "video_id": "3dWzNZXA8DY",
+      "title": "LLM Basics: Understanding the Core Concepts",
+      "completed_at": "2026-04-18T13:13:54.303033"
+    },
+    {
+      "chapter_number": 3,
+      "video_id": "-bsa3fCNGg4",
+      "title": "Pre-training vs. Fine-tuning LLMs",
+      "completed_at": "2026-04-18T13:14:05.589359"
+    },
+    {
+      "chapter_number": 4,
+      "video_id": "NLn4eetGmf8",
+      "title": "Introduction to Transformers",
+      "completed_at": "2026-04-18T13:14:17.136211"
+    },
+    {
+      "chapter_number": 5,
+      "video_id": "xbaYCf2FHSY",
+      "title": "Understanding GPT-3: Architecture and Capabilities",
+      "completed_at": "2026-04-18T13:14:28.695963"
+    },
+    {
+      "chapter_number": 6,
+      "video_id": "z9fgKz1Drlc",
+      "title": "Stages of Building an LLM from Scratch",
+      "completed_at": "2026-04-18T13:14:35.775622"
+    },
+    {
+      "chapter_number": 7,
+      "video_id": "rsy5Ragmso8",
+      "title": "Coding an LLM Tokenizer from Scratch",
+      "completed_at": "2026-04-18T13:14:45.987647"
+    },
+    {
+      "chapter_number": 8,
+      "video_id": "fKd8s29e-l4",
+      "title": "The GPT Tokenizer: Byte Pair Encoding",
+      "completed_at": "2026-04-18T13:14:59.893226"
+    },
+    {
+      "chapter_number": 9,
+      "video_id": "iQZFH8dr2yI",
+      "title": "Creating Input-Target Data Pairs using Python DataLoader",
+      "completed_at": "2026-04-18T13:15:11.971904"
+    },
+    {
+      "chapter_number": 10,
+      "video_id": "ghCSGRgVB_o",
+      "title": "Token Embeddings: Representing Meaning Numerically",
+      "completed_at": "2026-04-18T13:15:27.179327"
+    },
+    {
+      "chapter_number": 11,
+      "video_id": "ufrPLpKnapU",
+      "title": "The Importance of Positional Embeddings",
+      "completed_at": "2026-04-18T13:15:38.465986"
+    },
+    {
+      "chapter_number": 12,
+      "video_id": "mk-6cFebjis",
+      "title": "The Entire Data Preprocessing Pipeline of Large Language Models (LLMs)",
+      "completed_at": "2026-04-18T13:15:48.379106"
+    },
+    {
+      "chapter_number": 13,
+      "video_id": "XN7sevVxyUM",
+      "title": "Introduction to the Attention Mechanism",
+      "completed_at": "2026-04-18T13:15:57.177702"
+    },
+    {
+      "chapter_number": 14,
+      "video_id": "eSRhpYLerw4",
+      "title": "Simplified Attention Mechanism",
+      "completed_at": "2026-04-18T13:16:06.786565"
+    },
+    {
+      "chapter_number": 15,
+      "video_id": "UjdRN80c6p8",
+      "title": "Coding the Self-Attention Mechanism with Key, Query, and Value Matrices",
+      "completed_at": "2026-04-18T13:16:15.482795"
+    },
+    {
+      "chapter_number": 16,
+      "video_id": "h94TQOK7NRA",
+      "title": "Causal Self-Attention Mechanism",
+      "completed_at": "2026-04-18T13:16:24.830748"
+    },
+    {
+      "chapter_number": 17,
+      "video_id": "cPaBCoNdCtE",
+      "title": "Multi-Head Attention Part 1: Basics and Python Code",
+      "completed_at": "2026-04-18T13:16:34.104395"
+    },
+    {
+      "chapter_number": 18,
+      "video_id": "K5u9eEaoxFg",
+      "title": "Multi-Head Attention Part 2: Efficient Implementation",
+      "completed_at": "2026-04-18T13:19:11.798451"
+    },
+    {
+      "chapter_number": 19,
+      "video_id": "4i23dYoXp-A",
+      "title": "Birds Eye View of the LLM Architecture",
+      "completed_at": "2026-04-18T13:19:21.573966"
+    },
+    {
+      "chapter_number": 20,
+      "video_id": "G3W-LT79LSI",
+      "title": "Layer Normalization in the LLM Architecture",
+      "completed_at": "2026-04-18T13:19:31.506248"
+    },
+    {
+      "chapter_number": 21,
+      "video_id": "d_PiwZe8UF4",
+      "title": "The GELU Activation Function and Feedforward Networks",
+      "completed_at": "2026-04-18T13:19:41.540120"
+    },
+    {
+      "chapter_number": 22,
+      "video_id": "2r0QahNdwMw",
+      "title": "Shortcut Connections in LLM Architecture",
+      "completed_at": "2026-04-18T13:19:49.786811"
+    },
+    {
+      "chapter_number": 23,
+      "video_id": "dvH6lFGhFrs",
+      "title": "Coding the Transformer Block",
+      "completed_at": "2026-04-18T13:19:59.461534"
+    },
+    {
+      "chapter_number": 24,
+      "video_id": "G3-JgHckzjw",
+      "title": "Coding the 124 Million Parameter GPT-2 Model",
+      "completed_at": "2026-04-18T13:20:08.235081"
+    },
+    {
+      "chapter_number": 25,
+      "video_id": "F1Sm7z2R96w",
+      "title": "Coding GPT-2 to Predict the Next Token",
+      "completed_at": "2026-04-18T13:20:17.891295"
+    },
+    {
+      "chapter_number": 26,
+      "video_id": "7TKCrt--bWI",
+      "title": "Measuring the LLM Loss Function",
+      "completed_at": "2026-04-18T13:20:31.691172"
+    },
+    {
+      "chapter_number": 27,
+      "video_id": "zuj_NJNouAA",
+      "title": "Evaluating LLM Performance on Real Datasets",
+      "completed_at": "2026-04-18T13:20:42.684044"
+    },
+    {
+      "chapter_number": 28,
+      "video_id": "Zxf-34voZss",
+      "title": "Coding the Entire LLM Pre-training Loop",
+      "completed_at": "2026-04-18T13:20:52.631251"
+    },
+    {
+      "chapter_number": 29,
+      "video_id": "oG1FPVnY0pI",
+      "title": "Temperature Scaling in Large Language Models",
+      "completed_at": "2026-04-18T13:21:01.720144"
+    },
+    {
+      "chapter_number": 30,
+      "video_id": "EhU32O7DkA4",
+      "title": "Top-K Sampling",
+      "completed_at": "2026-04-18T13:21:10.901338"
+    },
+    {
+      "chapter_number": 31,
+      "video_id": "Bc-9sf0VihQ",
+      "title": "Saving and Loading PyTorch Model Weights",
+      "completed_at": "2026-04-18T13:21:18.933224"
+    },
+    {
+      "chapter_number": 32,
+      "video_id": "yXrGeDNuymY",
+      "title": "Loading Pre-trained Weights from OpenAI GPT-2",
+      "completed_at": "2026-04-18T13:21:29.466541"
+    },
+    {
+      "chapter_number": 33,
+      "video_id": "yZpy_hsC1bE",
+      "title": "Introduction to LLM Fine-tuning",
+      "completed_at": "2026-04-18T13:21:39.790891"
+    },
+    {
+      "chapter_number": 34,
+      "video_id": "f6zqClXOh7Y",
+      "title": "Data Loaders for Classification Fine-tuning",
+      "completed_at": "2026-04-18T13:21:49.515724"
+    },
+    {
+      "chapter_number": 35,
+      "video_id": "izyxvl-2JlM",
+      "title": "Coding the Model Architecture for LLM Classification Fine-Tuning",
+      "completed_at": "2026-04-18T13:21:58.187577"
+    },
+    {
+      "chapter_number": 36,
+      "video_id": "0PpxZ3kNPWo",
+      "title": "Implementing the Training Loop for Spam Classification",
+      "completed_at": "2026-04-18T13:22:09.341463"
+    },
+    {
+      "chapter_number": 37,
+      "video_id": "1bLhvqZzdaQ",
+      "title": "Introduction to LLM Instruction Fine-tuning",
+      "completed_at": "2026-04-18T13:22:18.708836"
+    },
+    {
+      "chapter_number": 38,
+      "video_id": "bkUkcyL_Xxc",
+      "title": "Data Batching for Instruction Fine-tuning",
+      "completed_at": "2026-04-18T13:22:29.852146"
+    },
+    {
+      "chapter_number": 39,
+      "video_id": "egFqsJQ9kuY",
+      "title": "Data Loaders in Instruction Fine-Tuning",
+      "completed_at": "2026-04-18T13:27:48.052417"
+    },
+    {
+      "chapter_number": 40,
+      "video_id": "__OiQznq4ao",
+      "title": "Instruction Fine-tuning: Loading Pre-trained LLM Weights",
+      "completed_at": "2026-04-18T13:27:55.634604"
+    },
+    {
+      "chapter_number": 41,
+      "video_id": "r7unILsP0Es",
+      "title": "LLM Fine-tuning Training Loop",
+      "completed_at": "2026-04-18T13:28:05.574899"
+    },
+    {
+      "chapter_number": 42,
+      "video_id": "7m2jV7BOFkA",
+      "title": "Evaluating Fine-Tuned LLMs",
+      "completed_at": "2026-04-18T13:28:15.133458"
+    },
+    {
+      "chapter_number": 43,
+      "video_id": "_xH-jXNFRjA",
+      "title": "Recap: Building LLMs from Scratch",
+      "completed_at": "2026-04-18T13:28:22.599975"
+    }
+  ]
+}

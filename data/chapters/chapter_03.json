@@ -1,0 +1,33 @@
+{
+  "chapter_number": 3,
+  "title": "Pre-training vs. Fine-tuning LLMs",
+  "content": "In this chapter, we explore the two fundamental stages of building Large Language Models (LLMs): pre-training and fine-tuning. Building on the foundational concepts of LLMs and their capabilities discussed in previous chapters, we will cover:\n\n*   The concept and purpose of pre-training.\n*   The data and computational resources required for pre-training.\n*   The evolution of pre-training tasks and their emergent capabilities.\n*   The necessity and process of fine-tuning.\n*   The different types of fine-tuning and their applications.\n\nLarge language models, or LLMs, are created through a two-stage process: pre-training and fine-tuning [v03_c002]. Pre-training involves training a model on a large and diverse dataset [v03_c002]. This stage is crucial for answering how an LLM can interact so effectively, understand human language, and respond accurately [v03_c002]. LLMs are trained on a huge and diverse set of data [v03_c002, v03_c003]. For instance, GPT-3, a precursor to current models, had 175 billion parameters and was trained on a vast corpus of data [v03_c003]. This data included 60% from Common Crawl, a massive open repository of internet data, amounting to 410 billion words [v03_c003]. Additionally, 20 billion words were sourced from WebText2, which comprises Reddit submissions, blog posts, Stack Overflow articles, and code [v03_c004]. Books contributed around 67 billion words, and Wikipedia provided 3 billion words to GPT-3's training [v03_c004]. In total, GPT-3 was trained on approximately 300 billion tokens, or words [v03_c004].\n\nInitially, LLMs were trained for the task of word completion, where the model predicts the next word in a sequence [v03_c004, v03_c005]. For example, given \"The lion is in the dash,\" the LLM would predict \"forest\" [v03_c005]. A surprising outcome of training on such extensive data for this seemingly simple task was that LLMs could perform a wide range of other tasks without specific training [v03_c005, v03_c006]. These emergent capabilities include translation, answering multiple-choice questions, summarizing text, and sentiment detection [v03_c006]. This contrasts with traditional Natural Language Processing (NLP) models, which required separate training for each specific task, such as translation or question answering [v03_c006]. Pre-trained models are also referred to as foundational models [v03_c011, v03_c013].\n\nPre-training is an unsupervised learning task, often called auto-regression, and is performed on raw text, which is text without any labeling information [v03_c014, v03_c016]. The computational cost of pre-training is substantial, requiring significant computational power and units, making it inaccessible for individuals without access to powerful GPUs [v03_c013]. The total pre-training cost for GPT-3 alone was estimated at $4.6 million [v03_c013]. The steps in building an LLM thus involve collecting huge amounts of data, pre-training the LLM, and then fine-tuning it on specific tasks [v03_c013, v03_c014].\n\nFine-tuning is the second stage in creating an LLM and serves as a refinement on the pre-training, using a much narrower dataset [v03_c009]. Fine-tuning is necessary when a specific response tailored to a company's data or application is required, rather than a generic output [v03_c008]. This process allows for the creation of LLMs better suited for specific applications or domains [v03_c008, v03_c009]. Companies like SK Telecom, Harvey (a legal AI tool), and JP Morgan Chase utilize fine-tuning for their specialized applications [v03_c009, v03_c010, v03_c011].\n\nFine-tuning is typically performed on a labeled dataset [v03_c014, v03_c018]. This labeled data can take various forms. For instruction fine-tuning, instruction-answer pairs are provided, such as a prompt to convert English to French [v03_c017]. For classification tasks, a labeled dataset includes text and associated labels, like classifying emails as spam or not spam [v03_c017, v03_c018]. Fine-tuning is essential for production-level applications and for models trained specifically on a company's proprietary data [v03_c017, v03_c019].",
+  "citations_used": [
+    "v03_c002",
+    "v03_c003",
+    "v03_c004",
+    "v03_c005",
+    "v03_c006",
+    "v03_c008",
+    "v03_c009",
+    "v03_c010",
+    "v03_c011",
+    "v03_c013",
+    "v03_c014",
+    "v03_c016",
+    "v03_c017",
+    "v03_c018",
+    "v03_c019"
+  ],
+  "new_terms_defined": [
+    "LLMs"
+  ],
+  "_meta": {
+    "video_id": "-bsa3fCNGg4",
+    "citation_coverage": 0.4706,
+    "cited_sentences": 16,
+    "total_sentences": 34,
+    "generated_at": "2026-04-18T13:14:05.589026",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

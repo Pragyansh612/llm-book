@@ -1,0 +1,29 @@
+{
+  "chapter_number": 25,
+  "title": "Coding GPT-2 to Predict the Next Token",
+  "content": "In this chapter, we explore how to generate text from the output tensor of a GPT model. Building on the previous lectures where the Transformer block and the entire GPT model were coded, we will cover: understanding the LLM text generation process, transforming the output tensor into next word predictions, and implementing this logic in code.\n\nAn LLM generates tokens by taking a sequence of input tokens and predicting the next output token [v25_c001]. The model considers a `context size`, which is the maximum number of tokens it looks at before predicting the next one [v25_c001]. In the first iteration, given input tokens like \"hello I am\", the model predicts the next token [v25_c001]. This newly generated token is then appended to the input tokens for the subsequent iteration [v25_c002]. For example, if the model predicts \"a\" after \"hello I am\", the input for the next step becomes \"hello I am a\" [v25_c002]. This iterative process continues, appending generated tokens to the input, until a maximum number of new tokens are generated [v25_c002]. In the GPT-2 architecture, the `context size` was 1,024 tokens [v25_c002].\n\nRecapping the GPT architecture, an input sentence is converted into token IDs, then token embeddings, and positional embeddings are added to create input embeddings [v25_c003]. After a Dropout layer, these embeddings are passed into the Transformer block [v25_c003]. The Transformer block's core is the multi-head attention mechanism, preceded by a normalization layer [v25_c005]. Following multi-head attention, there's a Dropout layer, a shortcut connection, another normalization layer, a feedforward neural network, another Dropout layer, and a final shortcut connection [v25_c005]. The output from the Transformer block then goes through a final normalization layer and an output head, which is a neural network that produces the output tensor [v25_c003].\n\nThe main goal now is to understand how to derive the prediction of the next word from this output tensor [v25_c004]. The output tensor has dimensions where the number of rows corresponds to the number of tokens in the input sequence (equal to the `context size`), and the number of columns equals the vocabulary size [v25_c006]. For instance, with a `context size` of four, there are four rows in the output tensor, each representing a prediction task for each input token [v25_c007].\n\nWhen the `context size` is four, there are four input-output prediction tasks occurring simultaneously [v25_c007]. For the first prediction task, with \"every\" as input, the model predicts the next token [v25_c007]. This involves looking at the output `logits` for \"every\" and finding the index with the highest value [v25_c007]. This index corresponds to a token ID in the vocabulary, which represents the predicted next word [v25_c007]. This collection of output values for each token is called the `logits vector` [v25_c009]. Similarly, when \"every effort\" is the input, the model looks at the `logits` row corresponding to \"effort\" to predict the subsequent token [v25_c007]. This process continues for \"every effort moves\" as input, examining the `logits` row for \"moves\" to predict the next token [v25_c007]. The output tensor, therefore, contains `logits` for predicting the next token at each position in the input sequence [v25_c008].",
+  "citations_used": [
+    "v25_c001",
+    "v25_c002",
+    "v25_c003",
+    "v25_c004",
+    "v25_c005",
+    "v25_c006",
+    "v25_c007",
+    "v25_c008",
+    "v25_c009"
+  ],
+  "new_terms_defined": [
+    "context size",
+    "logits",
+    "logits vector"
+  ],
+  "_meta": {
+    "video_id": "F1Sm7z2R96w",
+    "citation_coverage": 0.92,
+    "cited_sentences": 23,
+    "total_sentences": 25,
+    "generated_at": "2026-04-18T13:20:17.890864",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

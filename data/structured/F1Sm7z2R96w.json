@@ -1,0 +1,280 @@
+{
+  "video_id": "F1Sm7z2R96w",
+  "definitions": {
+    "context size": {
+      "text": "the maximum number of tokens which the model looks at before predicting the next token",
+      "source_chunks": [
+        "v25_c001"
+      ]
+    },
+    "logits": {
+      "text": "output Logics",
+      "source_chunks": [
+        "v25_c007"
+      ]
+    },
+    "logits vector": {
+      "text": "this is called as the logits vector",
+      "source_chunks": [
+        "v25_c009"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM text generation process",
+      "description": "it generates tokens given a certain sequence of input tokens it generates the output token and uh to generate the output token the model is given a context size that's the maximum number of tokens which the model looks at before predicting the next token so uh let's say when we are looking at the first iteration this is the input tokens hello I am and the model has to predict the next token and then the next token is actually appended to the input tokens so in the second iterations now the inputs are hello I am a uh so the token which has been generated in the previous round is appended to the input for the next iteration and in the next iteration the input tokens are hello I am a and then the output is model great then in the third iteration we have hello I am a model which are the input tokens and then the output tokens are ready similarly we continue doing iterations until there is a specific number of Max maximum number of new tokens which can be generated",
+      "source_chunks": [
+        "v25_c001",
+        "v25_c002"
+      ]
+    },
+    {
+      "name": "GPT architecture overview",
+      "description": "we started out with getting an input such as every effort moves you that's the input sentence we converted it into token IDs we converted it into input embeddings sorry we converted it into token embeddings we added positional embeddings to this token embeddings which led to input embeddings then we added a Dropout layer the output from this Dropout layer was passed into the Transformer block the Transformer block which is shown in blue color is where all the magic really happens and the core engine of the Transformer block is multi-head attention before the multi-ad attention there is a normalization layer after the multi-ad attention we have a Dropout and a shortcut connection then after the shortcut connection we have another layer of normalization we have a feedforward neural network we have another Dropout layer then we have one more shortcut connection over here and then we get the output from the Transformer after the output is obtained from the Transformer we have one more layer normalization layer and then we have a final neural network which is also called as the output head which gives us this output tensor",
+      "source_chunks": [
+        "v25_c003"
+      ]
+    },
+    {
+      "name": "Output tensor to next word prediction",
+      "description": "how do I go from this output tensor to prediction of the next word",
+      "source_chunks": [
+        "v25_c004"
+      ]
+    },
+    {
+      "name": "Transformer block details",
+      "description": "we first start with a normalization layer which makes sure that the mean and variance across so mean is zero across every row and the variance is one across every single row then we apply the multi-head attention which converts these embedding vectors into context vectors which carry richer meaning they also carry meaning about how the particular token attends to all the other tokens uh or how one token relates to all the other tokens in the sentence this mask multi-ad attention is the key evolution in the LLM architecture and that's why modern GPT architecture such as the GPT 4 which we all have been using perform so brilliantly if multi-ad attention was not there the LLM outputs would not be so coherent and so meaningful after this we have a Dropout layer then we have a shortcut connection followed by a layer normalization followed by a feedforward neural network followed by another Dropout layer followed by a short shortcut connection and then we get the Transformer block output",
+      "source_chunks": [
+        "v25_c005"
+      ]
+    },
+    {
+      "name": "Output tensor dimensions",
+      "description": "the number of rows are still the same we have four rows every effort is the second row moves is the third row and U is the fourth row but the number of columns are now 50257 which is the vocabulary size",
+      "source_chunks": [
+        "v25_c006"
+      ]
+    },
+    {
+      "name": "Multiple prediction tasks in LLM",
+      "description": "when the context size is equal to four there are actually Four input output prediction tasks which are happening there is not just one input output prediction task so you might be thinking how come there are four input output prediction task well the first prediction task is when every is an input you have to predict what's the output and that should be effort right so you look at these output Logics so these are called logics you look at the 50257 output logits for every and then you find that index which has the highest value so let's say this index has the highest value right remember this index also correspond to probabilities so this index will give us which word in the entire vocabulary should come after every and then hopefully this token ID here or this index corresponds to effort so then if when every is the input effort is the output similarly when every effort is the input we look at the row for effort and we try to look at that index which has the maximum value let's say this is that Index this is that token ID then we go to our vocabulary and look for the word which corresponds to this token ID and that will be moves after all the weights and parameters have been optimized when every effort moves is the input then we look at again the row corresponding to moves and we try to look at that token ID or that index which gives us the maximum value and then we look at the vocabulary and we try to find out what that ID corresponds to and that will be you only after these three prediction tasks are done then we come to the fourth prediction task which is the main prediction task when the input is every effort moves you you have to predict the output right so you look at the fourth row which is the final row and you try to find that ID which gives you the maximum value and then you find the word corresponding to that and that",
+      "source_chunks": [
+        "v25_c006",
+        "v25_c007"
+      ]
+    },
+    {
+      "name": "Output tensor size",
+      "description": "the number of rows in the output are equal to four and the number of columns are equal to the vocabulary size which is 50257 uh when the number of batches are equal to two the output tensor size will be 2 into 4 into 50257",
+      "source_chunks": [
+        "v25_c008"
+      ]
+    },
+    {
+      "name": "Logits to probabilities conversion",
+      "description": "we are going to apply softmax so we are going to apply softmax function here so that we are going to convert these logits into a set of probabilities so now when you look at the last Vector for you you'll see that all of the values add up to one so this gives us probabilities that the probability of the next token being the first element in the vocabulary is let say 0.1% the probability of the uh second token being the uh the probability of the next word being the second token is let's say uh 02 Etc so you can do this for all the tokens and then you in the next step which is Step number four you identify the index position or token ID of the largest value so you find the index which corresponds to the largest probability",
+      "source_chunks": [
+        "v25_c009"
+      ]
+    },
+    {
+      "name": "Text generation steps",
+      "description": "Step number one is to look at the output tensor Step number two is to extract the last Vector Step number three is to convert logits into probabilities Step number four is to identify the index position position of the largest value and Step number five is to append token ID to the previous inputs and we are going to keep on doing this until maximum number of new tokens has been reached",
+      "source_chunks": [
+        "v25_c014"
+      ]
+    },
+    {
+      "name": "generate_text_simple function",
+      "description": "a function which is generate text simple and what it will do is that it will take model and what is model model has been defined before model is actually let me go back yeah model is an instance of the GPT model class so see this is the GP model class which we had coded in the last lecture which takes the inputs and then outputs the logits tensor um so that's the second input to the function which we are going to Define today and that function is generate text simple so model sorry model is the first input so we have to pass in an instance of the GPT model class we have to pass in the inputs and remember I told you about the maximum number of new tokens so we have to pass in that as an argument and we also have to pass in the context size because the context size specifies how many words we have to look at before predicting the next World",
+      "source_chunks": [
+        "v25_c015"
+      ]
+    },
+    {
+      "name": "Input token restriction by context size",
+      "description": "the number of tokens which the LLM is looking at at any given point is determined by the context size so let's say these are the inputs uh let's say these are the um this is the input tensor which is given to the LLM and here you will see that this input tensor actually has two rows which means there are two batches but I want you to look at so two rows because there are two batches but look at the number of tokens so number of tokens here are actually equal to eight so there are eight tokens here now what if the context size is equal to five so if the context size is equal to five we cannot look at eight tokens before predicting the next word we only can look at five tokens so this command which is it takes in the input and then it will only look at the number of elements specific to the context size so in the code we are going to write this Command right now so what this command will do is that it will look at the input if the input token size which is the number of columns is equal to the context size then it's fine but if it's not it will take the last Elements which are equal to the context size so now the context size is equal to five so it will look at the last five tokens as an input from the first batch and it will look at the last five tokens as an input from the second badge this is what this idx colon minus context size colon is going to do it will restrict the input so that we only look at the number of tokens equal to context size",
+      "source_chunks": [
+        "v25_c016"
+      ]
+    },
+    {
+      "name": "Extracting the last row from logits tensor",
+      "description": "from each of these batches we have to take the last we have to take the last row so from the first batch we have to take the last row from the second batch we have to take the last row and the way this will happen is through this command Logics colon minus one and colon so what this first colon is that which means you do nothing to the batch argument but the second is minus one which means that you look at the first batch and then you look at the last you take the last row you look at the second batch and you just take the last row this is what we are going to do so now we are going to apply this function which will just take the last row out of every batch in the logic stenor so logits colon minus one colon is going to result in this where we just take the we just take this Row from the first batch and we take the last row from the second batch and we just uh stack them together so this is the second command here where we only focused on the last time step or the last row",
+      "source_chunks": [
+        "v25_c018"
+      ]
+    },
+    {
+      "name": "Softmax redundancy",
+      "description": "since we are only looking at the index with the highest value and softmax is monotonic why do we need the softmax why can't we just find the index from the logits that index which gives the highest value soft Max is monotonic so that index is going to remain same whether we apply softmax or not um so in practice the softmax step is redundant which means it's not really needed to find the position with the highest uh highest score because the position with the highest score in the softmax output is the same position in the logic sensor so in other words we could apply the torch. AR Max here we have applied it to the softmax torch. AR Max we have applied to softmax generated output right we could have applied this to the logic sensor directly and get identical results",
+      "source_chunks": [
+        "v25_c021"
+      ]
+    },
+    {
+      "name": "Importance of softmax",
+      "description": "what the importance of softmax is that we wanted to show you the full process of transforming Logics to probabilities which can give additional intuition the probabilities give us some intuition of how much percentage contribution does each token have in the next word prediction task and this will also help us because uh in the next module where we'll do the GP training we will introduce additional sampling techniques where we will modify the softmax output such that the model does not always select the most likely token and will introduce some variability and creativity in the generated text this is the important part the model does not always take the U output with the maximum probability to make sure that the generated text has some variability some creativity we will explore some other options where the softmax select some other tokens and for that definitely we need to apply the softmax because we need the outputs to be in some format of probabilities so although softmax was not needed in the current code it will be useful later when we look at things such as temperature variability in selecting the outputs Etc",
+      "source_chunks": [
+        "v25_c022"
+      ]
+    },
+    {
+      "name": "Evaluation mode in PyTorch",
+      "description": "before passing in the model we'll first put the model in evaluation mode this bypasses some layers such as normalization layer Dropout layer because we are not training the model here we are just evaluating so it just just makes the model a bit more efficient",
+      "source_chunks": [
+        "v25_c023"
+      ]
+    },
+    {
+      "name": "GPT model configuration",
+      "description": "vocabulary size of 50257 context length of 1024 768 embedding dimension 12 attention heads 12 Transformer blocks and dropout rate of 0.1",
+      "source_chunks": [
+        "v25_c024"
+      ]
+    },
+    {
+      "name": "Output length calculation",
+      "description": "the output length is 10 why 10 because four were the number of input tokens and Max new tokens were six so six additional words or tokens have been generated",
+      "source_chunks": [
+        "v25_c024"
+      ]
+    },
+    {
+      "name": "Randomness in generated text",
+      "description": "the reason this text is completely random is that because we have not trained the model yet the model has 124 million parameters and all of those parameters are completely random right now those are not trained",
+      "source_chunks": [
+        "v25_c025"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "idx c n d",
+      "language": "python",
+      "complete": false,
+      "description": "restricts the input to only look at the number of tokens equal to context size",
+      "source_chunks": [
+        "v25_c016",
+        "v25_c017"
+      ]
+    },
+    {
+      "code": "Logics c n d",
+      "language": "python",
+      "complete": false,
+      "description": "extracts the last row from every batch in the logits tensor",
+      "source_chunks": [
+        "v25_c018"
+      ]
+    },
+    {
+      "code": "torch.cat",
+      "language": "python",
+      "complete": false,
+      "description": "concatenates the generated token ID to the current indices",
+      "source_chunks": [
+        "v25_c020"
+      ]
+    },
+    {
+      "code": "torch.argmax",
+      "language": "python",
+      "complete": false,
+      "description": "finds the index with the highest value",
+      "source_chunks": [
+        "v25_c021"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The core mechanism of LLM text generation is predicting the next token based on a sequence of input tokens, where the previously generated token is appended to the input for the next iteration.",
+      "source_chunks": [
+        "v25_c001",
+        "v25_c002"
+      ]
+    },
+    {
+      "point": "The context size determines the maximum number of previous tokens the LLM considers before predicting the next token.",
+      "source_chunks": [
+        "v25_c002"
+      ]
+    },
+    {
+      "point": "The GPT architecture involves token embeddings, positional embeddings, Dropout, Transformer blocks (with multi-head attention as the core), normalization layers, and a final output head.",
+      "source_chunks": [
+        "v25_c003",
+        "v25_c005"
+      ]
+    },
+    {
+      "point": "The output tensor from the GPT model has dimensions of batch size, number of tokens, and vocabulary size.",
+      "source_chunks": [
+        "v25_c006",
+        "v25_c008",
+        "v25_c010",
+        "v25_c017"
+      ]
+    },
+    {
+      "point": "Each row in the output tensor corresponds to a prediction task for a specific input sequence.",
+      "source_chunks": [
+        "v25_c006",
+        "v25_c007",
+        "v25_c008"
+      ]
+    },
+    {
+      "point": "To generate text, the process involves: 1. Looking at the output tensor, 2. Extracting the last vector (logits), 3. Converting logits to probabilities using softmax, 4. Identifying the index with the highest probability (token ID), and 5. Appending the token ID to the previous inputs for the next iteration.",
+      "source_chunks": [
+        "v25_c011",
+        "v25_c014",
+        "v25_c019",
+        "v25_c020"
+      ]
+    },
+    {
+      "point": "The text generation process is iterative and continues until a user-specified maximum number of new tokens is reached.",
+      "source_chunks": [
+        "v25_c011",
+        "v25_c012",
+        "v25_c013",
+        "v25_c014",
+        "v25_c020"
+      ]
+    },
+    {
+      "point": "The softmax step in converting logits to probabilities is technically redundant for simply finding the highest probability index, as argmax on logits yields the same result. However, softmax is important for future steps involving sampling techniques and introducing variability.",
+      "source_chunks": [
+        "v25_c021",
+        "v25_c022"
+      ]
+    },
+    {
+      "point": "When running the GPT model for inference (evaluation mode), layers like normalization and dropout are bypassed for efficiency.",
+      "source_chunks": [
+        "v25_c023"
+      ]
+    },
+    {
+      "point": "The generated text is random before the model is trained because its parameters are initialized randomly.",
+      "source_chunks": [
+        "v25_c025"
+      ]
+    },
+    {
+      "point": "Building the GPT architecture from scratch, including coding all sub-modules, is a significant achievement that provides a deep understanding of how LLMs work.",
+      "source_chunks": [
+        "v25_c026",
+        "v25_c027",
+        "v25_c028"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-18T07:24:50.072739",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 28
+}

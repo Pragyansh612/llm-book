@@ -1,0 +1,32 @@
+{
+  "chapter_number": 37,
+  "title": "Introduction to LLM Instruction Fine-tuning",
+  "content": "In this chapter, we explore instruction fine-tuning for LLMs. Building on our previous work with pre-training and classification-based fine-tuning, we will cover: the motivation behind instruction fine-tuning, its applications in real-world scenarios, different prompt styles, and the process of formatting instruction datasets.\n\nIn the initial lectures, we covered data preparation, the attention mechanism, and the LLM architecture [v37_c001]. Stage two involved the pre-training process, including the pre-training loop, model evaluation, and loading pre-trained weights from models like GPT-2 to construct a foundation model, also known as a pre-trained model [v37_c001]. We then began exploring fine-tuning, specifically classification-based fine-tuning, where a pre-trained model was fine-tuned to classify emails as spam or not spam [v37_c001]. Now, we will delve into a more common category of fine-tuning: instruction-based fine-tuning [v37_c001].\n\nPre-trained large language models are proficient at text completion but struggle with following instructions [v37_c002]. Without fine-tuning, an LLM can generate new tokens and sentences but cannot adhere to specific commands [v37_c002]. For instance, a pre-trained model cannot reliably correct grammar, convert text from active to passive voice, or adjust the tone of a sentence to be professional [v37_c002]. To build a personal assistant or any application requiring the LLM to understand and execute commands, fine-tuning is essential [v37_c002].\n\nInstruction fine-tuning is crucial for enabling LLMs to follow instructions and to train them on domain-specific data [v37_c005]. This approach is also termed supervised instruction fine-tuning because it involves providing a set of instructions along with the expected responses [v37_c006].\n\nConsider an e-commerce company aiming to build a customer support chatbot, like one for Amazon or Walmart [v37_c003]. Such a chatbot would assist users with order status, returns, and product recommendations [v37_c003]. A base pre-trained model might lack knowledge of the company's specific policies and products, making it difficult to answer user queries accurately [v37_c003, v37_c004]. Instruction fine-tuning allows companies to provide domain-specific instructions, such as guiding the chatbot to explain the return policy or refund process [v37_c004]. This ensures the chatbot understands general language and provides company-specific, accurate, and relevant responses [v37_c004].\n\nAnother example is a personalized healthcare assistant designed to help patients schedule appointments and manage medications [v37_c004]. While a pre-trained model may possess general healthcare knowledge, it lacks specifics about particular healthcare provider practices, treatment plans, and patient histories [v37_c004]. Fine-tuning with specific instructions related to these areas is vital for the assistant to understand medical terminology, follow healthcare guidelines, and personalize responses [v37_c005]. For instance, when a patient asks about diabetes management, the assistant can be fine-tuned to offer personalized advice based on specific medical guidelines [v37_c005].\n\nWe can fine-tune LLMs with various types of instructions, such as unit conversions (e.g., \"convert 45 km to meters\" with the answer \"45,000 M\") or vocabulary tasks (e.g., \"provide a synonym for bright\" with the answer \"radiant\") [v37_c005]. Another instruction type involves sentence editing, like removing passive voice from a given sentence [v37_c005].\n\nTo format instruction data, we need to provide the instruction, any relevant input, and the desired output for each example [v37_c008]. A common format is the Alpaca prompt style, developed by Stanford [v37_c010]. This style uses a specific prompt structure that includes a general instruction text, followed by the specific instruction and input [v37_c010, v37_c008]. The `format_input` function demonstrates how to construct this prompt, including a base instruction text and then incorporating the specific instruction and input from the data entry [v37_c008, v37_c010]. It also handles cases where the input field might be missing using `.get()` [v37_c008].\n\nAnother prompt style is the \"53\" format, developed by Microsoft [v37_c012]. In this style, the prompt uses \"user\" and \"assistant\" roles, where the user directly receives the instruction (e.g., \"identify the correct spelling of the following word occasion\"), and the assistant directly provides the output (e.g., \"occasion\") [v37_c012].\n\nFor training, the dataset will be split into training, testing, and validation sets, with 85% allocated for training, 10% for testing, and 5% for validation [v37_c016].",
+  "citations_used": [
+    "v37_c001",
+    "v37_c002",
+    "v37_c003",
+    "v37_c004",
+    "v37_c005",
+    "v37_c006",
+    "v37_c008",
+    "v37_c010",
+    "v37_c012",
+    "v37_c016"
+  ],
+  "new_terms_defined": [
+    "instruction fine tuning",
+    "pre-trained model",
+    "classification based fine-tuning",
+    "instruction based fine-tuning",
+    "supervised instruction fine-tuning"
+  ],
+  "_meta": {
+    "video_id": "1bLhvqZzdaQ",
+    "citation_coverage": 0.8387,
+    "cited_sentences": 26,
+    "total_sentences": 31,
+    "generated_at": "2026-04-18T13:22:18.708531",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

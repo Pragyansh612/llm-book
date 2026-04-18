@@ -1,0 +1,37 @@
+{
+  "chapter_number": 34,
+  "title": "Data Loaders for Classification Fine-tuning",
+  "content": "In this chapter, we explore the creation and utilization of data loaders for classification fine-tuning tasks. Building on the concepts of fine-tuning and data preprocessing from previous chapters, we will cover:\n\n*   The process of preparing data for classification tasks.\n*   Implementing custom PyTorch Dataset classes.\n*   Configuring and using PyTorch DataLoaders for efficient data handling.\n*   Understanding batch dimensions and calculating the number of batches.\n\nWe begin by revisiting the concept of fine-tuning, which involves adapting a pre-trained model to a specific task by training it on additional data [v34_c001]. Specifically, we are focusing on classification fine-tuning, using email classification as our example task [v34_c001]. The goal is to classify emails as either spam or not spam (ham) [v34_c001].\n\nIn the previous lecture, we downloaded and preprocessed the email dataset [v34_c002]. This dataset, sourced from the UC Irvine machine learning repository, contained both spam and ham emails [v34_c002]. We observed that the dataset was imbalanced, with significantly more ham emails than spam emails [v34_c002]. To address this, we balanced the dataset by randomly sampling ham emails to match the number of spam emails [v34_c002]. We then encoded the labels, with 'ham' becoming 0 and 'spam' becoming 1 [v34_c002]. Finally, the data was split into training, validation, and testing sets, with 70% for training, 10% for validation, and 20% for testing [v34_c002]. At this stage, we have CSV files for each of these splits [v34_c002].\n\nThe next crucial step before feeding data into a large language model architecture is to create data loaders [v34_c003]. Data loaders are essential for managing data effectively, allowing for easy access to samples, batch processing, and parallel processing [v34_c003]. PyTorch provides `Dataset` and `DataLoader` classes that facilitate these operations [v34_c003].\n\nOur objective is to transform raw text data into input-target pairs that can be fed into the model in batches [v34_c004]. A key challenge is that text messages in the dataset have varying lengths [v34_c005]. To create uniform batches, all text sequences must have the same length [v34_c005]. One approach is to truncate longer sequences to match the shortest length, but this risks losing valuable information [v34_c005]. Alternatively, shorter sequences can be padded to match a target length [v34_c006].\n\nTokenization is the process of converting text into numerical representations, specifically token IDs [v34_c007]. We will use a tokenizer, such as a BPE (Byte Pair Encoding) tokenizer, which is a subword tokenizer [v34_c007]. The vocabulary consists of tokens, and each token has an associated token ID [v34_c008]. For instance, the GPT-2 vocabulary uses a specific token ID for the 'end of text' token, which signifies the end of a document or sentence [v34_c008].\n\nTo handle varying lengths, we will pad sequences with a special padding token or truncate them to a maximum length [v34_c009]. This ensures that all sequences within a batch have a consistent length, for example, 120 tokens [v34_c004].\n\nWe will implement a custom PyTorch `Dataset` class to manage this process [v34_c010]. This class will handle loading the data, performing tokenization, and applying padding or truncation [v34_c011, v34_c012, v34_c013, v34_c014]. The `__init__` method will initialize the dataset with the file path, tokenizer, maximum sequence length, and padding token ID [v34_c011]. The `__len__` method will return the total number of samples in the dataset [v34_c012]. The `__getitem__` method will be responsible for retrieving a single data sample, tokenizing the text, padding or truncating it to the `max_len`, and returning the encoded input tensor and the corresponding label tensor [v34_c013, v34_c014].\n\nOnce the `Dataset` is defined, we can instantiate a `DataLoader` [v34_c010]. The `DataLoader` will then be used to iterate over the dataset in batches [v34_c010]. We will create separate `DataLoader` instances for the training, validation, and testing datasets [v34_c021]. When creating a `DataLoader`, we specify parameters such as the batch size and the number of worker processes for parallel loading [v34_c016].\n\nIterating through a `DataLoader` yields batches of data [v34_c017]. Each batch will typically have two dimensions: the batch size and the sequence length [v34_c017, v34_c018]. For example, an input batch might have dimensions `[batch_size, sequence_length]`, and a target batch would have similar dimensions [v34_c017].\n\nWe can calculate the total number of batches in a dataset by dividing the total number of samples by the batch size [v34_c019]. This helps in understanding the training or evaluation process duration.\n\nFinally, the `Dataset` class prepares input and target pairs [v34_c021]. In one scenario, the target pair is a token ID representation shifted from the input by one token to the right [v34_c021]. In another scenario, the target pair might consist of zeros and ones, corresponding to the classification labels [v34_c021]. Data loaders are then created for the training, validation, and testing datasets [v34_c021].",
+  "citations_used": [
+    "v34_c001",
+    "v34_c002",
+    "v34_c003",
+    "v34_c004",
+    "v34_c005",
+    "v34_c006",
+    "v34_c007",
+    "v34_c008",
+    "v34_c009",
+    "v34_c010",
+    "v34_c011",
+    "v34_c012",
+    "v34_c013",
+    "v34_c014",
+    "v34_c016",
+    "v34_c017",
+    "v34_c018",
+    "v34_c019",
+    "v34_c021"
+  ],
+  "new_terms_defined": [
+    "ham"
+  ],
+  "_meta": {
+    "video_id": "f6zqClXOh7Y",
+    "citation_coverage": 0.8085,
+    "cited_sentences": 38,
+    "total_sentences": 47,
+    "generated_at": "2026-04-18T13:21:49.515244",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "definitions": {
+    "instruction finetuning": {
+      "text": "employ instruction finetuning",
+      "source_chunks": [
+        "v41_c001"
+      ]
+    },
+    "instruction data set": {
+      "text": "this is the instruction data set which we have been using in this Hands-On example and which we will finetune the lmon",
+      "source_chunks": [
+        "v41_c001"
+      ]
+    },
+    "instruction data": {
+      "text": "this instruction data",
+      "source_chunks": [
+        "v41_c003"
+      ]
+    },
+    "cross-entropy loss": {
+      "text": "this loss function is the categorical cross-entropy loss or rather it is the cross-entropy loss the simplest way to think about cross-entropy loss is is that it's negative of the logarithm so essentially since probabilities are involved we want the probability to be as close to one as possible so that the loss function decreases and becomes as close to zero",
+      "source_chunks": [
+        "v41_c006"
+      ]
+    },
+    "hyperparameters": {
+      "text": "these are hyper parameters which means that you can change them and you might obtain better results",
+      "source_chunks": [
+        "v41_c009"
+      ]
+    },
+    "evaluation frequency": {
+      "text": "evaluation frequency",
+      "source_chunks": [
+        "v41_c010"
+      ]
+    },
+    "evaluation iterations": {
+      "text": "evaluation iterations which also shows essentially evaluation iterations is after how many iterations you're calculating the loss on the evaluation data set",
+      "source_chunks": [
+        "v41_c010"
+      ]
+    },
+    "start context": {
+      "text": "start context",
+      "source_chunks": [
+        "v41_c010"
+      ]
+    },
+    "simile": {
+      "text": "rewrite the sentence using a simile simile means using similar kind of meaning",
+      "source_chunks": [
+        "v41_c016"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Stages of LLM Fine-tuning",
+      "description": "The process of fine-tuning an LLM involves three stages: preparing the dataset, fine-tuning the LLM, and evaluating the LLM.",
+      "source_chunks": [
+        "v41_c001",
+        "v41_c016"
+      ]
+    },
+    {
+      "name": "Stage 1: Preparing the Dataset",
+      "description": "This stage involves downloading and formatting the data using a specific prompt format (e.g., Alpaca), dividing the dataset into batches, and creating training, testing, and validation data loaders.",
+      "source_chunks": [
+        "v41_c001"
+      ]
+    },
+    {
+      "name": "Stage 2: Fine-tuning the LLM",
+      "description": "This stage involves taking a pre-trained LLM architecture and loading it with pre-trained weights (e.g., from GPT-2). The model is then trained on an instruction dataset to improve its ability to follow instructions.",
+      "source_chunks": [
+        "v41_c001",
+        "v41_c002"
+      ]
+    },
+    {
+      "name": "Benefits of Pre-training",
+      "description": "Pre-training provides the model with a knowledgeable state, allowing it to understand semantic meaning and language structure. This foundational knowledge is crucial before fine-tuning on specific datasets.",
+      "source_chunks": [
+        "v41_c003",
+        "v41_c004"
+      ]
+    },
+    {
+      "name": "Trainable Parameters in LLM Architecture",
+      "description": "Various components of the LLM architecture have trainable parameters, including token embeddings, positional embeddings, layer normalization (scale and shift), multi-head attention (query, key, value matrices), feed-forward neural networks, and the final output layer.",
+      "source_chunks": [
+        "v41_c003"
+      ]
+    },
+    {
+      "name": "Training Loop",
+      "description": "The training loop involves iterating through each batch of the dataset, calculating loss gradients, resetting gradients, performing a backward pass to compute gradients with respect to parameters, and updating parameters using an optimizer.",
+      "source_chunks": [
+        "v41_c004",
+        "v41_c007",
+        "v41_c008"
+      ]
+    },
+    {
+      "name": "Loss Function in Next Token Prediction",
+      "description": "For next token prediction, the target is the input sequence shifted right by one token with an end-of-text token. The loss is computed between the true target and the predicted value obtained from the generate function.",
+      "source_chunks": [
+        "v41_c005",
+        "v41_c006"
+      ]
+    },
+    {
+      "name": "Optimizer (AdamW)",
+      "description": "AdamW is an optimizer that combines Adam with weight decay. It tracks gradients and squared gradients to prevent local minima and accelerate convergence. It is predominantly used in machine learning.",
+      "source_chunks": [
+        "v41_c008",
+        "v41_c009"
+      ]
+    },
+    {
+      "name": "Hyperparameter Tuning",
+      "description": "Hyperparameters like learning rate and weight decay can be adjusted to potentially achieve better results. Experimenting with these parameters is encouraged for learning.",
+      "source_chunks": [
+        "v41_c009"
+      ]
+    },
+    {
+      "name": "Evaluation Frequency and Iterations",
+      "description": "Evaluation frequency determines how often results are displayed, while evaluation iterations specify after how many iterations the loss is calculated on the evaluation dataset. Setting both to the same value means evaluation and display happen after that many batches.",
+      "source_chunks": [
+        "v41_c010"
+      ]
+    },
+    {
+      "name": "Start Context for Evaluation",
+      "description": "A starting context is provided to evaluate generated responses during training. This context is typically a specific example from the validation set to monitor the model's progress on a known task.",
+      "source_chunks": [
+        "v41_c010",
+        "v41_c011"
+      ]
+    },
+    {
+      "name": "Impact of Hardware on Training Time",
+      "description": "Training LLMs can be time-consuming, especially on basic hardware like a CPU with limited RAM. Using a GPU significantly speeds up the process. Even with limited resources, fine-tuning can yield good results.",
+      "source_chunks": [
+        "v41_c011",
+        "v41_c012"
+      ]
+    },
+    {
+      "name": "Loss Plot Interpretation",
+      "description": "A decreasing training and validation loss plot indicates that the model is learning effectively. A rapid decrease in the initial phase suggests quick learning, while a slower decrease later indicates fine-tuning and convergence.",
+      "source_chunks": [
+        "v41_c014",
+        "v41_c015"
+      ]
+    },
+    {
+      "name": "Qualitative Evaluation of LLM Responses",
+      "description": "Evaluating the quality and correctness of LLM responses, especially qualitative ones, is a complex area and the subject of active research. It goes beyond simply looking at loss values.",
+      "source_chunks": [
+        "v41_c014",
+        "v41_c015"
+      ]
+    },
+    {
+      "name": "Instruction Following Improvement",
+      "description": "Fine-tuning on an instruction dataset significantly improves an LLM's ability to follow instructions, as demonstrated by its improved performance on tasks like converting active to passive voice or rewriting sentences using similes.",
+      "source_chunks": [
+        "v41_c015",
+        "v41_c016"
+      ]
+    },
+    {
+      "name": "Stage 3: Evaluating the LLM",
+      "description": "This stage focuses on evaluating the performance and responses of the fine-tuned LLM, which will be covered in subsequent lectures.",
+      "source_chunks": [
+        "v41_c016",
+        "v41_c017"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "W_new = W_old - alpha * (partial derivative of loss with respect to W)",
+      "language": "python",
+      "complete": true,
+      "description": "The simplest form of gradient descent update rule.",
+      "source_chunks": [
+        "v41_c004"
+      ]
+    },
+    {
+      "code": "torch.optim.AdamW",
+      "language": "python",
+      "complete": true,
+      "description": "Initialization of the AdamW optimizer.",
+      "source_chunks": [
+        "v41_c009"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The lecture series focuses on building Large Language Models from scratch, with the current lecture concentrating on instruction fine-tuning.",
+      "source_chunks": [
+        "v41_c001"
+      ]
+    },
+    {
+      "point": "Stage 1 (Data Preparation) involved downloading, formatting (Alpaca prompt), batching, and creating data loaders.",
+      "source_chunks": [
+        "v41_c001"
+      ]
+    },
+    {
+      "point": "Stage 2 (Fine-tuning) uses a pre-trained LLM architecture (GPT-2 355M parameters) and trains it on an instruction dataset.",
+      "source_chunks": [
+        "v41_c001"
+      ]
+    },
+    {
+      "point": "Before fine-tuning, the LLM was unable to convert active sentences to passive, merely repeating the input.",
+      "source_chunks": [
+        "v41_c002"
+      ]
+    },
+    {
+      "point": "Fine-tuning aims to improve the LLM's performance in following instructions.",
+      "source_chunks": [
+        "v41_c002"
+      ]
+    },
+    {
+      "point": "Trainable parameters exist in various parts of the LLM architecture, including embeddings, attention, and feed-forward networks.",
+      "source_chunks": [
+        "v41_c003"
+      ]
+    },
+    {
+      "point": "Pre-training provides a knowledgeable starting state, enabling the model to understand semantics and language structure, which is essential for effective fine-tuning.",
+      "source_chunks": [
+        "v41_c003",
+        "v41_c004"
+      ]
+    },
+    {
+      "point": "Fine-tuning is a process that follows pre-training.",
+      "source_chunks": [
+        "v41_c004"
+      ]
+    },
+    {
+      "point": "The training loop and loss function for fine-tuning are similar to those used during pre-training.",
+      "source_chunks": [
+        "v41_c004"
+      ]
+    },
+    {
+      "point": "The training loop involves calculating loss, gradients, performing a backward pass, and updating parameters using an optimizer like gradient descent.",
+      "source_chunks": [
+        "v41_c004"
+      ]
+    },
+    {
+      "point": "The loss function is typically cross-entropy loss, calculated between true and predicted values.",
+      "source_chunks": [
+        "v41_c006",
+        "v41_c007"
+      ]
+    },
+    {
+      "point": "The dataset consists of input and target pairs, where the target is a shifted version of the input for next token prediction.",
+      "source_chunks": [
+        "v41_c005"
+      ]
+    },
+    {
+      "point": "The predicted value is obtained from the generate function, which outputs next token IDs.",
+      "source_chunks": [
+        "v41_c005"
+      ]
+    },
+    {
+      "point": "The output of the GPT architecture goes through a logic tensor, then probabilities, to produce the predicted output.",
+      "source_chunks": [
+        "v41_c006"
+      ]
+    },
+    {
+      "point": "The loss calculation and training functions implemented during pre-training can be reused for fine-tuning.",
+      "source_chunks": [
+        "v41_c007"
+      ]
+    },
+    {
+      "point": "The training loop includes a backward pass for gradient calculation and an optimizer step (e.g., AdamW).",
+      "source_chunks": [
+        "v41_c008"
+      ]
+    },
+    {
+      "point": "Initial training and validation losses are high (e.g., 3.82 and 3.76) before training begins.",
+      "source_chunks": [
+        "v41_c008",
+        "v41_c009"
+      ]
+    },
+    {
+      "point": "The AdamW optimizer is used with a learning rate of 0.005 and a weight decay of 0.1.",
+      "source_chunks": [
+        "v41_c009"
+      ]
+    },
+    {
+      "point": "Hyperparameters can be adjusted to potentially improve results.",
+      "source_chunks": [
+        "v41_c009"
+      ]
+    },
+    {
+      "point": "The training process involves specifying the number of epochs, evaluation frequency, and evaluation iterations.",
+      "source_chunks": [
+        "v41_c010"
+      ]
+    },
+    {
+      "point": "A start context is provided to evaluate generated responses during training using a specific validation example.",
+      "source_chunks": [
+        "v41_c010",
+        "v41_c011"
+      ]
+    },
+    {
+      "point": "Training on a CPU (MacBook Air with 8GB RAM) for one epoch took 2 hours and can be time-consuming.",
+      "source_chunks": [
+        "v41_c011",
+        "v41_c012"
+      ]
+    },
+    {
+      "point": "Using a GPU is highly recommended for faster training.",
+      "source_chunks": [
+        "v41_c011"
+      ]
+    },
+    {
+      "point": "After one epoch of fine-tuning, both training and validation losses decreased significantly.",
+      "source_chunks": [
+        "v41_c012"
+      ]
+    },
+    {
+      "point": "The fine-tuned model successfully converted an active sentence to passive voice ('The meal is prepared every day by the chef').",
+      "source_chunks": [
+        "v41_c013"
+      ]
+    },
+    {
+      "point": "Increasing epochs from 1 to 2 can lead to even more accurate responses (e.g., 'the meal is cooked by the chef every day').",
+      "source_chunks": [
+        "v41_c014"
+      ]
+    },
+    {
+      "point": "The decreasing training and validation losses indicate the model is training well and improving.",
+      "source_chunks": [
+        "v41_c014",
+        "v41_c015"
+      ]
+    },
+    {
+      "point": "Evaluating LLM responses qualitatively is an active area of research.",
+      "source_chunks": [
+        "v41_c014",
+        "v41_c015"
+      ]
+    },
+    {
+      "point": "The loss plot shows a rapid decrease initially, followed by a slower decrease, indicating learning and convergence.",
+      "source_chunks": [
+        "v41_c015"
+      ]
+    },
+    {
+      "point": "Despite good loss values, response quality and correctness are crucial and require separate evaluation methods.",
+      "source_chunks": [
+        "v41_c015"
+      ]
+    },
+    {
+      "point": "Fine-tuning on an instruction dataset enables the LLM to learn to follow instructions effectively.",
+      "source_chunks": [
+        "v41_c015",
+        "v41_c016"
+      ]
+    },
+    {
+      "point": "The model can learn to rewrite sentences using similes, though mistakes may occur with limited training (e.g., one epoch).",
+      "source_chunks": [
+        "v41_c016"
+      ]
+    },
+    {
+      "point": "LLM fine-tuning is a crucial step in instruction fine-tuning.",
+      "source_chunks": [
+        "v41_c016"
+      ]
+    },
+    {
+      "point": "The current lecture covered Stage 1 (Data Preparation) and Stage 2 (Fine-tuning the LLM), with Stage 3 (Evaluating the LLM) to be covered next.",
+      "source_chunks": [
+        "v41_c016",
+        "v41_c017"
+      ]
+    }
+  ],
+  "video_id": "r7unILsP0Es",
+  "extracted_at": "2026-04-18T13:06:15.452170",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 17
+}

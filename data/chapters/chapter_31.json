@@ -1,0 +1,24 @@
+{
+  "chapter_number": 31,
+  "title": "Saving and Loading PyTorch Model Weights",
+  "content": "In this chapter, we explore the essential techniques for saving and loading PyTorch model weights. Building on our previous work in pre-training and fine-tuning LLMs, we will cover:\n\n*   The importance of saving and loading model weights.\n*   Using `torch.save` and `model.state_dict`.\n*   Loading model weights into a new model instance.\n*   Saving and loading optimizer states.\n\nSaving and loading model weights is crucial for managing large language models, as it helps to save memory and time [v31_c001]. This process is particularly important when dealing with the massive scale of LLMs that we have been building [v31_c001].\n\nPyTorch provides two primary functions for this purpose: `torch.save` and `model.load_state_dict` [v31_c002]. When we want to save the parameters of a model, such as our GPT model, we utilize `torch.save` [v31_c003]. This function takes two main arguments: the model's state dictionary and the filename where the parameters will be stored [v31_c003]. The `model.state_dict()` method returns a dictionary that maps each layer of the model to its corresponding parameters [v31_c003]. This state dictionary is a Python dictionary object that maps each layer to its parameter tensor [v31_c003]. For instance, we can save the parameters of a GPT model with 124 million parameters to a file named 'model.pth' using `torch.save(model.state_dict(), 'model.pth')` [v31_c004]. The `.pth` file extension is a common convention for PyTorch files, although any extension can technically be used [v31_c004].\n\nCollaborators can then load these saved parameters into their own instance of the model [v31_c005]. To do this, they would first create an instance of the GPT model class and then use `model.load_state_dict(torch.load('model.pth'))` [v31_c004, v31_c005]. This command loads the parameters from the 'model.pth' file into the model's state dictionary [v31_c004]. Loading pre-trained weights significantly reduces the need for extensive training from scratch [v31_c008]. Saving and loading model weights also prevents data loss if a session is interrupted and saves time when resuming work [v31_c005].\n\nBeyond just model parameters, it is also necessary to save the state of the optimizer, especially for adaptive optimizers like Adam or AdamW [v31_c005, v31_c006]. These optimizers maintain historical data, such as past gradients and squared gradients, which are essential for resuming training effectively [v31_c005, v31_c006]. Adaptive optimizers store additional parameters for each model weight and use historical data to adjust learning rates [v31_c006]. Therefore, saving this optimizer state is crucial for continued training [v31_c006].\n\nWe can save both the model's state dictionary and the optimizer's state dictionary into a single file using `torch.save` [v31_c007]. For example, `torch.save({'model': model.state_dict(), 'optimizer': optimizer.state_dict()}, 'model_and_optimizer.pth')` saves both components to 'model_and_optimizer.pth' [v31_c007]. When loading such a checkpoint, it's important to load the model parameters first, followed by the optimizer state [v31_c008]. This is achieved by first loading the checkpoint dictionary and then using `model.load_state_dict(checkpoint['model'])` and `optimizer.load_state_dict(checkpoint['optimizer'])` [v31_c008]. The `optimizer.state_dict()` method returns the current state of the optimizer [v31_c007].",
+  "citations_used": [
+    "v31_c001",
+    "v31_c002",
+    "v31_c003",
+    "v31_c004",
+    "v31_c005",
+    "v31_c006",
+    "v31_c007",
+    "v31_c008"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "Bc-9sf0VihQ",
+    "citation_coverage": 0.7143,
+    "cited_sentences": 20,
+    "total_sentences": 28,
+    "generated_at": "2026-04-18T13:21:18.932655",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

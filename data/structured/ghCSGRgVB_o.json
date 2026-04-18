@@ -1,0 +1,362 @@
+{
+  "video_id": "ghCSGRgVB_o",
+  "definitions": {
+    "token embeddings": {
+      "text": "token embeddings people also call these as vector embeddings or word embeddings calling them Vector embeddings is fine but word embeddings is not entirely accurate uh tokens Can Be words can be subwords or even can be characters and token is a more broader term and that's why I prefer to use the word token embeddings",
+      "source_chunks": [
+        "v10_c001"
+      ]
+    },
+    "token IDs": {
+      "text": "converting these tokens into token IDs so every token is converted into token IDs",
+      "source_chunks": [
+        "v10_c002"
+      ]
+    },
+    "vector embeddings": {
+      "text": "vectors can definitely capture semantic meaning",
+      "source_chunks": [
+        "v10_c010"
+      ]
+    },
+    "embedding layer weight Matrix": {
+      "text": "this is called as the embedding layer weight Matrix",
+      "source_chunks": [
+        "v10_c021"
+      ]
+    },
+    "lookup table": {
+      "text": "it's a simple lookup table that stores embedding of a fixed dictionary and size",
+      "source_chunks": [
+        "v10_c027"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Tokenization",
+      "description": "the input text is broken down into tokens",
+      "source_chunks": [
+        "v10_c001"
+      ]
+    },
+    {
+      "name": "Token IDs to Token Embeddings Conversion",
+      "description": "token IDs are converted into something which is called as token embeddings and these token embeddings then serve as the input to training the large language model",
+      "source_chunks": [
+        "v10_c002"
+      ]
+    },
+    {
+      "name": "Semantic Relationship in Language",
+      "description": "the beauty of language is that some words are related to other words for example cat and kitten cat and kitten they are related right um dog and puppy they're related words but just assigning random numbers or token IDs to each word does not really capture the semantic meaning between these individual words",
+      "source_chunks": [
+        "v10_c004"
+      ]
+    },
+    {
+      "name": "Spatial Relation in Images",
+      "description": "convolutional neural networks don't just use the pixel values and stretch it out as one input vector they actually encode the spatial relation between the pixels",
+      "source_chunks": [
+        "v10_c005"
+      ]
+    },
+    {
+      "name": "One-Hot Encoding Limitations",
+      "description": "one hot encoding also fails to capture the semantic relationship between words",
+      "source_chunks": [
+        "v10_c006"
+      ]
+    },
+    {
+      "name": "Vector Representation of Words",
+      "description": "what if every word was encoded as a vector",
+      "source_chunks": [
+        "v10_c007"
+      ]
+    },
+    {
+      "name": "Feature-Based Vector Dimensions",
+      "description": "what if the dimension is determined by features",
+      "source_chunks": [
+        "v10_c007"
+      ]
+    },
+    {
+      "name": "Word-to-Vector Transformation",
+      "description": "every word is transformed into a 300 dimensional vector",
+      "source_chunks": [
+        "v10_c013"
+      ]
+    },
+    {
+      "name": "Vector Arithmetic for Meaning",
+      "description": "king plus woman minus man should ideally be Queen",
+      "source_chunks": [
+        "v10_c015"
+      ]
+    },
+    {
+      "name": "Vector Similarity",
+      "description": "woman and man king and queen uncle and Aunt are related boy and girl are related nephew and niece are related",
+      "source_chunks": [
+        "v10_c016"
+      ]
+    },
+    {
+      "name": "Magnitude of Vector Difference",
+      "description": "if you take two vectors and if you find the magnitude of the difference between the vectors that's an indication of how how close or how far the words are in their meaning",
+      "source_chunks": [
+        "v10_c018"
+      ]
+    },
+    {
+      "name": "Embedding Layer Initialization",
+      "description": "you initialize the embedding weights with random values",
+      "source_chunks": [
+        "v10_c022"
+      ]
+    },
+    {
+      "name": "Embedding Layer as a Lookup Operation",
+      "description": "the embedding layer is essentially just a lookup operation that retrieves rows from the embedding layer weight Matrix using a token ID",
+      "source_chunks": [
+        "v10_c030"
+      ]
+    },
+    {
+      "name": "Embedding Layer vs. Linear Layer",
+      "description": "the embedding layer is much more computationally efficient because in the NN layer we have many unnecessarily multiplications with zero",
+      "source_chunks": [
+        "v10_c037"
+      ]
+    },
+    {
+      "name": "Positional Embeddings",
+      "description": "the positioning of the sentence also matters a lot",
+      "source_chunks": [
+        "v10_c041"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "tor.nn.embedding",
+      "language": "python",
+      "complete": true,
+      "description": "used to create an embedding layer",
+      "source_chunks": [
+        "v10_c026"
+      ]
+    },
+    {
+      "code": "embedding_layer.weight",
+      "language": "python",
+      "complete": true,
+      "description": "retrieves the weights initialized through the embedding layer",
+      "source_chunks": [
+        "v10_c028"
+      ]
+    },
+    {
+      "code": "tor.nn.linear",
+      "language": "python",
+      "complete": true,
+      "description": "a neural network layer that can perform the same operation as an embedding layer but is less computationally efficient",
+      "source_chunks": [
+        "v10_c037"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Token embeddings are preferred over word embeddings because tokens can be words, subwords, or characters.",
+      "source_chunks": [
+        "v10_c001"
+      ]
+    },
+    {
+      "point": "The workflow of LLMs involves tokenization, converting tokens to token IDs, and then converting token IDs to token embeddings.",
+      "source_chunks": [
+        "v10_c002"
+      ]
+    },
+    {
+      "point": "Computers cannot understand words directly; they need to be represented as numbers.",
+      "source_chunks": [
+        "v10_c003"
+      ]
+    },
+    {
+      "point": "Assigning random numbers or token IDs to words does not capture the semantic meaning between them.",
+      "source_chunks": [
+        "v10_c004"
+      ]
+    },
+    {
+      "point": "Convolutional neural networks exploit the spatial relationship between pixels in an image.",
+      "source_chunks": [
+        "v10_c005"
+      ]
+    },
+    {
+      "point": "Textual words have semantic meaning that needs to be exploited, similar to spatial information in images.",
+      "source_chunks": [
+        "v10_c006"
+      ]
+    },
+    {
+      "point": "One-hot encoding also fails to capture the semantic relationship between words.",
+      "source_chunks": [
+        "v10_c006"
+      ]
+    },
+    {
+      "point": "Representing words as vectors can capture semantic meaning.",
+      "source_chunks": [
+        "v10_c007"
+      ]
+    },
+    {
+      "point": "The dimension of a word vector can be determined by features.",
+      "source_chunks": [
+        "v10_c007"
+      ]
+    },
+    {
+      "point": "Smartly constructed vectors can capture semantic meaning, allowing for grouping of similar words.",
+      "source_chunks": [
+        "v10_c009"
+      ]
+    },
+    {
+      "point": "Token embeddings are created by training a neural network.",
+      "source_chunks": [
+        "v10_c010"
+      ]
+    },
+    {
+      "point": "Creating token embeddings is computationally expensive, especially for large vocabularies.",
+      "source_chunks": [
+        "v10_c011"
+      ]
+    },
+    {
+      "point": "Pre-trained token embeddings, like Word2Vec Google News 300, exist and are trained on massive datasets.",
+      "source_chunks": [
+        "v10_c012"
+      ]
+    },
+    {
+      "point": "The number '300' in Word2Vec Google News 300 refers to the dimensionality of the word vectors.",
+      "source_chunks": [
+        "v10_c013"
+      ]
+    },
+    {
+      "point": "Well-trained vector embeddings capture semantic meaning, allowing for meaningful arithmetic operations (e.g., king + woman - man = queen).",
+      "source_chunks": [
+        "v10_c014"
+      ]
+    },
+    {
+      "point": "The similarity score between word vectors indicates their semantic closeness.",
+      "source_chunks": [
+        "v10_c016"
+      ]
+    },
+    {
+      "point": "The magnitude of the difference between two vectors indicates how close or far the words are in meaning.",
+      "source_chunks": [
+        "v10_c018"
+      ]
+    },
+    {
+      "point": "Token embeddings are created by starting with a vocabulary and then mapping each token ID to an embedding vector.",
+      "source_chunks": [
+        "v10_c019"
+      ]
+    },
+    {
+      "point": "The size of the embedding layer weight matrix is determined by the vocabulary size and the vector dimension.",
+      "source_chunks": [
+        "v10_c020"
+      ]
+    },
+    {
+      "point": "Embedding weights are initialized randomly and then optimized during the LLM training process.",
+      "source_chunks": [
+        "v10_c021"
+      ]
+    },
+    {
+      "point": "Backpropagation is used to optimize the weights of the embedding layer.",
+      "source_chunks": [
+        "v10_c022"
+      ]
+    },
+    {
+      "point": "During LLM training, both the embedding layer and the prediction for the next word are trained.",
+      "source_chunks": [
+        "v10_c023"
+      ]
+    },
+    {
+      "point": "The embedding layer is a lookup table that retrieves vectors from the embedding weight matrix based on token IDs.",
+      "source_chunks": [
+        "v10_c029"
+      ]
+    },
+    {
+      "point": "The embedding layer can accept a single ID or a group of IDs to retrieve corresponding vector embeddings.",
+      "source_chunks": [
+        "v10_c031"
+      ]
+    },
+    {
+      "point": "The embedding layer is a lookup matrix where each row corresponds to the vector embedding of a token ID.",
+      "source_chunks": [
+        "v10_c032"
+      ]
+    },
+    {
+      "point": "The embedding layer is essentially a lookup operation that retrieves the vector for a particular token ID.",
+      "source_chunks": [
+        "v10_c033"
+      ]
+    },
+    {
+      "point": "The embedding layer is the same as a neural network linear layer but is more computationally efficient.",
+      "source_chunks": [
+        "v10_c035"
+      ]
+    },
+    {
+      "point": "The embedding layer is preferred over a linear layer for creating embedding matrices due to its computational efficiency, especially with large vocabulary sizes.",
+      "source_chunks": [
+        "v10_c038"
+      ]
+    },
+    {
+      "point": "Nicely created embeddings can encode meaning between words, with similar words having vectors closer in space.",
+      "source_chunks": [
+        "v10_c039"
+      ]
+    },
+    {
+      "point": "The embedding weight matrix is a lookup operation that retrieves vectors based on token IDs.",
+      "source_chunks": [
+        "v10_c040"
+      ]
+    },
+    {
+      "point": "In the next lecture, positional embeddings will be discussed, which encode the position of words in sentences.",
+      "source_chunks": [
+        "v10_c041"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:23:10.861917",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 42
+}

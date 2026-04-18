@@ -1,0 +1,38 @@
+{
+  "chapter_number": 41,
+  "title": "LLM Fine-tuning Training Loop",
+  "content": "In this chapter, we explore the process of fine-tuning a pre-trained LLM to follow instructions. Building on the pre-trained LLM architecture developed in previous chapters, we will cover:\n\n*   The three stages of LLM fine-tuning.\n*   The training loop and loss function for instruction fine-tuning.\n*   The role of hyperparameters and evaluation during fine-tuning.\n\nWe begin by employing instruction fine-tuning to enhance an LLM's ability to follow instructions [v41_c001]. This process follows three stages: preparing the dataset, fine-tuning the LLM, and evaluating the LLM [v41_c001].\n\nStage one involved preparing the dataset by downloading and formatting it using a specific prompt format, such as the Alpaca format [v41_c001]. We then divided this dataset into multiple batches and created training, testing, and validation data loaders [v41_c001].\n\nStage two is the fine-tuning of the LLM itself [v41_c001]. In the previous lecture, we took a pre-trained LLM architecture and loaded it with pre-trained weights, for example, from the GPT-2 355 million parameter model [v41_c001]. This instruction dataset consists of 1100 instruction input-output pairs [v41_c002]. The goal is that by training the LLM's weights again using this instruction data, it will become much better at responding to instructions [v41_c002]. Previously, when given an instruction to convert an active sentence to passive, the LLM simply regenerated the input and failed to perform the conversion [v41_c002].\n\nVarious components within the LLM architecture possess trainable parameters, including token embeddings, positional embeddings, layer normalization (scale and shift), multi-head attention (query, key, value matrices), feed-forward neural networks, and the final output layer [v41_c003]. We will train this architecture again on the instruction dataset so that the weights are optimized and the LLM can effectively answer instructions [v41_c003].\n\nThe reason for pre-training is that the model starts from a knowledgeable state rather than a random one [v41_c003]. Pre-training allows the model to understand semantic meaning, language structure, and the relationships between words [v41_c003]. This foundational knowledge is crucial before fine-tuning on a specific dataset [v41_c003]. Fine-tuning always follows the pre-training stage [v41_c004].\n\nBefore proceeding with fine-tuning, we need to understand the training loop and the loss function [v41_c004]. The training loop and loss function are identical to those used during pre-training [v41_c004]. The training loop iterates through each batch of the dataset, calculates loss gradients, resets gradients, performs a backward pass to compute gradients with respect to parameters, and updates parameters using an optimizer [v41_c004, v41_c007, v41_c008].\n\nFor next token prediction, the target is the input sequence shifted right by one token with an end-of-text token [v41_c005]. The loss is computed between this true target and the predicted value obtained from the generate function [v41_c005]. The loss function used is the cross-entropy loss [v41_c006]. Cross-entropy loss is essentially the negative logarithm of the probability; since probabilities are involved, we aim for the probability to be as close to one as possible to decrease the loss towards zero [v41_c006].\n\nWe will use a gradient descent-based optimizer, such as AdamW, which combines Adam with weight decay [v41_c008, v41_c009]. AdamW tracks gradients and squared gradients to prevent local minima and accelerate convergence, and it is predominantly used in machine learning [v41_c008]. The update step follows the principle: W_new = W_old - alpha * (partial derivative of loss with respect to W) [v41_c004]. This process is repeated many times, aiming to minimize the loss function [v41_c004].\n\nHyperparameters, such as learning rate and weight decay, can be changed, and doing so might yield better results [v41_c009]. Experimenting with these hyperparameters is encouraged for learning [v41_c009].\n\nEvaluation frequency determines how often results are displayed, while evaluation iterations specify after how many iterations the loss is calculated on the evaluation dataset [v41_c010]. Setting both to the same value means evaluation and display occur after that many batches [v41_c010]. A starting context is provided to evaluate generated responses during training [v41_c010, v41_c011]. This context is typically an example from the validation set to monitor the model's progress on a known task [v41_c011].\n\nTraining LLMs can be time-consuming, especially on basic hardware like a CPU with limited RAM [v41_c012].",
+  "citations_used": [
+    "v41_c001",
+    "v41_c002",
+    "v41_c003",
+    "v41_c004",
+    "v41_c005",
+    "v41_c006",
+    "v41_c007",
+    "v41_c008",
+    "v41_c009",
+    "v41_c010",
+    "v41_c011",
+    "v41_c012"
+  ],
+  "new_terms_defined": [
+    "instruction finetuning",
+    "instruction data set",
+    "instruction data",
+    "cross-entropy loss",
+    "hyperparameters",
+    "evaluation frequency",
+    "evaluation iterations",
+    "start context",
+    "simile"
+  ],
+  "_meta": {
+    "video_id": "r7unILsP0Es",
+    "citation_coverage": 0.8108,
+    "cited_sentences": 30,
+    "total_sentences": 37,
+    "generated_at": "2026-04-18T13:28:05.574567",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

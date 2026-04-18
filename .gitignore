@@ -1,0 +1,28 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Large data files — don't commit raw/clean transcripts or chunks
+data/raw_transcripts/
+data/clean_transcripts/
+data/chunks.jsonl
+data/book_state_snapshots/
+
+# Keep structured extractions and chapters (they're the pipeline output)
+# data/structured/ — keep
+# data/chapters/ — keep
+
+# Logs
+logs/failures.jsonl
+logs/corrections.jsonl
+
+# Output — keep manuscript and HTML, skip large PDF
+output/book.pdf
+output/manuscript_pdf.md
+
+# OS
+.DS_Store
+*.swp

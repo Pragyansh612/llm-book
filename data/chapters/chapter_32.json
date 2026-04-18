@@ -1,0 +1,36 @@
+{
+  "chapter_number": 32,
+  "title": "Loading Pre-trained Weights from OpenAI GPT-2",
+  "content": "In this chapter, we explore loading pre-trained OpenAI GPT-2 weights into our custom GPT architecture. Building on the foundational GPT model and pre-training loop developed in previous chapters, we will cover:\n\n*   Understanding the GPT architecture and its components.\n*   The process of downloading and preparing OpenAI's GPT-2 weights.\n*   Integrating these pre-trained weights into our PyTorch implementation.\n*   Examining the structure of the model's parameters.\n\nWe begin by acknowledging the progress made in the series, including defining loss functions, implementing the LLM pre-training loop, and integrating decoding strategies like temperature scaling and top-k sampling to mitigate overfitting [v32_c001]. While our previous attempts at training generated text that lacked coherence due to small datasets, this lecture aims to significantly improve text generation quality by leveraging OpenAI's publicly released GPT-2 weights [v32_c001, v32_c002]. OpenAI has made these weights available, which is crucial as training such models can cost millions of dollars [v32_c002, v32_c003].\n\nOpenAI originally saved the GPT-2 weights in TensorFlow checkpoint format, necessitating the installation of TensorFlow alongside PyTorch for our implementation [v32_c003]. We also install the `tqdm` library to monitor download progress [v32_c003, v32_c004]. The recommended versions are TensorFlow 2.15 or greater and `tqdm` 4.66 or greater [v32_c004].\n\nDownloading the GPT-2 weights involves obtaining seven files, totaling approximately 500 megabytes [v32_c004]. However, simply downloading these files is insufficient; pre-processing steps are required to extract parameters and format them for integration with our GPT architecture [v32_c004, v32_c005].\n\nThe code provided includes a `GPTDownload3` class with a main function `download_and_load_gpt2` [v32_c005]. This function orchestrates two primary tasks: first, downloading the seven necessary files from a source like Kaggle and saving them locally [v32_c005]. Second, it utilizes a helper function, `load_gpt2_params_from_tf_checkpoint`, to extract parameters from the TensorFlow checkpoint files [v32_c005]. These extracted parameters are then stored in a dictionary named `params` with a specific, predefined format [v32_c005].\n\nThe model configuration, often found in a file like `config.json` or `hparams.json`, specifies key parameters of the GPT-2 model [v32_c007, v32_c008, v32_c009]. These include the vocabulary size, which for GPT-2 is 50257, and the context size, typically 1024 for the smallest model, determining the maximum number of positions for which positional embeddings are needed [v32_c008, v32_c013]. The embedding dimension is consistently 768, meaning each token ID is converted into a 768-dimensional vector [v32_c008, v32_c013]. The number of attention heads (`n_heads`) and the number of Transformer blocks (`n_layer`) are also critical configuration parameters [v32_c008].\n\nThe vocabulary mapping is essential, where each token ID corresponds to a specific token [v32_c008]. OpenAI uses a special convention called `g-dot` to signify the end of one token and the beginning of a new one, akin to a space marker [v32_c007]. The token embeddings themselves form a matrix of size 50257 rows by 768 columns [v32_c013]. Positional embeddings are generated up to the context size (e.g., 1024), and each also has a dimension of 768 to allow for addition with token embeddings [v32_c013].\n\nThe `params` dictionary contains weights for various layers of the Transformer architecture [v32_c010, v32_c011, v32_c012, v32_c014, v32_c015, v32_c016, v32_c017]. This includes weights for the token embeddings, positional embeddings, and multiple Transformer blocks [v32_c010, v32_c013, v32_c014]. Each Transformer block comprises multi-head attention, a feed-forward neural network, and layer normalization [v32_c011, v32_c012, v32_c014, v32_c015, v32_c016, v32_c017]. The multi-head attention mechanism uses queries, keys, and values to process the input sequence [v32_c011, v32_c014, v32_c015]. The feed-forward network consists of an expansion and contraction phase [v32_c012, v32_c016]. Layer normalization, including its trainable scale and shift parameters, is applied to stabilize training [v32_c012, v32_c017].\n\nInterestingly, the concept of weight tying is employed, where the same token embedding weights are reused for constructing the output head layer [v32_c029]. This means the weights used to convert token IDs into embeddings are also used in the final layer that predicts the next token probabilities [v32_c029]. The `params` dictionary is structured to hold these weights, with specific keys corresponding to different parts of the model, such as `transformer.wte` for token embeddings and `transformer.wpe` for positional embeddings [v32_c018, v32_c019, v32_c020]. The weights for the Transformer blocks are nested under `transformer.h`, with each block indexed sequentially [v32_c018, v32_c020]. The final output layer weights are typically found under `lm_head.weight` [v32_c029].",
+  "citations_used": [
+    "v32_c001",
+    "v32_c002",
+    "v32_c003",
+    "v32_c004",
+    "v32_c005",
+    "v32_c007",
+    "v32_c008",
+    "v32_c009",
+    "v32_c010",
+    "v32_c011",
+    "v32_c012",
+    "v32_c013",
+    "v32_c014",
+    "v32_c015",
+    "v32_c016",
+    "v32_c017",
+    "v32_c018",
+    "v32_c019",
+    "v32_c020",
+    "v32_c029"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "yXrGeDNuymY",
+    "citation_coverage": 0.4444,
+    "cited_sentences": 16,
+    "total_sentences": 36,
+    "generated_at": "2026-04-18T13:21:29.466161",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "definitions": {
+    "context vectors": {
+      "text": "Context vectors are a much richer form of representation than embedding vectors because they not only contain semantic meaning of the token but they also contain information about how the token relates to all the other tokens in the sentence",
+      "source_chunks": [
+        "v19_c004"
+      ]
+    },
+    "Transformer block": {
+      "text": "Transformer block is the most important part of the large language model architecture and it's a block which actually consists of many different aspects which are linked together",
+      "source_chunks": [
+        "v19_c004"
+      ]
+    },
+    "token embedding Matrix": {
+      "text": "it creates this Matrix which is called as the token embedding Matrix it has rows which is equal to the model vocabulary size and every row basically corresponds to one token ID and every Row the length of every row is essentially 768",
+      "source_chunks": [
+        "v19_c018"
+      ]
+    },
+    "lookup Matrix": {
+      "text": "that's why this token embedding Matrix is also called as the lookup Matrix you just pass in the token IDs and it gives you the vector embeddings",
+      "source_chunks": [
+        "v19_c019"
+      ]
+    },
+    "out of vocabulary problem": {
+      "text": "if some text does not belong to the vocabulary that's called as the out of vocabulary problem",
+      "source_chunks": [
+        "v19_c011"
+      ]
+    },
+    "context length": {
+      "text": "The context length basically refers to how many maximum words are used to predict the next word",
+      "source_chunks": [
+        "v19_c011"
+      ]
+    },
+    "embedding Dimension": {
+      "text": "Every token in this vocabulary which we have will be projected into a vector space",
+      "source_chunks": [
+        "v19_c011"
+      ]
+    },
+    "number of heads": {
+      "text": "these are the number of attention heads",
+      "source_chunks": [
+        "v19_c012"
+      ]
+    },
+    "number of layers": {
+      "text": "number of layers is the number of Transformer blocks",
+      "source_chunks": [
+        "v19_c012"
+      ]
+    },
+    "drop rate": {
+      "text": "drop rate is basically the dropout rate",
+      "source_chunks": [
+        "v19_c013"
+      ]
+    },
+    "Q KV bias": {
+      "text": "query key value bias is or Q KV bias is the bias term when we initialize the query key and the value matrix",
+      "source_chunks": [
+        "v19_c013"
+      ]
+    },
+    "vocabulary size": {
+      "text": "vocabulary size this means that uh every we start with a vocabulary so um the gpt2 uses a bite pair encoder right so it's a subword tokenizer so the vocabulary is how many subwords are basically there",
+      "source_chunks": [
+        "v19_c010"
+      ]
+    },
+    "logits": {
+      "text": "the output which we have which are called as logits",
+      "source_chunks": [
+        "v19_c026"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM Architecture Stages",
+      "description": "Building an LLM from scratch in three stages: Stage 1 (foundations), Stage 2 (pre-training), and Stage 3 (fine-tuning). Stage 1 includes data preparation, sampling, tokenization, embeddings, and attention mechanism.",
+      "source_chunks": [
+        "v19_c001"
+      ]
+    },
+    {
+      "name": "Attention Mechanism Importance",
+      "description": "The attention mechanism is the fundamental building block for understanding LLMs and is at the heart of Transformers. Understanding it is crucial for the rest of the learning process.",
+      "source_chunks": [
+        "v19_c001",
+        "v19_c002",
+        "v19_c006",
+        "v19_c007"
+      ]
+    },
+    {
+      "name": "Transformer Block Components",
+      "description": "The Transformer block is a key component of the LLM architecture and contains masked multi-head attention, layer normalization, dropout layers, shortcut connections, and a feed-forward neural network with a JLo activation.",
+      "source_chunks": [
+        "v19_c004",
+        "v19_c005",
+        "v19_c006"
+      ]
+    },
+    {
+      "name": "GPT-2 Configuration",
+      "description": "The GPT-2 small model uses 124 million parameters, 12 Transformer blocks, and a D-model (vector embedding size) of 768. Other GPT-2 models have more parameters and layers.",
+      "source_chunks": [
+        "v19_c008",
+        "v19_c009",
+        "v19_c013"
+      ]
+    },
+    {
+      "name": "Tokenization and Embeddings Workflow",
+      "description": "Input text is tokenized, then token IDs are generated. These token IDs are converted into vector embeddings, which are then processed by the Transformer block. The output is decoded to produce the next word.",
+      "source_chunks": [
+        "v19_c003",
+        "v19_c007",
+        "v19_c008",
+        "v19_c017",
+        "v19_c018"
+      ]
+    },
+    {
+      "name": "Dummy GPT Model",
+      "description": "A placeholder or skeleton architecture for the GPT model is created to visualize how different components fit together before implementing them in detail.",
+      "source_chunks": [
+        "v19_c014",
+        "v19_c015",
+        "v19_c016"
+      ]
+    },
+    {
+      "name": "Forward Pass",
+      "description": "The forward method of the GPT model takes an input and aims to produce the next word as output.",
+      "source_chunks": [
+        "v19_c015",
+        "v19_c016",
+        "v19_c017"
+      ]
+    },
+    {
+      "name": "Token Embedding Matrix",
+      "description": "The number of rows of this Matrix are equal to the vocabulary size and the number of columns of this token embedding Matrix is the embedding Dimension because every token or every token ID has a 768 dimensional Vector associated with it.",
+      "source_chunks": [
+        "v19_c021"
+      ]
+    },
+    {
+      "name": "Positional Embedding",
+      "description": "A positional embedding is added to each token embedding to account for the position of the token in the sequence. The number of rows in the positional embedding Matrix is equal to the context size, and the number of columns is equal to the embedding size.",
+      "source_chunks": [
+        "v19_c022",
+        "v19_c023"
+      ]
+    },
+    {
+      "name": "Dropout Embedding",
+      "description": "This takes the embedding vectors for all tokens and randomly turns off some weight values, which helps with generalization performance and prevents overfitting.",
+      "source_chunks": [
+        "v19_c024",
+        "v19_c025"
+      ]
+    },
+    {
+      "name": "Transformer Block",
+      "description": "This block implements multi-head attention, a Dropout layer, shortcut connections, LayerNorm, and a feed-forward neural network with JLo activation, followed by another Dropout layer.",
+      "source_chunks": [
+        "v19_c025",
+        "v19_c033"
+      ]
+    },
+    {
+      "name": "Output Head",
+      "description": "The final neural network that takes the output from the Transformer blocks and produces logits. The output dimensions are the number of tokens and the vocabulary size.",
+      "source_chunks": [
+        "v19_c030",
+        "v19_c031"
+      ]
+    },
+    {
+      "name": "Prediction Tasks",
+      "description": "For an input sequence of length N, there are N prediction tasks. Each task involves predicting the next word based on a progressively longer prefix of the input sequence.",
+      "source_chunks": [
+        "v19_c027",
+        "v19_c031"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "nn.embedding",
+      "language": "python",
+      "complete": true,
+      "description": "PyTorch module used to create a token embedding layer, which generates a matrix where each row corresponds to a token ID and contains its vector embedding.",
+      "source_chunks": [
+        "v19_c018"
+      ]
+    },
+    {
+      "code": "torch.arange(sequence length)",
+      "language": "python",
+      "complete": true,
+      "description": "This generates a tensor of positions from 0 up to (but not including) the sequence length, which is used to look up positional embeddings.",
+      "source_chunks": [
+        "v19_c024"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Understanding attention is one of the most difficult aspects of understanding large language models.",
+      "source_chunks": [
+        "v19_c002"
+      ]
+    },
+    {
+      "point": "Large language models are deep neural networks.",
+      "source_chunks": [
+        "v19_c002"
+      ]
+    },
+    {
+      "point": "The attention mechanism is at the heart of Transformers.",
+      "source_chunks": [
+        "v19_c002"
+      ]
+    },
+    {
+      "point": "The Transformer block is the most important part of the large language model architecture.",
+      "source_chunks": [
+        "v19_c004"
+      ]
+    },
+    {
+      "point": "Masked multi-head attention converts input embedding vectors into context vectors.",
+      "source_chunks": [
+        "v19_c004",
+        "v19_c005"
+      ]
+    },
+    {
+      "point": "The Transformer block contains layer normalization, multi-head attention, dropout layers, shortcut connections, and a feed-forward neural network.",
+      "source_chunks": [
+        "v19_c005"
+      ]
+    },
+    {
+      "point": "The output of the Transformer block has the same form and dimensions as the inputs.",
+      "source_chunks": [
+        "v19_c005"
+      ]
+    },
+    {
+      "point": "Removing the masked multi-head attention block would cause LLMs to lose power, reverting to RNNs and LSTMs.",
+      "source_chunks": [
+        "v19_c007"
+      ]
+    },
+    {
+      "point": "GPT-2 uses a byte pair tokenizer, which is a subword tokenizer.",
+      "source_chunks": [
+        "v19_c007",
+        "v19_c010"
+      ]
+    },
+    {
+      "point": "For GPT-2, the token embeddings have a vector size of 768 dimensions.",
+      "source_chunks": [
+        "v19_c008",
+        "v19_c018"
+      ]
+    },
+    {
+      "point": "The lectures will use the GPT-2 architecture, specifically the small model with 124 million parameters.",
+      "source_chunks": [
+        "v19_c009",
+        "v19_c013",
+        "v19_c014"
+      ]
+    },
+    {
+      "point": "GPT-2 is used because it's smaller and its weights are publicly available, unlike GPT-3 and GPT-4.",
+      "source_chunks": [
+        "v19_c009"
+      ]
+    },
+    {
+      "point": "The vocabulary size for GPT-2 is 50257.",
+      "source_chunks": [
+        "v19_c010"
+      ]
+    },
+    {
+      "point": "The context length used in GPT-2 is 1024.",
+      "source_chunks": [
+        "v19_c011"
+      ]
+    },
+    {
+      "point": "The embedding dimension for GPT-2 is 768.",
+      "source_chunks": [
+        "v19_c011",
+        "v19_c012"
+      ]
+    },
+    {
+      "point": "GPT-2 uses 12 attention heads.",
+      "source_chunks": [
+        "v19_c012"
+      ]
+    },
+    {
+      "point": "GPT-2 uses 12 Transformer blocks (layers).",
+      "source_chunks": [
+        "v19_c012",
+        "v19_c013"
+      ]
+    },
+    {
+      "point": "The lectures will build a GPT placeholder architecture (dummy GPT model) to visualize the overall structure.",
+      "source_chunks": [
+        "v19_c014",
+        "v19_c015"
+      ]
+    },
+    {
+      "point": "The forward method takes input and aims to output the next word.",
+      "source_chunks": [
+        "v19_c015",
+        "v19_c016"
+      ]
+    },
+    {
+      "point": "Layer normalization is a crucial part of the Transformer block and appears both inside and outside it.",
+      "source_chunks": [
+        "v19_c016"
+      ]
+    },
+    {
+      "point": "Token IDs are converted into token embeddings using a token embedding layer (nn.embedding).",
+      "source_chunks": [
+        "v19_c018"
+      ]
+    },
+    {
+      "point": "The token embedding matrix is initialized randomly and trained during backpropagation.",
+      "source_chunks": [
+        "v19_c019"
+      ]
+    },
+    {
+      "point": "The input shape to the forward method is batch size and sequence length.",
+      "source_chunks": [
+        "v19_c020"
+      ]
+    },
+    {
+      "point": "The token embedding matrix has dimensions (vocabulary size, embedding dimension).",
+      "source_chunks": [
+        "v19_c021"
+      ]
+    },
+    {
+      "point": "The positional embedding matrix has dimensions (context size, embedding dimension).",
+      "source_chunks": [
+        "v19_c023"
+      ]
+    },
+    {
+      "point": "Token embeddings and positional embeddings are added together to form the input embeddings.",
+      "source_chunks": [
+        "v19_c024"
+      ]
+    },
+    {
+      "point": "Dropout embedding is applied to embedding vectors to improve generalization and prevent overfitting.",
+      "source_chunks": [
+        "v19_c024",
+        "v19_c025"
+      ]
+    },
+    {
+      "point": "The GPT model consists of multiple Transformer blocks stacked sequentially, followed by a final normalization layer.",
+      "source_chunks": [
+        "v19_c025",
+        "v19_c026"
+      ]
+    },
+    {
+      "point": "The final output of the model is a logits matrix with dimensions (number of tokens, vocabulary size).",
+      "source_chunks": [
+        "v19_c026",
+        "v19_c029",
+        "v19_c030",
+        "v19_c031"
+      ]
+    },
+    {
+      "point": "Each element in the logits matrix represents the probability of the next token in the vocabulary.",
+      "source_chunks": [
+        "v19_c027",
+        "v19_c031",
+        "v19_c032"
+      ]
+    },
+    {
+      "point": "The Transformer block is composed of multi-head attention, LayerNorm, feed-forward networks, and shortcut connections.",
+      "source_chunks": [
+        "v19_c033"
+      ]
+    },
+    {
+      "point": "The lectures will cover Layer Normalization, Feed Forward Neural Networks, Shortcut Connections, the Transformer block, and the complete GPT model implementation sequentially.",
+      "source_chunks": [
+        "v19_c032"
+      ]
+    }
+  ],
+  "video_id": "4i23dYoXp-A",
+  "extracted_at": "2026-04-18T13:00:40.806400",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 34
+}

@@ -1,0 +1,43 @@
+{
+  "chapter_number": 8,
+  "title": "The GPT Tokenizer: Byte Pair Encoding",
+  "content": "In this chapter, we explore Byte Pair Encoding (BPE) as a sophisticated tokenization scheme crucial for modern LLMs. Building on our understanding of tokenization from previous chapters, we will cover:\n\n*   The limitations of word-based and character-based tokenization.\n*   The principles of subword-based tokenization.\n*   How Byte Pair Encoding (BPE) works as a subword tokenization algorithm.\n*   The application of BPE in LLMs like GPT-2 and GPT-3.\n*   Practical implementation of BPE tokenization using the `tiktoken` library.\n\nByte Pair Encoding (BPE) is a vital subword tokenization algorithm that powers modern LLMs such as GPT-2 and GPT-3 [v08_c001, v08_c002]. While often not deeply explained, understanding BPE is essential for comprehending how these models process text [v08_c001]. Tokenization algorithms can be broadly categorized into three types: word-based, subword-based, and character-based [v08_c002].\n\nIn word-based tokenization, each word in a sentence is treated as a single token [v08_c003]. For instance, the sentence \"my hobby is playing cricket\" would be tokenized into \"my\", \"hobby\", \"is\", \"playing\", and \"cricket\" [v08_c003]. A significant drawback of this approach is the problem of out-of-vocabulary (OOV) words \u2013 words not present in the model's vocabulary [v08_c003, v08_c004]. When an LLM encounters an OOV word during inference, it struggles to process it, often leading to errors [v08_c004]. Furthermore, word-based tokenization fails to capture the semantic similarity between related words, such as \"boy\" and \"boys\", treating them as entirely separate tokens [v08_c004].\n\nCharacter-based tokenization, on the other hand, considers individual characters as tokens [v08_c005]. For the sentence \"my hobby is playing cricket\", the tokens would be 'm', 'y', ' ', 'h', 'o', 'b', 'b', 'y', etc. [v08_c005]. This method effectively solves the OOV problem because any word can be represented as a sequence of characters, and it results in a very small vocabulary size, as the number of characters in a language is finite [v08_c006]. However, character-based tokenization leads to a loss of word meaning and generates extremely long token sequences, which can be computationally inefficient [v08_c007].\n\nSubword-based tokenization offers a hybrid approach that addresses the limitations of both word-based and character-based methods [v08_c008]. This strategy aims to capture root word meanings while efficiently handling rare words [v08_c008, v08_c009]. The core principles of subword-based tokenization are: 1. Frequently used words should ideally remain as single tokens. 2. Rare words should be split into smaller, meaningful subword units [v08_c009]. This approach ensures that common words are represented efficiently, and less common words are broken down into components that the model can understand [v08_c016].\n\nByte Pair Encoding (BPE) is a prominent subword tokenization algorithm that originated as a data compression technique in 1994 [v08_c011, v08_c012]. The BPE algorithm works by iteratively scanning the data and replacing the most frequent pair of consecutive bytes (or characters/subwords) with a new, unused byte (or symbol) [v08_c012, v08_c013, v08_c014]. This process continues until a desired vocabulary size is reached or no more frequent pairs can be found [v08_c015]. In the context of LLMs, BPE merges frequent character sequences to form subword tokens, effectively capturing common word stems and affixes, such as recognizing \"old\" and \"est\" within \"oldest\" [v08_c019, v08_c020, v08_c021, v08_c022, v08_c023, v08_c024, v08_c025]. This ensures that common words are represented as single tokens, while rare or unknown words are broken down into known subword units, thus solving the OOV problem [v08_c016, v08_c034].\n\nThe BPE tokenizer used in GPT-2, for example, has a vocabulary size of 50,257 tokens [v08_c031]. This vocabulary includes a special \"end of text\" token, which is assigned the highest token ID, 50,256 [v08_c031, v08_c033].\n\nWe can utilize the `tiktoken` library, developed by OpenAI, to work with BPE tokenizers [v08_c029]. To instantiate the BPE tokenizer for GPT-2, we use `tokenizer = ticktoken.get_encoding(\"gpt2\")` [v08_c029]. This tokenizer can then be used to convert text into a sequence of token IDs via the `encode` method: `token_ids = tokenizer.encode(text)` [v08_c030]. Conversely, token IDs can be decoded back into human-readable text using the `decode` method: `decoded_text = tokenizer.decode(token_ids)` [v08_c030, v08_c033]. The \"end of text\" token is a special token used to delineate entire documents or signify the conclusion of a text segment [v08_c030, v08_c031, v08_c033].",
+  "citations_used": [
+    "v08_c001",
+    "v08_c002",
+    "v08_c003",
+    "v08_c004",
+    "v08_c005",
+    "v08_c006",
+    "v08_c007",
+    "v08_c008",
+    "v08_c009",
+    "v08_c011",
+    "v08_c012",
+    "v08_c013",
+    "v08_c014",
+    "v08_c015",
+    "v08_c016",
+    "v08_c019",
+    "v08_c020",
+    "v08_c021",
+    "v08_c022",
+    "v08_c023",
+    "v08_c024",
+    "v08_c025",
+    "v08_c029",
+    "v08_c030",
+    "v08_c031",
+    "v08_c033",
+    "v08_c034"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "fKd8s29e-l4",
+    "citation_coverage": 0.4865,
+    "cited_sentences": 18,
+    "total_sentences": 37,
+    "generated_at": "2026-04-18T13:14:59.892862",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

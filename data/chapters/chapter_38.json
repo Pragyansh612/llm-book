@@ -1,0 +1,34 @@
+{
+  "chapter_number": 38,
+  "title": "Data Batching for Instruction Fine-tuning",
+  "content": "In this chapter, we explore the process of organizing data into training batches for instruction fine-tuning. Building on the concepts of pre-training and fine-tuning from previous chapters, we will cover:\n\n*   Recapping instruction fine-tuning and data formatting.\n*   Understanding the process of batching data.\n*   Tokenizing data and handling sequence lengths.\n*   Constructing target token IDs for training.\n*   Implementing data batching in code.\n\nInstruction fine-tuning is a crucial process that involves providing a large language model (LLM) with a dataset consisting of instruction and desired response pairs [v38_c001]. This process aims to improve the LLM's ability to follow specific instructions, which pre-trained LLMs often struggle with [v38_c001]. The dataset used contains instruction and output pairs, where some pairs include an input, while others have the instruction and the response directly [v38_c001]. For example, an instruction might be to translate a sentence into French, with the sentence provided as input, or to convert a sentence to active voice, with the sentence embedded within the instruction itself [v38_c001].\n\nBefore feeding the data to the LLM for fine-tuning, it must be converted into a specific format known as the Alpaca prompt style [v38_c002]. This style involves constructing a prompt that includes the instruction, input (if provided), and the desired response [v38_c002, v38_c003]. The data is then partitioned into training, testing, and validation sets, typically with 85% for training, 10% for testing, and 5% for validation [v38_c003, v38_c004].\n\nThe next step, and the focus of this chapter, is batching the dataset [v38_c004]. Batching involves converting multiple data samples into a single batch, where each sample is represented numerically [v38_c005, v38_c006]. The primary goal of batching is to ensure that all samples within a batch have a consistent number of columns, meaning they have the same length in their numerical representation [v38_c008].\n\nThe first stage in converting data into a numerical representation is tokenization [v38_c007]. A tokenizer, such as the Byte Pair Encoder used by OpenAI, takes a sentence and converts it into a sequence of token IDs [v38_c007, v38_c008]. To ensure all sequences in a batch have the same length, padding tokens are added to shorter sequences [v38_c011]. These padding tokens extend the sequence up to the length of the longest sequence in the batch [v38_c008, v38_c009]. For models like GPT-2, the vocabulary size is 50257, and the token ID 50256 represents the end-of-text token, which signifies the end of a text sample [v38_c009, v38_c010]. The end-of-text token is crucial as it conveys that one text sample has ended and a new one is about to begin [v38_c010].\n\nFor the fine-tuning process, we need to construct target token IDs [v38_c011]. These are created by shifting the input token IDs to the right by one position, effectively dropping the first token and appending a padding token [v38_c011]. This rightward shift is performed because the model is engaged in a next token prediction task [v38_c012, v38_c013]. This approach is similar to the pre-training process, where the model also learns to predict the next token, enabling it to learn how to use instructions and inputs to generate responses [v38_c014].\n\nTo optimize the loss calculation, padding tokens in the target IDs are often replaced with a special value, typically -100 [v38_c015]. This is because -100 is the default 'ignore index' for PyTorch's cross-entropy loss function [v38_c031]. By using this ignore index, the padding tokens are excluded from the loss calculation, making the training process more efficient [v38_c015, v38_c016]. This masking of target token IDs corresponding to the instructions ensures that the model focuses on learning to predict the response tokens [v38_c033]. The construction of target token IDs involves shifting the input to the right by one, omitting the first entry, and then adding a padding token [v38_c011]. This process is fundamental to the next prediction task [v38_c012].",
+  "citations_used": [
+    "v38_c001",
+    "v38_c002",
+    "v38_c003",
+    "v38_c004",
+    "v38_c005",
+    "v38_c006",
+    "v38_c007",
+    "v38_c008",
+    "v38_c009",
+    "v38_c010",
+    "v38_c011",
+    "v38_c012",
+    "v38_c013",
+    "v38_c014",
+    "v38_c015",
+    "v38_c016",
+    "v38_c031",
+    "v38_c033"
+  ],
+  "new_terms_defined": [],
+  "_meta": {
+    "video_id": "bkUkcyL_Xxc",
+    "citation_coverage": 0.5625,
+    "cited_sentences": 18,
+    "total_sentences": 32,
+    "generated_at": "2026-04-18T13:22:29.851468",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

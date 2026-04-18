@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "required": ["video_id", "definitions", "concepts", "code_snippets", "key_points"],
+  "properties": {
+    "video_id": {"type": "string"},
+    "definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["text", "source_chunks"],
+        "properties": {
+          "text": {"type": "string"},
+          "source_chunks": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "source_chunks"],
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "source_chunks": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "code_snippets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "language", "complete", "source_chunks"],
+        "properties": {
+          "code": {"type": "string"},
+          "language": {"type": "string"},
+          "complete": {"type": "boolean"},
+          "description": {"type": "string"},
+          "source_chunks": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "key_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["point", "source_chunks"],
+        "properties": {
+          "point": {"type": "string"},
+          "source_chunks": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

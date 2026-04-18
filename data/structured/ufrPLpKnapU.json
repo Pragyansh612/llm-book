@@ -1,0 +1,278 @@
+{
+  "video_id": "ufrPLpKnapU",
+  "definitions": {
+    "token embedding": {
+      "text": "basically the token IDs which we obtained are converted into vectors uh so that the semantic meaning between the different words is retained",
+      "source_chunks": [
+        "v11_c002"
+      ]
+    },
+    "token embeddings": {
+      "text": "every token is converted into a vector in a higher dimensional space",
+      "source_chunks": [
+        "v11_c003"
+      ]
+    },
+    "positional embedding": {
+      "text": "positional embedding is added to the tokens embedding to convey its exact location",
+      "source_chunks": [
+        "v11_c006"
+      ]
+    },
+    "absolute positional embedding": {
+      "text": "for each position in the input sequence a unique embedding is added to the tokens embedding to convey its exact location",
+      "source_chunks": [
+        "v11_c006"
+      ]
+    },
+    "relative positional embedding": {
+      "text": "the emphasis is on the relative position or the distance between the tokens",
+      "source_chunks": [
+        "v11_c010"
+      ]
+    },
+    "input embeddings": {
+      "text": "token embeddings plus positional embeddings is input embeddings",
+      "source_chunks": [
+        "v11_c032"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Tokenization",
+      "description": "The process of converting input text into tokens. This can be word-based, subword-based, or byte-pair encoding.",
+      "source_chunks": [
+        "v11_c001",
+        "v11_c002"
+      ]
+    },
+    {
+      "name": "Vocabulary and Token IDs",
+      "description": "Maintaining a vocabulary of tokens, sorting them, and assigning a unique ID to each token.",
+      "source_chunks": [
+        "v11_c002"
+      ]
+    },
+    {
+      "name": "Token Embedding Layer",
+      "description": "A layer that converts token IDs into dense vector representations, preserving semantic meaning.",
+      "source_chunks": [
+        "v11_c004",
+        "v11_c016"
+      ]
+    },
+    {
+      "name": "Positional Encoding/Embedding",
+      "description": "Injecting information about the position of tokens in a sequence into their embeddings.",
+      "source_chunks": [
+        "v11_c003",
+        "v11_c005",
+        "v11_c014"
+      ]
+    },
+    {
+      "name": "Absolute Positional Embedding",
+      "description": "Assigns a unique embedding to each position in the input sequence, which is added to the token's embedding.",
+      "source_chunks": [
+        "v11_c006",
+        "v11_c007",
+        "v11_c008",
+        "v11_c009"
+      ]
+    },
+    {
+      "name": "Relative Positional Embedding",
+      "description": "Focuses on the relative distance or position between tokens rather than their absolute position.",
+      "source_chunks": [
+        "v11_c009",
+        "v11_c010",
+        "v11_c011"
+      ]
+    },
+    {
+      "name": "Input Embeddings",
+      "description": "The final embeddings fed into the LLM, created by adding token embeddings and positional embeddings.",
+      "source_chunks": [
+        "v11_c008",
+        "v11_c009",
+        "v11_c023",
+        "v11_c029",
+        "v11_c030",
+        "v11_c031",
+        "v11_c032"
+      ]
+    },
+    {
+      "name": "Data Loader",
+      "description": "A utility for managing the input data, batching it, and preparing it for processing by the model.",
+      "source_chunks": [
+        "v11_c017",
+        "v11_c019",
+        "v11_c020"
+      ]
+    },
+    {
+      "name": "Broadcasting Operation",
+      "description": "A mechanism in Python (specifically NumPy/PyTorch) where matrices of different shapes can be added by duplicating values to match dimensions.",
+      "source_chunks": [
+        "v11_c029",
+        "v11_c030",
+        "v11_c031"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "torch.nn.embedding",
+      "language": "python",
+      "complete": true,
+      "description": "Creates an embedding layer, which acts as a lookup table for converting IDs into dense vectors.",
+      "source_chunks": [
+        "v11_c016",
+        "v11_c017",
+        "v11_c025",
+        "v11_c027",
+        "v11_c028",
+        "v11_c032",
+        "v11_c033"
+      ]
+    },
+    {
+      "code": "torch.arange(max_length)",
+      "language": "python",
+      "complete": true,
+      "description": "Creates a tensor of sequential numbers from 0 up to (but not including) max_length, used to represent positions.",
+      "source_chunks": [
+        "v11_c028"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Token embedding converts token IDs into vectors to retain semantic meaning between words.",
+      "source_chunks": [
+        "v11_c002"
+      ]
+    },
+    {
+      "point": "Without positional encoding, the same token (e.g., 'cat') would have the same vector representation regardless of its position in the sentence.",
+      "source_chunks": [
+        "v11_c003",
+        "v11_c004"
+      ]
+    },
+    {
+      "point": "Positional embeddings are added to token embeddings to incorporate information about the token's position.",
+      "source_chunks": [
+        "v11_c005",
+        "v11_c007",
+        "v11_c008",
+        "v11_c031"
+      ]
+    },
+    {
+      "point": "Absolute positional embeddings assign a unique embedding for each position.",
+      "source_chunks": [
+        "v11_c006"
+      ]
+    },
+    {
+      "point": "Relative positional embeddings focus on the distance between tokens rather than their exact position.",
+      "source_chunks": [
+        "v11_c010"
+      ]
+    },
+    {
+      "point": "Relative positional embeddings can generalize better to sequences of varying lengths.",
+      "source_chunks": [
+        "v11_c010"
+      ]
+    },
+    {
+      "point": "Both absolute and relative positional embeddings help LLMs understand the order and relationship between tokens, leading to more accurate predictions.",
+      "source_chunks": [
+        "v11_c011"
+      ]
+    },
+    {
+      "point": "Absolute positional encoding is generally preferred for sequence generation tasks and was used in the original Transformer paper and GPT models.",
+      "source_chunks": [
+        "v11_c012"
+      ]
+    },
+    {
+      "point": "Relative positional encoding is useful for tasks like language modeling or analyzing very long sequences where relationships between distant words are important.",
+      "source_chunks": [
+        "v11_c011",
+        "v11_c012"
+      ]
+    },
+    {
+      "point": "The values of positional embedding vectors are optimized during the LLM training process, similar to token embeddings.",
+      "source_chunks": [
+        "v11_c013",
+        "v11_c032",
+        "v11_c033"
+      ]
+    },
+    {
+      "point": "The original Transformer paper proposed using sinusoidal and cosine formulas for positional encoding.",
+      "source_chunks": [
+        "v11_c013"
+      ]
+    },
+    {
+      "point": "GPT models, unlike the original Transformer paper's approach, optimize positional embedding vector values during training rather than using a fixed formula.",
+      "source_chunks": [
+        "v11_c013"
+      ]
+    },
+    {
+      "point": "Positional embedding vectors must have the same dimension as token embedding vectors to be added together.",
+      "source_chunks": [
+        "v11_c009",
+        "v11_c025"
+      ]
+    },
+    {
+      "point": "The context length determines the number of positions that need to be encoded.",
+      "source_chunks": [
+        "v11_c024",
+        "v11_c027",
+        "v11_c030",
+        "v11_c031"
+      ]
+    },
+    {
+      "point": "When adding token embeddings (e.g., 8x4x256) and positional embeddings (e.g., 4x256), Python uses broadcasting to duplicate positional embeddings across batches.",
+      "source_chunks": [
+        "v11_c029",
+        "v11_c030",
+        "v11_c031"
+      ]
+    },
+    {
+      "point": "The final input embeddings for an LLM are the result of adding token embeddings and positional embeddings.",
+      "source_chunks": [
+        "v11_c031",
+        "v11_c032"
+      ]
+    },
+    {
+      "point": "Token embeddings exploit semantic meaning, while positional embeddings exploit the fact that different positions have meaning.",
+      "source_chunks": [
+        "v11_c032"
+      ]
+    },
+    {
+      "point": "Understanding the dimensions (e.g., batch size, context length, embedding dimension) is crucial for grasping positional embeddings.",
+      "source_chunks": [
+        "v11_c033"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:23:19.752278",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 34
+}

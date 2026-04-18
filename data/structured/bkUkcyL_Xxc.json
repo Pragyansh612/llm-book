@@ -1,0 +1,623 @@
+{
+  "definitions": {
+    "instruction fine-tuning": {
+      "text": "the process of instruction fine-tuning we need to provide the LLM with a data set and the data set consists of a list of instruction and the desired responses which we want",
+      "source_chunks": [
+        "v38_c001"
+      ]
+    },
+    "alpaka prompt style": {
+      "text": "a specific way this needs to be converted into a prompt before we feed it to the large language model for fine-tuning",
+      "source_chunks": [
+        "v38_c002"
+      ]
+    },
+    "token IDs": {
+      "text": "it takes a sentence and converts it into a bunch of token IDs",
+      "source_chunks": [
+        "v38_c007"
+      ]
+    },
+    "end of text token": {
+      "text": "it conveys that one particular text sample has ended and it's the start of a new text sample",
+      "source_chunks": [
+        "v38_c010"
+      ]
+    },
+    "padding tokens": {
+      "text": "tokens that are added to the end of data samples so that in a batch all of the samples have the same length that is the same number of token IDs",
+      "source_chunks": [
+        "v38_c011"
+      ]
+    },
+    "target token IDs": {
+      "text": "constructed by Shifting the input to the right by one, forgetting the first entry and taking the remaining entries, then adding a padding token.",
+      "source_chunks": [
+        "v38_c011"
+      ]
+    },
+    "next prediction task": {
+      "text": "the target pair is shifted to the right by one because we are still doing the next prediction task",
+      "source_chunks": [
+        "v38_c012"
+      ]
+    },
+    "next token prediction task": {
+      "text": "the way we are going about this is through this next word prediction task or next token prediction task",
+      "source_chunks": [
+        "v38_c013"
+      ]
+    },
+    "ignore index": {
+      "text": "the default setting of the cross-entropy function in PyTorch is cross-entropy ignore index equal to minus 100",
+      "source_chunks": [
+        "v38_c031"
+      ]
+    },
+    "mask asking the target token IDs": {
+      "text": "masking out the target token IDs that correspond to the instructions",
+      "source_chunks": [
+        "v38_c033"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Instruction vs. Input",
+      "description": "Some instruction output pairs have no input, where the sentence is given in the instruction itself. Other pairs have both an instruction and an input.",
+      "source_chunks": [
+        "v38_c001",
+        "v38_c002"
+      ]
+    },
+    {
+      "name": "Data Formatting for Fine-tuning",
+      "description": "Data needs to be formatted into a specific style, like the Alpaca prompt style, before being fed to the LLM for fine-tuning. This involves constructing a prompt with instruction, input, and response.",
+      "source_chunks": [
+        "v38_c002",
+        "v38_c003",
+        "v38_c004",
+        "v38_c006"
+      ]
+    },
+    {
+      "name": "Data Splitting",
+      "description": "The dataset is partitioned into training, testing, and validation sets. Typically, 85% is used for training, 10% for testing, and 5% for validation.",
+      "source_chunks": [
+        "v38_c003",
+        "v38_c004"
+      ]
+    },
+    {
+      "name": "Batching Data",
+      "description": "Converting multiple data samples into a batch where each sample is represented numerically. The goal is to have a consistent number of columns (numerical representations) for each sample within a batch.",
+      "source_chunks": [
+        "v38_c005",
+        "v38_c006",
+        "v38_c008"
+      ]
+    },
+    {
+      "name": "Tokenization",
+      "description": "The first step in converting data to a numerical representation is to tokenize it using a tokenizer, such as the Byte Pair Encoder used by OpenAI. This converts a sentence into a sequence of token IDs.",
+      "source_chunks": [
+        "v38_c007",
+        "v38_c008"
+      ]
+    },
+    {
+      "name": "Padding Token Sequences",
+      "description": "To ensure all numerical representations in a batch have the same length, sequences of token IDs are padded with special tokens (like the end-of-text token) up to the length of the longest sequence in the batch.",
+      "source_chunks": [
+        "v38_c008",
+        "v38_c009",
+        "v38_c010"
+      ]
+    },
+    {
+      "name": "Vocabulary Size and End of Text Token ID",
+      "description": "For models like GPT-2, the vocabulary size is 50257. The token ID 50256 corresponds to the end-of-text token, signifying the end of a text sample.",
+      "source_chunks": [
+        "v38_c009",
+        "v38_c010"
+      ]
+    },
+    {
+      "name": "Target Token ID Construction",
+      "description": "The target token IDs are constructed by shifting the input token IDs to the right by one position and appending a padding token. This is done to align the input and target lengths and to facilitate the next token prediction task.",
+      "source_chunks": [
+        "v38_c011",
+        "v38_c012",
+        "v38_c013",
+        "v38_c014",
+        "v38_c016"
+      ]
+    },
+    {
+      "name": "Instruction Fine-tuning vs. Pre-training",
+      "description": "Instruction fine-tuning is similar to the pre-training process because in both, the target is shifted by one. This works because the LLM learns to predict the next token, and in doing so, it learns to take the instruction and input to predict the response.",
+      "source_chunks": [
+        "v38_c014"
+      ]
+    },
+    {
+      "name": "Role of -100 in Loss Calculation",
+      "description": "The value -100 is used to replace padding tokens in the target IDs (except for the first one which signifies the end of text). This is because -100 is the default 'ignore index' for PyTorch's cross-entropy loss, ensuring that these padding tokens are not included in the loss calculation, making training more efficient.",
+      "source_chunks": [
+        "v38_c015",
+        "v38_c016"
+      ]
+    },
+    {
+      "name": "Data Batching Steps",
+      "description": "Data batching is performed in five steps: 1. Format data using a prompt template. 2. Convert prompt template into token IDs. 3. Append padding tokens to ensure all samples in a batch have the same length. 4. Create target token IDs by shifting the input to the right by one. 5. Replace padding tokens (except the first) in target IDs with -100.",
+      "source_chunks": [
+        "v38_c016"
+      ]
+    },
+    {
+      "name": "Instruction Data Set Class",
+      "description": "This class takes dataset entries, converts them into an Alpaca-style format using a 'format_input' function, and then tokenizes the formatted data, returning a list of token IDs for each entry.",
+      "source_chunks": [
+        "v38_c017",
+        "v38_c018",
+        "v38_c019"
+      ]
+    },
+    {
+      "name": "Custom Collate Function",
+      "description": "This function takes a batch of inputs, finds the longest sequence, and pads all other sequences with a specified padding token ID (e.g., 50256) to match the length of the longest sequence. It then converts the list of inputs into a tensor.",
+      "source_chunks": [
+        "v38_c019",
+        "v38_c020"
+      ]
+    },
+    {
+      "name": "Padding",
+      "description": "Adding a specific token ID (50256) to shorter sequences in a batch so that all sequences have the same length as the longest sequence.",
+      "source_chunks": [
+        "v38_c021",
+        "v38_c022",
+        "v38_c025"
+      ]
+    },
+    {
+      "name": "Target Token IDs Creation",
+      "description": "Shifting the input token IDs to the right by one and adding an additional padding token at the end to create the target sequences for training.",
+      "source_chunks": [
+        "v38_c023",
+        "v38_c024",
+        "v38_c025"
+      ]
+    },
+    {
+      "name": "Replacing Padding Tokens with Placeholders",
+      "description": "Replacing padding tokens in the target sequences with a placeholder value (-100) to exclude them from loss calculation, except for the first padding token which signifies the end of text.",
+      "source_chunks": [
+        "v38_c026",
+        "v38_c027",
+        "v38_c028"
+      ]
+    },
+    {
+      "name": "Cross-Entropy Loss with Ignore Index",
+      "description": "The cross-entropy loss function in PyTorch, by default, ignores entries in the target tensor that have the value -100, preventing them from affecting the loss calculation.",
+      "source_chunks": [
+        "v38_c029",
+        "v38_c030"
+      ]
+    },
+    {
+      "name": "Cross-Entropy Loss and Padding Tokens",
+      "description": "The cross-entropy loss function in PyTorch, by default, ignores targets labeled with -100. This feature is utilized to ignore additional end-of-text padding tokens used to equalize sequence lengths within a batch. However, the first 50256 token IDs are retained in all targets to help the LLM learn to generate end-of-text tokens, signaling response completion.",
+      "source_chunks": [
+        "v38_c031"
+      ]
+    },
+    {
+      "name": "Batching Process for Instruction Fine-Tuning",
+      "description": "The batching process for instruction fine-tuning involves several detailed steps: converting data to the Alpaca prompt template, tokenizing the formatted data into token IDs, appending padding tokens to equalize sequence lengths within each batch, creating target token IDs by shifting input token IDs to the right by one, and replacing padding tokens with -100, except for the first token ID which signifies the end of text.",
+      "source_chunks": [
+        "v38_c032"
+      ]
+    },
+    {
+      "name": "Masking Target Token IDs",
+      "description": "Masking target token IDs involves replacing token IDs corresponding to instructions with -100. This ensures that the LLM's cross-entropy loss is calculated only for the generated response target IDs, training the model to focus on generating accurate responses and potentially reducing overfitting by preventing memorization of instructions.",
+      "source_chunks": [
+        "v38_c033",
+        "v38_c034"
+      ]
+    },
+    {
+      "name": "Research on Masking Instructions",
+      "description": "There is ongoing research and division among researchers regarding the universal benefit of masking instructions during instruction fine-tuning. Some studies, like 'Instruction Tuning with Loss Over Instructions,' suggest that not masking instructions can benefit LLM performance. The optimal approach is still a subject of open research.",
+      "source_chunks": [
+        "v38_c034"
+      ]
+    },
+    {
+      "name": "Importance of Foundational Learning",
+      "description": "A nuts-and-bolts approach to learning Large Language Models, focusing on understanding the basics and foundations, is considered the strongest way to build machine learning engineers, rather than just focusing on applications without this fundamental understanding.",
+      "source_chunks": [
+        "v38_c036"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "def format_input(entry):\n    # ... (function implementation details not fully shown)\n    return prompt",
+      "language": "python",
+      "complete": false,
+      "description": "A function to convert instruction, input, and output pairs into the Alpaca prompt format.",
+      "source_chunks": [
+        "v38_c003",
+        "v38_c004"
+      ]
+    },
+    {
+      "code": "0 1 2 3 4",
+      "language": "python",
+      "complete": true,
+      "description": "Example of input token IDs.",
+      "source_chunks": [
+        "v38_c011"
+      ]
+    },
+    {
+      "code": "1 2 3 4 50256",
+      "language": "python",
+      "complete": true,
+      "description": "Example of target token IDs, shifted right by one and padded.",
+      "source_chunks": [
+        "v38_c011"
+      ]
+    },
+    {
+      "code": "56 50256 50256 50256",
+      "language": "python",
+      "complete": true,
+      "description": "Example of input with padding tokens.",
+      "source_chunks": [
+        "v38_c011"
+      ]
+    },
+    {
+      "code": "50256 50256 50256 50256",
+      "language": "python",
+      "complete": true,
+      "description": "Example of target for input with padding tokens, shifted and padded.",
+      "source_chunks": [
+        "v38_c011"
+      ]
+    },
+    {
+      "code": "0 1 2 3 4",
+      "language": "python",
+      "complete": true,
+      "description": "Input sequence example.",
+      "source_chunks": [
+        "v38_c012"
+      ]
+    },
+    {
+      "code": "1 2 3 4",
+      "language": "python",
+      "complete": true,
+      "description": "Target sequence example for input '0 1 2 3 4'.",
+      "source_chunks": [
+        "v38_c012"
+      ]
+    },
+    {
+      "code": "50256",
+      "language": "python",
+      "complete": true,
+      "description": "Padding token ID.",
+      "source_chunks": [
+        "v38_c011",
+        "v38_c014",
+        "v38_c015",
+        "v38_c016",
+        "v38_c019",
+        "v38_c020"
+      ]
+    },
+    {
+      "code": "-100",
+      "language": "python",
+      "complete": true,
+      "description": "Placeholder value for padding tokens in target IDs, used to ignore them in loss calculation.",
+      "source_chunks": [
+        "v38_c014",
+        "v38_c015",
+        "v38_c016"
+      ]
+    },
+    {
+      "code": "return input_tensor",
+      "language": "python",
+      "complete": true,
+      "description": "The input tensor is returned by the custom_collate function.",
+      "source_chunks": [
+        "v38_c021"
+      ]
+    },
+    {
+      "code": "return input_tensor, target_tensor",
+      "language": "python",
+      "complete": true,
+      "description": "Both the input tensor and the target tensor are returned by the custom_collate function.",
+      "source_chunks": [
+        "v38_c028"
+      ]
+    },
+    {
+      "code": "cross_entropy_ignore_index = -100",
+      "language": "python",
+      "complete": true,
+      "description": "Illustrates the default ignore index value for cross-entropy loss in PyTorch.",
+      "source_chunks": [
+        "v38_c031"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "Pre-trained LLMs excel at text completion but struggle with following specific instructions.",
+      "source_chunks": [
+        "v38_c001"
+      ]
+    },
+    {
+      "point": "Instruction fine-tuning requires a dataset of instruction-response pairs.",
+      "source_chunks": [
+        "v38_c001"
+      ]
+    },
+    {
+      "point": "The dataset used contains 1100 instruction and output pairs.",
+      "source_chunks": [
+        "v38_c001",
+        "v38_c003",
+        "v38_c004"
+      ]
+    },
+    {
+      "point": "The data was downloaded and formatted into the Alpaca prompt style in the previous lecture.",
+      "source_chunks": [
+        "v38_c002",
+        "v38_c003"
+      ]
+    },
+    {
+      "point": "The dataset was partitioned into 85% training, 10% testing, and 5% validation sets.",
+      "source_chunks": [
+        "v38_c003",
+        "v38_c004"
+      ]
+    },
+    {
+      "point": "The current lecture focuses on batching the dataset, which is more complex.",
+      "source_chunks": [
+        "v38_c004",
+        "v38_c005"
+      ]
+    },
+    {
+      "point": "Batching involves converting different prompts (which can have varying lengths) into a consistent numerical representation.",
+      "source_chunks": [
+        "v38_c006",
+        "v38_c008"
+      ]
+    },
+    {
+      "point": "The process involves tokenizing the data using a tokenizer like the Byte Pair Encoder.",
+      "source_chunks": [
+        "v38_c007"
+      ]
+    },
+    {
+      "point": "After tokenization, sequences of token IDs need to be padded to ensure they all have the same length within a batch.",
+      "source_chunks": [
+        "v38_c008",
+        "v38_c009"
+      ]
+    },
+    {
+      "point": "Padding is done by adding the end-of-text token (ID 50256 for GPT-2) to shorter sequences to match the length of the longest sequence in the batch.",
+      "source_chunks": [
+        "v38_c009",
+        "v38_c010"
+      ]
+    },
+    {
+      "point": "Each batch is processed sequentially, and padding is applied based on the longest sequence within that specific batch.",
+      "source_chunks": [
+        "v38_c010"
+      ]
+    },
+    {
+      "point": "Data samples in a batch are padded to have the same length, equal to the maximum length in that batch.",
+      "source_chunks": [
+        "v38_c011",
+        "v38_c016"
+      ]
+    },
+    {
+      "point": "Target token IDs are created by shifting the input token IDs to the right by one and adding a padding token.",
+      "source_chunks": [
+        "v38_c011",
+        "v38_c013",
+        "v38_c014",
+        "v38_c016"
+      ]
+    },
+    {
+      "point": "The target is shifted to the right by one because the model is trained on a next token prediction task.",
+      "source_chunks": [
+        "v38_c012",
+        "v38_c013"
+      ]
+    },
+    {
+      "point": "In instruction fine-tuning, the input contains both the instruction and the desired output, and the target is this full sequence shifted by one.",
+      "source_chunks": [
+        "v38_c013"
+      ]
+    },
+    {
+      "point": "The end-of-text token ID is 50256.",
+      "source_chunks": [
+        "v38_c019"
+      ]
+    },
+    {
+      "point": "The first padding token in the target IDs signifies the end of text and is not replaced with -100.",
+      "source_chunks": [
+        "v38_c015",
+        "v38_c016"
+      ]
+    },
+    {
+      "point": "Replacing subsequent padding tokens with -100 excludes them from the training loss calculation.",
+      "source_chunks": [
+        "v38_c015",
+        "v38_c016"
+      ]
+    },
+    {
+      "point": "The training data is split into 85% for training, 10% for testing, and 5% for validation.",
+      "source_chunks": [
+        "v38_c017"
+      ]
+    },
+    {
+      "point": "A custom collate function is used to pad sequences within a batch to the length of the longest sequence.",
+      "source_chunks": [
+        "v38_c019",
+        "v38_c020"
+      ]
+    },
+    {
+      "point": "An extra padding token (50256) is added to all inputs, including the first one, to simplify the creation of target token IDs later.",
+      "source_chunks": [
+        "v38_c021"
+      ]
+    },
+    {
+      "point": "Padding ensures all sequences in a batch have the same length, equal to the length of the longest input sequence.",
+      "source_chunks": [
+        "v38_c022",
+        "v38_c024"
+      ]
+    },
+    {
+      "point": "Target token IDs are created by shifting the input token IDs to the right by one and appending a padding token at the end.",
+      "source_chunks": [
+        "v38_c023",
+        "v38_c024",
+        "v38_c025"
+      ]
+    },
+    {
+      "point": "The process of shifting inputs to create targets is non-intuitive but necessary for next-word prediction tasks.",
+      "source_chunks": [
+        "v38_c024"
+      ]
+    },
+    {
+      "point": "Padding tokens in the target tensor are replaced with -100 (ignore index), except for the first one, to prevent them from influencing the loss calculation.",
+      "source_chunks": [
+        "v38_c026",
+        "v38_c027",
+        "v38_c028"
+      ]
+    },
+    {
+      "point": "Retaining one end-of-text token (50256) in the target allows the LLM to learn when to signal the completion of a generated response.",
+      "source_chunks": [
+        "v38_c026"
+      ]
+    },
+    {
+      "point": "The default setting for PyTorch's cross-entropy loss function is to ignore the index -100.",
+      "source_chunks": [
+        "v38_c030"
+      ]
+    },
+    {
+      "point": "Replacing target values with -100 effectively makes the corresponding training example have no impact on the calculated loss.",
+      "source_chunks": [
+        "v38_c030"
+      ]
+    },
+    {
+      "point": "PyTorch's cross-entropy loss defaults to ignoring targets with a value of -100.",
+      "source_chunks": [
+        "v38_c031"
+      ]
+    },
+    {
+      "point": "The ignore index feature is used to disregard padding tokens in batching.",
+      "source_chunks": [
+        "v38_c031"
+      ]
+    },
+    {
+      "point": "The first 50256 token IDs are retained in targets to help the LLM learn to generate end-of-text tokens.",
+      "source_chunks": [
+        "v38_c031",
+        "v38_c032"
+      ]
+    },
+    {
+      "point": "The batching process for instruction fine-tuning is detailed and crucial for learning.",
+      "source_chunks": [
+        "v38_c032"
+      ]
+    },
+    {
+      "point": "Masking target token IDs corresponding to instructions can help the LLM focus on generating responses and reduce overfitting.",
+      "source_chunks": [
+        "v38_c033",
+        "v38_c034"
+      ]
+    },
+    {
+      "point": "Research is divided on whether masking instructions is universally beneficial; some studies show not masking improves performance.",
+      "source_chunks": [
+        "v38_c034"
+      ]
+    },
+    {
+      "point": "Masking target token IDs is achieved by replacing them with -100.",
+      "source_chunks": [
+        "v38_c034",
+        "v38_c035"
+      ]
+    },
+    {
+      "point": "The implementation in this series will not apply masking, leaving it as an optional exercise.",
+      "source_chunks": [
+        "v38_c035"
+      ]
+    },
+    {
+      "point": "The lecture series will cover creating data loaders, loading pre-trained LLMs, instruction fine-tuning, inspecting loss and accuracy, generating responses, and evaluation.",
+      "source_chunks": [
+        "v38_c035"
+      ]
+    },
+    {
+      "point": "Building LLMs with a nuts-and-bolts approach, focusing on foundations, is emphasized for developing strong machine learning engineers.",
+      "source_chunks": [
+        "v38_c036"
+      ]
+    }
+  ],
+  "video_id": "bkUkcyL_Xxc",
+  "extracted_at": "2026-04-18T13:07:41.660390",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 36
+}

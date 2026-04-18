@@ -1,0 +1,291 @@
+{
+  "video_id": "xbaYCf2FHSY",
+  "definitions": {
+    "zero shot learning": {
+      "text": "zero shot is basically the ability to generalize to completely unseen tasks without any prior specific examples",
+      "source_chunks": [
+        "v05_c007"
+      ]
+    },
+    "few shot learning": {
+      "text": "few shot is basically learning from a minimum number of examples which the user provides as input",
+      "source_chunks": [
+        "v05_c007"
+      ]
+    },
+    "token": {
+      "text": "a token is a unit of a text which the model reads",
+      "source_chunks": [
+        "v05_c015"
+      ]
+    },
+    "pre-trained models": {
+      "text": "the pre-trained models are also called as the base models or foundational models which can be used later for fine-tuning",
+      "source_chunks": [
+        "v05_c016"
+      ]
+    },
+    "fine-tuning": {
+      "text": "training on a much narrower and specific data to improve the performance usually needed in production level tasks",
+      "source_chunks": [
+        "v05_c016",
+        "v05_c032"
+      ]
+    },
+    "emergent Behavior": {
+      "text": "the ability of a model to perform tasks that the model wasn't explicitly trained to perform",
+      "source_chunks": [
+        "v05_c029",
+        "v05_c032"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Generative Pre-training",
+      "description": "unsupervised learning basically what they basically says that natural language processing as such up till this point had been mostly supervised learning so they were saying that label data for learning is scarse which means it is not easily available making it challenging for train models to perform adequately we demonstrate that large or we demonstrate that large gains on these tasks can be realized by generative pre-training of a language model on a diverse Corpus of unlabeled text",
+      "source_chunks": [
+        "v05_c002",
+        "v05_c003"
+      ]
+    },
+    {
+      "name": "Self-Attention Mechanism",
+      "description": "the major breakthrough of this paper is introducing the self attention mechanism where you capture the long range dependencies in a sentence allowing allowing you to do a much better job at predicting the next word in a sentence",
+      "source_chunks": [
+        "v05_c002"
+      ]
+    },
+    {
+      "name": "Encoder-Decoder Architecture",
+      "description": "the original Transformer architecture looked something like this it had an encoder and it had a decoder but GPT architecture which is generative pre-rain Transformer which came after this paper did not have an encoder the GPT architecture which was developed only has a decoder",
+      "source_chunks": [
+        "v05_c002"
+      ]
+    },
+    {
+      "name": "Unsupervised Learning",
+      "description": "the main idea of this concept is unsupervised learning basically what they basically says that natural language processing as such up till this point had been mostly supervised learning so they were saying that label data for learning is scarse which means it is not easily available making it challenging for train models to perform adequately we demonstrate that large or we demonstrate that large gains on these tasks can be realized by generative pre-training of a language model on a diverse Corpus of unlabeled text",
+      "source_chunks": [
+        "v05_c002",
+        "v05_c003"
+      ]
+    },
+    {
+      "name": "Zero Shot vs. Few Shot Learning",
+      "description": "zero shot is basically the ability to generalize to completely unseen tasks without any prior specific examples and few shot is basically learning from a minimum number of examples which the user provides as input",
+      "source_chunks": [
+        "v05_c007"
+      ]
+    },
+    {
+      "name": "One Shot Learning",
+      "description": "the model Sees In addition to the task description the model also sees a single example of the task",
+      "source_chunks": [
+        "v05_c008"
+      ]
+    },
+    {
+      "name": "Tokenization",
+      "description": "more complex procedures for converting sentences into tokens that's called tokenization",
+      "source_chunks": [
+        "v05_c014"
+      ]
+    },
+    {
+      "name": "Open Source vs. Closed Source LLMs",
+      "description": "there is one distinction which I want to point out and that's between open source and closed Source language models",
+      "source_chunks": [
+        "v05_c017"
+      ]
+    },
+    {
+      "name": "GPT Architecture",
+      "description": "the GPT architecture essentially consists of only a decoder block",
+      "source_chunks": [
+        "v05_c018"
+      ]
+    },
+    {
+      "name": "Autoregression",
+      "description": "GPT models are simply trained on next word prediction tasks which means that let's say you have the lion RS in the and you want to predict the next word then you predict that it is going to be jungle this is all what GPT models are trained for",
+      "source_chunks": [
+        "v05_c019"
+      ]
+    },
+    {
+      "name": "Self-Supervised Learning",
+      "description": "it is an example of self-supervised learning because let's say you have a sentence right what is done is that in the sentence itself we are divided we are dividing it into training and we are dividing it into testing",
+      "source_chunks": [
+        "v05_c021"
+      ]
+    },
+    {
+      "name": "Emergent Behavior",
+      "description": "the ability of a model to perform tasks that the model wasn't explicitly trained to perform",
+      "source_chunks": [
+        "v05_c029"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "the first input which you give to GPT is second law of Robotics colon this is the input based on this input it has to predict the next word that's the output and then it predicts a in the next round the input will be second law of Thermodynamics colon U so see the output of the previous label is now the input here and then again it has to predict the next word so then it must be robot and then the input is second law of robotics colon a robot that's the input and the output it has to predict the next World and then it predicts must then the next input will be second law of Robotics colon robot must basically you see what we are doing here at every stage of this training process the sentence is broken up into input and output the input consists of let's say three words or four words but the output is always one word",
+      "language": "python",
+      "complete": false,
+      "description": "Illustrates the autoregressive nature of GPT training where the output of one step becomes the input for the next.",
+      "source_chunks": [
+        "v05_c020"
+      ]
+    },
+    {
+      "code": "let's say this is a wrong spelling and the correct spelling is goat this is a wrong spelling the current correct spelling isue so we give GPT or the LLM these two examples and then we tell it that based on these two examples now translate this into a correct word and then it translates it correctly as F",
+      "language": "python",
+      "complete": false,
+      "description": "Example of few-shot learning where the model is given examples to learn a task.",
+      "source_chunks": [
+        "v05_c012"
+      ]
+    },
+    {
+      "code": "let's say here we want to unscramble the words or make the words into correct spelling let's say that's the task to do this task we can we we can give some example so let's say this is a wrong spelling and the correct spelling is goat this is a wrong spelling the current correct spelling isue so we give GPT or the LLM these two examples and then we tell it that based on these two examples now translate this into a correct word and then it translates it correctly as F",
+      "language": "python",
+      "complete": false,
+      "description": "Example illustrating few-shot learning for word unscrambling.",
+      "source_chunks": [
+        "v05_c012"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The evolution of GPT models traces back to the 2017 'Attention Is All You Need' paper, which introduced the Transformer architecture.",
+      "source_chunks": [
+        "v05_c001",
+        "v05_c002",
+        "v05_c007"
+      ]
+    },
+    {
+      "point": "GPT (Generative Pre-trained Transformer) architecture differs from the original Transformer by using only the decoder block, omitting the encoder.",
+      "source_chunks": [
+        "v05_c002",
+        "v05_c007",
+        "v05_c018",
+        "v05_c024",
+        "v05_c026"
+      ]
+    },
+    {
+      "point": "Generative pre-training is a method that uses unsupervised learning on a large corpus of unlabeled text to improve language understanding.",
+      "source_chunks": [
+        "v05_c002",
+        "v05_c003",
+        "v05_c004"
+      ]
+    },
+    {
+      "point": "GPT models are trained on the task of next word prediction.",
+      "source_chunks": [
+        "v05_c019",
+        "v05_c020",
+        "v05_c021",
+        "v05_c026",
+        "v05_c027",
+        "v05_c031"
+      ]
+    },
+    {
+      "point": "GPT models are autoregressive, meaning the output from one step is used as the input for the next step.",
+      "source_chunks": [
+        "v05_c022",
+        "v05_c023",
+        "v05_c026",
+        "v05_c032"
+      ]
+    },
+    {
+      "point": "The pre-training of GPT models is an unsupervised learning exercise because the sentence itself is used to create labels (the next word).",
+      "source_chunks": [
+        "v05_c020",
+        "v05_c021",
+        "v05_c022",
+        "v05_c023",
+        "v05_c032"
+      ]
+    },
+    {
+      "point": "GPT-3, with 175 billion parameters, was a significant advancement, demonstrating strong performance in few-shot settings.",
+      "source_chunks": [
+        "v05_c006",
+        "v05_c009",
+        "v05_c015",
+        "v05_c024",
+        "v05_c030",
+        "v05_c031"
+      ]
+    },
+    {
+      "point": "The pre-training cost for GPT-3 was approximately $4.6 million.",
+      "source_chunks": [
+        "v05_c015",
+        "v05_c016",
+        "v05_c031",
+        "v05_c032"
+      ]
+    },
+    {
+      "point": "Fine-tuning is a subsequent step after pre-training, where a model is further trained on a specific, labeled dataset for a particular task or domain.",
+      "source_chunks": [
+        "v05_c016",
+        "v05_c032"
+      ]
+    },
+    {
+      "point": "The performance gap between open-source and closed-source LLMs is closing, with models like Llama 3.1 showing comparable performance to GPT-4.",
+      "source_chunks": [
+        "v05_c017",
+        "v05_c018",
+        "v05_c032"
+      ]
+    },
+    {
+      "point": "Emergent behavior is the ability of a model to perform tasks it was not explicitly trained for, such as translation or MCQ generation, which is a surprising and active area of research.",
+      "source_chunks": [
+        "v05_c027",
+        "v05_c028",
+        "v05_c029",
+        "v05_c032",
+        "v05_c033"
+      ]
+    },
+    {
+      "point": "GPT-4 is considered both a zero-shot and a few-shot learner, performing well with or without examples, but often more accurately with examples.",
+      "source_chunks": [
+        "v05_c010",
+        "v05_c011",
+        "v05_c030",
+        "v05_c031"
+      ]
+    },
+    {
+      "point": "GPT-3 utilized a massive dataset, including 410 billion tokens from Common Crawl, 19 billion from WebText2, and data from books and Wikipedia, totaling around 300 billion tokens.",
+      "source_chunks": [
+        "v05_c013",
+        "v05_c014",
+        "v05_c015",
+        "v05_c031"
+      ]
+    },
+    {
+      "point": "The GPT architecture is simpler than the original Transformer, consisting solely of decoder blocks, with GPT-3 featuring 96 Transformer layers.",
+      "source_chunks": [
+        "v05_c024",
+        "v05_c026"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:21:54.985375",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 33
+}

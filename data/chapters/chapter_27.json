@@ -1,0 +1,45 @@
+{
+  "chapter_number": 27,
+  "title": "Evaluating LLM Performance on Real Datasets",
+  "content": "In this chapter, we explore evaluating LLM performance on real datasets. Building on the concepts of LLM architecture and loss calculation from previous chapters, we will cover:\n\n*   Data preparation for a real-world dataset\n*   Splitting data into training and validation sets\n*   Constructing input-output pairs for auto-regressive models\n*   Processing data using a data loader\n*   Calculating training and validation losses\n\nWe are currently in stage two of building an LLM, which focuses on training or pre-training a large language model [v27_c001]. In this stage, we learn how to train a large language model [v27_c001]. Previously, we covered data preparation, the attention mechanism, and LLM architecture [v27_c001]. We also examined how to calculate the cross-entropy loss for an LLM [v27_c001, v27_c002].\n\nThis lecture will be a hands-on session where we collect data from a storybook, make predictions using a pre-built LLM, and measure the model's loss against the actual data [v27_c001]. In the prior lecture, we used simple examples with two inputs: \"every effort moves\" and \"I really like\" [v27_c001, v27_c002]. We predicted outputs and calculated the loss between these outputs and the target values [v27_c002]. Today, we will calculate training and validation losses on an entire dataset and split the dataset into training and validation sets [v27_c002].\n\nAfter this lecture, you will be able to take any storybook or dataset, perform a forward pass with your LLM, get the outputs, and calculate the loss based on the true values [v27_c002]. The code provided will enable this for any dataset you choose [v27_c002]. We have not yet started the training procedure itself, but in the next lecture, we will explore the LLM training function and delve into backpropagation [v27_c003].\n\nThe dataset we will use is \"The Verdict,\" a book by Edith Wharton published in 1906 [v27_c003]. This book is publicly available and relatively short, making it suitable for a fast demonstration [v27_c003]. The dataset contains approximately 20,000 characters [v27_c003].\n\nFirst, we will convert this dataset into tokens using a subword-based tokenization scheme called Byte Pair Encoding (BPE) [v27_c003, v27_c004]. In BPE, even individual characters or pairs of letters, like \"T\" or \"TH\", can be tokens [v27_c003, v27_c004]. Using BPE, the 20,000 characters in the dataset become approximately 5,000 tokens [v27_c004]. We will use the `tiktoken` library, which is the same encoder used by OpenAI [v27_c004]. You can use any publicly available book as your dataset [v27_c004].\n\nThe next step is to divide the dataset into training and validation sets, a standard practice in machine learning [v27_c004]. The training loss alone is not sufficient; we need to evaluate how the LLM performs on unseen text [v27_c004]. We will use a simple split, reserving the first 90% of the data for training and the remaining 10% for validation [v27_c004, v27_c005].\n\nConstructing input-output pairs for LLMs differs from other machine learning tasks because LLMs are auto-regressive models [v27_c005]. We do not rely on pre-labeled data; instead, input-output pairs are derived directly from the text itself [v27_c005].\n\nTo create these pairs, we will use a data loader to chunk the training and validation data [v27_c005]. The data loader will process the input into batches [v27_c028]. For instance, a batch might contain two inputs (X1, X2), each with 256 tokens, and their corresponding outputs (Y1, Y2) [v27_c028]. The context size we will use is defined as the context size for the data loader [v27_c021]. We can also set a stride, which determines how many steps to leave before creating the next input [v27_c025]. Additionally, the `drop_last` parameter can be set to True to discard the last batch if it's smaller than the full batch size [v27_c027]. The `shuffle` parameter shuffles the dataset order when batches are created [v27_c027].\n\nWithin the GPT architecture, the Transformer block is the core component [v27_c012]. This block utilizes multi-head attention to transform input embedding vectors into context vectors [v27_c012]. Context vectors are more informative than input embeddings because they capture not only the semantic meaning of a token but also how it relates to other tokens in the sequence, including the attention paid to those other tokens [v27_c013].\n\nAfter the GPT architecture produces the logits tensor, it needs to be converted into a probability tensor [v27_c015]. This conversion ensures that the probabilities for each token sum to one, allowing us to identify the model's prediction based on the highest probability [v27_c015]. The output logits are not normalized by default [v27_c015].\n\nWe use the cross-entropy loss to quantify the difference between the LLM's predicted probabilities and the actual target values [v27_c016]. This involves taking the logarithm of the probabilities corresponding to the target token indices, summing these log values, and then calculating the negative of the mean [v27_c017]. The objective during training is to minimize this loss [v27_c018].\n\nWhen processing inputs in batches, the logits tensors from each input are flattened and merged [v27_c018, v27_c019]. Softmax is then applied to convert these logits into probabilities [v27_c019]. The target tokens for all inputs within the batch are also stacked together [v27_c019]. Finally, the cross-entropy loss is computed for each input in the batch, and these individual losses are summed to obtain the total batch loss [v27_c020].\n\nThe output logits from the GPT architecture are not normalized [v27_c015]. To convert these logits into probabilities, we apply the softmax function [v27_c019]. The cross-entropy loss calculation involves taking the logarithm of the probabilities associated with the target token indices [v27_c017]. We then sum these log values and take the negative of their mean, a process also known as the negative log likelihood [v27_c017]. The goal is to minimize this negative log likelihood [v27_c018].\n\nWhen calculating the loss for a batch, the logits tensor is flattened and merged [v27_c018, v27_c019]. Softmax is applied to convert the logits into probabilities [v27_c019]. The target tokens for the entire batch are stacked [v27_c019]. The cross-entropy loss is then calculated for each input in the batch, and these losses are summed to get the total batch loss [v27_c020]. The output logits are referred to as the output logits [v27_c032, v27_c033].",
+  "citations_used": [
+    "v27_c001",
+    "v27_c002",
+    "v27_c003",
+    "v27_c004",
+    "v27_c005",
+    "v27_c012",
+    "v27_c013",
+    "v27_c015",
+    "v27_c016",
+    "v27_c017",
+    "v27_c018",
+    "v27_c019",
+    "v27_c020",
+    "v27_c021",
+    "v27_c025",
+    "v27_c027",
+    "v27_c028",
+    "v27_c032",
+    "v27_c033"
+  ],
+  "new_terms_defined": [
+    "bite pair encoding",
+    "context vectors",
+    "logits tensor",
+    "negative log likelihood",
+    "stride",
+    "context size",
+    "drop last",
+    "shuffle",
+    "logits"
+  ],
+  "_meta": {
+    "video_id": "zuj_NJNouAA",
+    "citation_coverage": 0.8364,
+    "cited_sentences": 46,
+    "total_sentences": 55,
+    "generated_at": "2026-04-18T13:20:42.683561",
+    "model_used": "gemini-2.5-flash-lite"
+  }
+}

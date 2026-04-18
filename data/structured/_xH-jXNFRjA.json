@@ -1,0 +1,207 @@
+{
+  "definitions": {
+    "token embeddings": {
+      "text": "the projections of token IDs into higher dimensional Vector spaces",
+      "source_chunks": [
+        "v43_c004"
+      ]
+    },
+    "input embeddings": {
+      "text": "when you add token embeddings to positional embeddings it results into something which is called as input embeddings",
+      "source_chunks": [
+        "v43_c004"
+      ]
+    },
+    "attention": {
+      "text": "how much importance to should you give to other tokens",
+      "source_chunks": [
+        "v43_c005"
+      ]
+    },
+    "context vectors": {
+      "text": "at the end of the attention when the attention mechanism is implemented the input vectors are converted into context vectors",
+      "source_chunks": [
+        "v43_c005"
+      ]
+    },
+    "loged sensor": {
+      "text": "the loged sensor is then used to predict the next token given a given an input sequence",
+      "source_chunks": [
+        "v43_c008"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "LLM Building Stages",
+      "description": "The process of building a large language model is divided into three stages: Stage 1 involves data preparation and sampling, understanding the attention mechanism, and the LLM architecture. Stage 2 is pre-training, including implementing the loss function, backward pass, and training parameters. Stage 3 is fine-tuning for specific tasks.",
+      "source_chunks": [
+        "v43_c002"
+      ]
+    },
+    {
+      "name": "Data Pre-processing Pipeline for LLM",
+      "description": "The pipeline converts input text into tokens, then token IDs, then into higher dimensional vector space (token embeddings) to capture semantic meaning. Positional embeddings are added to token embeddings to account for token position, resulting in input embeddings.",
+      "source_chunks": [
+        "v43_c003",
+        "v43_c004",
+        "v43_c005"
+      ]
+    },
+    {
+      "name": "Attention Mechanism",
+      "description": "The attention mechanism is crucial for LLMs as it allows the model to understand the relationship between tokens in a sequence, not just their semantic meaning. It converts input embedding vectors into context vectors, which are richer as they include information about how a token relates to all other tokens in the sentence.",
+      "source_chunks": [
+        "v43_c005",
+        "v43_c006"
+      ]
+    },
+    {
+      "name": "Multi-Head Attention",
+      "description": "Multiple attention heads are used to capture various and long-range dependencies within a large paragraph. The context vector matrices from multiple attention heads are combined to form the final context vector matrix.",
+      "source_chunks": [
+        "v43_c006"
+      ]
+    },
+    {
+      "name": "Transformer Block",
+      "description": "The core component of the LLM architecture where the attention mechanism is implemented. It includes a normalization layer, multi-head attention, dropout, shortcut connections, and a feedforward neural network.",
+      "source_chunks": [
+        "v43_c007",
+        "v43_c008"
+      ]
+    },
+    {
+      "name": "LLM Training Loop",
+      "description": "The training loop involves calculating the loss on a batch, performing a backward pass to compute gradients with respect to all trainable weights (in token embeddings, positional embeddings, layer normalization, attention matrices, feedforward networks, etc.), and then updating the weights using an optimizer like gradient descent, Adam, or Adam with weight decay.",
+      "source_chunks": [
+        "v43_c009",
+        "v43_c010"
+      ]
+    },
+    {
+      "name": "LLM Fine-tuning",
+      "description": "After pre-training, LLMs can be fine-tuned for specific tasks. This includes classification fine-tuning (e.g., spam detection) and instruction fine-tuning, where the LLM is trained to follow instructions.",
+      "source_chunks": [
+        "v43_c003",
+        "v43_c011"
+      ]
+    },
+    {
+      "name": "LLM Evaluation",
+      "description": "Three types of evaluation are discussed: using benchmarks like MMLU (Measuring Massive Multitask Language Understanding), human evaluation, and using a powerful LLM to evaluate another LLM.",
+      "source_chunks": [
+        "v43_c012"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "w_{i+1} = w_i - \\alpha * \\frac{\\partial loss}{\\partial w}",
+      "language": "python",
+      "complete": true,
+      "description": "A formula representing vanilla gradient descent for updating model weights.",
+      "source_chunks": [
+        "v43_c010"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The series focuses on understanding the fundamental workings of LLMs rather than just running applications.",
+      "source_chunks": [
+        "v43_c001"
+      ]
+    },
+    {
+      "point": "The entire lecture series is built from scratch, with no assumptions made and all concepts covered in depth.",
+      "source_chunks": [
+        "v43_c002"
+      ]
+    },
+    {
+      "point": "Stage 1 of LLM building covers data preparation, the attention mechanism, and the LLM architecture.",
+      "source_chunks": [
+        "v43_c002"
+      ]
+    },
+    {
+      "point": "Stage 2 involves pre-training, including implementing the loss function, backward pass, and training millions or billions of parameters.",
+      "source_chunks": [
+        "v43_c003"
+      ]
+    },
+    {
+      "point": "Pre-training alone is not sufficient; fine-tuning is necessary for LLMs to perform well on specific tasks.",
+      "source_chunks": [
+        "v43_c003"
+      ]
+    },
+    {
+      "point": "The data pre-processing pipeline for LLMs converts text into tokens, token IDs, token embeddings, and finally input embeddings by adding positional embeddings.",
+      "source_chunks": [
+        "v43_c004",
+        "v43_c005"
+      ]
+    },
+    {
+      "point": "The attention mechanism is the driving engine of LLMs, converting input embeddings into context vectors that capture relationships between tokens.",
+      "source_chunks": [
+        "v43_c005"
+      ]
+    },
+    {
+      "point": "The Transformer block is where the magic happens in an LLM, containing the attention module and other layers.",
+      "source_chunks": [
+        "v43_c007",
+        "v43_c008"
+      ]
+    },
+    {
+      "point": "A typical LLM like GPT-2 has multiple Transformer blocks arranged sequentially, and each block can have multiple attention heads.",
+      "source_chunks": [
+        "v43_c008"
+      ]
+    },
+    {
+      "point": "The LLM prediction is used to calculate a loss function based on the difference between the predicted next token and the actual next token.",
+      "source_chunks": [
+        "v43_c009"
+      ]
+    },
+    {
+      "point": "Pre-training actual LLMs requires massive datasets and significant computational cost (over $1 million).",
+      "source_chunks": [
+        "v43_c011"
+      ]
+    },
+    {
+      "point": "Fine-tuning can be done for classification tasks (like spam detection) or for instruction following.",
+      "source_chunks": [
+        "v43_c011"
+      ]
+    },
+    {
+      "point": "LLM evaluation can be performed using benchmarks, human raters, or by using a powerful LLM to evaluate another LLM.",
+      "source_chunks": [
+        "v43_c012"
+      ]
+    },
+    {
+      "point": "The course provides a code file that allows for experimentation with LLM architecture, hyperparameters, optimizers, and learning rates.",
+      "source_chunks": [
+        "v43_c013"
+      ]
+    },
+    {
+      "point": "The goal of the series is to train fundamental LLM and machine learning engineers who can contribute to research, not just deploy APIs.",
+      "source_chunks": [
+        "v43_c013"
+      ]
+    }
+  ],
+  "video_id": "_xH-jXNFRjA",
+  "extracted_at": "2026-04-18T13:06:43.196312",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 14
+}

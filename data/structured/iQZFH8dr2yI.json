@@ -1,0 +1,585 @@
+{
+  "video_id": "iQZFH8dr2yI",
+  "definitions": {
+    "subword tokenization": {
+      "text": "subword tokenization",
+      "source_chunks": [
+        "v09_c001"
+      ]
+    },
+    "input Target pairs": {
+      "text": "input Target pairs",
+      "source_chunks": [
+        "v09_c002"
+      ]
+    },
+    "input output pairs": {
+      "text": "input output pairs",
+      "source_chunks": [
+        "v09_c002"
+      ]
+    },
+    "context length": {
+      "text": "context length",
+      "source_chunks": [
+        "v09_c004"
+      ]
+    },
+    "auto regressive model": {
+      "text": "auto regressive model",
+      "source_chunks": [
+        "v09_c005"
+      ]
+    },
+    "self-supervised learning": {
+      "text": "self-supervised learning",
+      "source_chunks": [
+        "v09_c005"
+      ]
+    },
+    "unsupervised learning": {
+      "text": "unsupervised learning",
+      "source_chunks": [
+        "v09_c005"
+      ]
+    },
+    "data loader": {
+      "text": "data loader",
+      "source_chunks": [
+        "v09_c007"
+      ]
+    },
+    "sliding window approach": {
+      "text": "sliding window approach",
+      "source_chunks": [
+        "v09_c007"
+      ]
+    },
+    "vocabulary": {
+      "text": "a vocabulary essentially looks something like this like essentially we'll have different tokens and to every token a token ID will be attached so vocabulary is essentially dictionary which maps The Tokens into token IDs",
+      "source_chunks": [
+        "v09_c008",
+        "v09_c009"
+      ]
+    },
+    "context size": {
+      "text": "context size is how many words do you want to give as input for the model to be making its prediction",
+      "source_chunks": [
+        "v09_c011"
+      ]
+    },
+    "tensor": {
+      "text": "you can just think of it as a two-dimensional array for now or multi-dimensional array",
+      "source_chunks": [
+        "v09_c017"
+      ]
+    },
+    "stride": {
+      "text": "stride determines how much we slide",
+      "source_chunks": [
+        "v09_c025"
+      ]
+    },
+    "batch size": {
+      "text": "batch size is basically the number of batches the model processes at once before updating its parameters",
+      "source_chunks": [
+        "v09_c030",
+        "v09_c037"
+      ]
+    },
+    "num workers": {
+      "text": "num workers is different it is basically for parallel processing on different threads of your CPU",
+      "source_chunks": [
+        "v09_c030"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "name": "Data Pre-processing Stage",
+      "description": "Before the data is given for the LLM training in the pre-processing the first step is tokenization then we come to something called Vector embeddings we have not seen Vector embeddings yet and then after that we feed these Vector embeddings to the training or for the training process",
+      "source_chunks": [
+        "v09_c001"
+      ]
+    },
+    {
+      "name": "Input Target Pair Creation for LLMs",
+      "description": "For large language models we use a specific technique for creating these pairs and it's very important to devote a separate lecture for you to understand this",
+      "source_chunks": [
+        "v09_c002"
+      ]
+    },
+    {
+      "name": "Iterative Prediction in LLMs",
+      "description": "In every iteration there is only the next word which is the output and whatever comes before that is the input",
+      "source_chunks": [
+        "v09_c004"
+      ]
+    },
+    {
+      "name": "Auto-regressive Nature of LLMs",
+      "description": "the output of the first iteration becomes an input of the next iteration",
+      "source_chunks": [
+        "v09_c005"
+      ]
+    },
+    {
+      "name": "Self-Supervised Learning in LLMs",
+      "description": "we are not labeling the input and the output the sentence structure itself is used to predict or is used to determine what is the input and the output we do not have to do any special labeling",
+      "source_chunks": [
+        "v09_c005"
+      ]
+    },
+    {
+      "name": "Input Target Pair Construction",
+      "description": "we are given a text sample and based on the text sample we are extracting input blocks that serve as the input to the LLM correct and the LLM prediction task during the training is to predict the next word that follows the input block",
+      "source_chunks": [
+        "v09_c006"
+      ]
+    },
+    {
+      "name": "Masking in LLM Training",
+      "description": "during the training process we will mask out all the words that are past the target",
+      "source_chunks": [
+        "v09_c006"
+      ]
+    },
+    {
+      "name": "Data Loader and Sliding Window",
+      "description": "we are going to implement a data loader that fetches the input Target pairs using a sliding window approach",
+      "source_chunks": [
+        "v09_c007"
+      ]
+    },
+    {
+      "name": "Token ID Conversion",
+      "description": "remember what an encoder does is takes this text and converts it into token IDs",
+      "source_chunks": [
+        "v09_c008"
+      ]
+    },
+    {
+      "name": "Simple Input Output Pair Creation",
+      "description": "one of the easiest and most intuitive ways to create the input Ty Target pairs for the next word prediction task is to create two variables X and Y where X contains the input tokens and Y contains the targets which are essentially the input shifted by one",
+      "source_chunks": [
+        "v09_c010"
+      ]
+    },
+    {
+      "name": "Context Size in LLMs",
+      "description": "the context size is how many words do you want to give as input for the model to be making its prediction",
+      "source_chunks": [
+        "v09_c011",
+        "v09_c012"
+      ]
+    },
+    {
+      "name": "Input Output Pair Construction with Context Size",
+      "description": "the input X is the first four tokens let's say 1 2 3 4 and the target Y is the next four tokens which is 2 3 4 5 so that is meant by context size",
+      "source_chunks": [
+        "v09_c012"
+      ]
+    },
+    {
+      "name": "Multiple Prediction Tasks per Pair",
+      "description": "there are four prediction tasks here it's not one prediction task so when I created this input output pair of X and Y and even here here when I showed you the input output pair of X and Y it's not just one prediction task but there are four prediction tasks which are happening here and these are the four prediction tasks because the context size was four if the context size was eight there would have been eight prediction tasks in each input output pair",
+      "source_chunks": [
+        "v09_c015"
+      ]
+    },
+    {
+      "name": "Data Loader Implementation",
+      "description": "implementing an efficient data loader that iterates over the input data set and Returns the inputs and targets as P torch tensors",
+      "source_chunks": [
+        "v09_c016"
+      ]
+    },
+    {
+      "name": "Data Set and Data Loader Classes",
+      "description": "data sets and data loaders enable you to load or process the data in a much more efficient and compact manner",
+      "source_chunks": [
+        "v09_c017"
+      ]
+    },
+    {
+      "name": "Sliding Window for Input Output Pairs",
+      "description": "fetches the input output Target pairs using a sliding window approach",
+      "source_chunks": [
+        "v09_c018"
+      ]
+    },
+    {
+      "name": "Input and Target Tensors",
+      "description": "we collect the inputs in a tensor X where each row represents one input context",
+      "source_chunks": [
+        "v09_c019"
+      ]
+    },
+    {
+      "name": "Next Word Prediction Task",
+      "description": "it all we are doing is next word prediction task",
+      "source_chunks": [
+        "v09_c020"
+      ]
+    },
+    {
+      "name": "Sliding Window Mechanism",
+      "description": "look at this blue window and the red window here so the blue is the input and then you slide it by one row slide it by one world and that's the output so each input and output pair is just sliding so you slide the input and then you get the output pair",
+      "source_chunks": [
+        "v09_c021"
+      ]
+    },
+    {
+      "name": "Data Set Class Arguments",
+      "description": "when we create an instance of this class we basically need to specify four things we need to specify all the text file which we have so this is the data set the txt file then we need to specify the tokenizer so here we are using the bite pair tokenizer then we need to specify the max length the max length is the context size here we are going to use a context size or context length of four and then there is something called as stride",
+      "source_chunks": [
+        "v09_c022"
+      ]
+    },
+    {
+      "name": "Chunking Data Set",
+      "description": "we are going to divide the entire data set into chunks like this and then we are going to append that to the input tensor and just we are going to slide the chunk by one and then that we are going to up to the output tensor",
+      "source_chunks": [
+        "v09_c023",
+        "v09_c024"
+      ]
+    },
+    {
+      "name": "Stride in Batch Creation",
+      "description": "stride determines how much we slide",
+      "source_chunks": [
+        "v09_c025"
+      ]
+    },
+    {
+      "name": "Get Item Method",
+      "description": "based on the index which we provide it just Returns the that particular row of the input and that particular row of the output",
+      "source_chunks": [
+        "v09_c026"
+      ]
+    },
+    {
+      "name": "Map Style Data Set",
+      "description": "we are using a map style data set which means we need to have this get item",
+      "source_chunks": [
+        "v09_c026"
+      ]
+    },
+    {
+      "name": "GPT Data Set V1 Class",
+      "description": "this GPT data set origin class we have just implemented is based on the pytor data set class it defines how individual rows are fetched from the data set each row consists of number of token IDs assigned to an input chunk tensor",
+      "source_chunks": [
+        "v09_c026"
+      ]
+    },
+    {
+      "name": "Batch Processing",
+      "description": "when we do batch processing if the last batch is shorter than the specified batch size it is important to prevent loss spikes during the training process",
+      "source_chunks": [
+        "v09_c027"
+      ]
+    },
+    {
+      "name": "Create Data Loader Function",
+      "description": "this function will implement the batch processing the parallel processing which we will need",
+      "source_chunks": [
+        "v09_c028"
+      ]
+    },
+    {
+      "name": "Parallel Processing with Workers",
+      "description": "num workers is also the number of CPU threads which we which we can run simultaneously",
+      "source_chunks": [
+        "v09_c028"
+      ]
+    },
+    {
+      "name": "Tick Tokenizer",
+      "description": "the tick token which is the bite pair encoder used by GPT",
+      "source_chunks": [
+        "v09_c029"
+      ]
+    },
+    {
+      "name": "Data Loader Functionality",
+      "description": "this data loader will just check this get item method in this in this class and then it will return the input output pairs basically based on what is mentioned in the get item",
+      "source_chunks": [
+        "v09_c029"
+      ]
+    },
+    {
+      "name": "Batch Size vs. Number of Workers",
+      "description": "batch size is basically the number of batches the model processes at once before updating its parameters num workers is different it is basically for parallel processing on different threads of your CPU",
+      "source_chunks": [
+        "v09_c030"
+      ]
+    },
+    {
+      "name": "Noisy Model Updates",
+      "description": "if the batch size is very small the parameter updates will be very quick but the updates will be noisy",
+      "source_chunks": [
+        "v09_c034"
+      ]
+    },
+    {
+      "name": "Overlapping Batches and Overfitting",
+      "description": "avoid overlap between batches since more overlap could lead to increased overfitting",
+      "source_chunks": [
+        "v09_c035"
+      ]
+    },
+    {
+      "name": "Stride Effect on Overlap",
+      "description": "if you look over here the stride is just equal to one so the input batch one and two have a lot of overlap that might lead to overfitting",
+      "source_chunks": [
+        "v09_c035"
+      ]
+    },
+    {
+      "name": "Stride vs. Context Length",
+      "description": "what people people usually do is that they keep the stride length equal to the context length so that you don't even miss any word but there is not an overlap between different input batches",
+      "source_chunks": [
+        "v09_c037"
+      ]
+    },
+    {
+      "name": "Parallel Computing with Workers",
+      "description": "you can exploit the parallel Computing facilities in your own computer because all of us have multiple threads on our computer so you can make sure the Computing happens on Parallel threads by specifying number of workers",
+      "source_chunks": [
+        "v09_c038"
+      ]
+    }
+  ],
+  "code_snippets": [
+    {
+      "code": "encoded_sample = encoded_text[50:]",
+      "language": "python",
+      "complete": true,
+      "description": "removes the first 50 tokens from the data set",
+      "source_chunks": [
+        "v09_c009"
+      ]
+    },
+    {
+      "code": "X = encoded_sample[:-1]\nY = encoded_sample[1:]",
+      "language": "python",
+      "complete": true,
+      "description": "creates input (X) and target (Y) arrays by shifting the encoded sample by one position",
+      "source_chunks": [
+        "v09_c010"
+      ]
+    },
+    {
+      "code": "context = encoded_sample[:i]\ndesired = encoded_sample[i]",
+      "language": "python",
+      "complete": true,
+      "description": "defines context and desired variables within a loop to create input-output pairs",
+      "source_chunks": [
+        "v09_c014"
+      ]
+    },
+    {
+      "code": "from torch.utils.data import Dataset, DataLoader",
+      "language": "python",
+      "complete": true,
+      "description": "imports Dataset and DataLoader classes from PyTorch utilities",
+      "source_chunks": [
+        "v09_c017",
+        "v09_c022"
+      ]
+    },
+    {
+      "code": "class GPTDatasetV1(Dataset):\n    def __init__(self, text, tokenizer, max_length, stride):\n        self.text = text\n        self.tokenizer = tokenizer\n        self.max_length = max_length\n        self.stride = stride\n\n        self.input_ids = []\n        self.target_ids = []\n\n        # Tokenize the entire text\n        token_ids = tokenizer.encode(text)\n\n        # Create input and target sequences using sliding window\n        for i in range(0, len(token_ids) - max_length, stride):\n            input_chunk = token_ids[i:i + max_length]\n            target_chunk = token_ids[i + 1:i + max_length + 1]\n            self.input_ids.append(input_chunk)\n            self.target_ids.append(target_chunk)\n\n    def __len__(self):\n        return len(self.input_ids)\n\n    def __getitem__(self, idx):\n        return self.input_ids[idx], self.target_ids[idx]",
+      "language": "python",
+      "complete": false,
+      "description": "Defines a GPTDatasetV1 class that inherits from PyTorch's Dataset to create input and target sequences from text using a sliding window approach.",
+      "source_chunks": [
+        "v09_c022",
+        "v09_c023",
+        "v09_c024",
+        "v09_c025",
+        "v09_c026"
+      ]
+    },
+    {
+      "code": "def create_data_loader(text_file, batch_size, max_length, stride):\n    # Define tokenizer (e.g., tiktoken)\n    tokenizer = tiktoken.get_encoding(\"gpt2\")\n\n    # Create dataset instance\n    dataset = GPTDatasetV1(text_file, tokenizer, max_length, stride)\n\n    # Create data loader\n    # num_workers can be set based on CPU cores for parallel processing\n    # drop_last=True is often used to prevent loss spikes\n    data_loader = DataLoader(dataset, batch_size=batch_size, shuffle=True, num_workers=0, drop_last=True)\n\n    return data_loader",
+      "language": "python",
+      "complete": false,
+      "description": "Function to create a data loader for LLM training, including tokenizer, dataset, and DataLoader configuration.",
+      "source_chunks": [
+        "v09_c028",
+        "v09_c029"
+      ]
+    }
+  ],
+  "key_points": [
+    {
+      "point": "The data pre-processing stage for LLMs involves tokenization, followed by creating vector embeddings, and then feeding these embeddings to the training process.",
+      "source_chunks": [
+        "v09_c001"
+      ]
+    },
+    {
+      "point": "Unlike other machine learning tasks, creating input-output pairs for LLMs is done using a specific technique that leverages the sentence structure itself.",
+      "source_chunks": [
+        "v09_c002"
+      ]
+    },
+    {
+      "point": "In LLMs, the input is a sequence of words, and the target is the next word in the sequence.",
+      "source_chunks": [
+        "v09_c003"
+      ]
+    },
+    {
+      "point": "The context length determines how many words are given as input to predict the next word.",
+      "source_chunks": [
+        "v09_c004"
+      ]
+    },
+    {
+      "point": "LLMs are auto-regressive because the output of one iteration becomes the input for the next.",
+      "source_chunks": [
+        "v09_c005"
+      ]
+    },
+    {
+      "point": "LLM training is self-supervised or unsupervised because the sentence structure itself is used to create input-output pairs, eliminating the need for manual labeling.",
+      "source_chunks": [
+        "v09_c005"
+      ]
+    },
+    {
+      "point": "The LLM's task during training is to predict the next word that follows the input block.",
+      "source_chunks": [
+        "v09_c006"
+      ]
+    },
+    {
+      "point": "Words past the target are masked during the training process.",
+      "source_chunks": [
+        "v09_c006"
+      ]
+    },
+    {
+      "point": "The simplest way to create input-target pairs for next word prediction is to have an input array X and a target array Y, where Y is X shifted by one.",
+      "source_chunks": [
+        "v09_c010"
+      ]
+    },
+    {
+      "point": "The context size determines how many tokens are included in the input.",
+      "source_chunks": [
+        "v09_c012"
+      ]
+    },
+    {
+      "point": "In LLMs, one input-output pair can correspond to multiple prediction tasks, equal to the context size.",
+      "source_chunks": [
+        "v09_c015"
+      ]
+    },
+    {
+      "point": "PyTorch tensors are needed for optimization procedures in LLM training.",
+      "source_chunks": [
+        "v09_c017"
+      ]
+    },
+    {
+      "point": "Data loaders and datasets enable efficient and compact data loading and processing.",
+      "source_chunks": [
+        "v09_c017"
+      ]
+    },
+    {
+      "point": "Each row in the input tensor represents one input context, and each row in the output tensor represents the corresponding target.",
+      "source_chunks": [
+        "v09_c019"
+      ]
+    },
+    {
+      "point": "The core task in LLM training is next word prediction.",
+      "source_chunks": [
+        "v09_c020"
+      ]
+    },
+    {
+      "point": "The sliding window approach involves sliding the input by one word to generate the output pair.",
+      "source_chunks": [
+        "v09_c021"
+      ]
+    },
+    {
+      "point": "The stride determines how much to slide when creating the next input-output batch.",
+      "source_chunks": [
+        "v09_c025"
+      ]
+    },
+    {
+      "point": "The `get_item` method in a PyTorch Dataset returns a specific row of input and output tensors based on an index.",
+      "source_chunks": [
+        "v09_c026"
+      ]
+    },
+    {
+      "point": "The `drop_last=True` argument in DataLoader prevents loss spikes during training by dropping the last batch if it's shorter than the batch size.",
+      "source_chunks": [
+        "v09_c027"
+      ]
+    },
+    {
+      "point": "Batch size determines how many batches are processed at once before updating model parameters.",
+      "source_chunks": [
+        "v09_c030",
+        "v09_c037"
+      ]
+    },
+    {
+      "point": "Number of workers enables parallel processing on CPU threads.",
+      "source_chunks": [
+        "v09_c030",
+        "v09_c038"
+      ]
+    },
+    {
+      "point": "A stride of one leads to significant overlap between batches, potentially causing overfitting.",
+      "source_chunks": [
+        "v09_c035",
+        "v09_c037"
+      ]
+    },
+    {
+      "point": "A stride equal to the context length avoids overlap between input batches while ensuring no words are missed.",
+      "source_chunks": [
+        "v09_c037"
+      ]
+    },
+    {
+      "point": "Small batch sizes lead to quicker but noisier parameter updates.",
+      "source_chunks": [
+        "v09_c034"
+      ]
+    },
+    {
+      "point": "Large batch sizes result in less noisy updates but take more time.",
+      "source_chunks": [
+        "v09_c034"
+      ]
+    },
+    {
+      "point": "Increasing stride can help utilize the dataset fully and avoid overlap between batches, which might prevent overfitting.",
+      "source_chunks": [
+        "v09_c035"
+      ]
+    },
+    {
+      "point": "The data loader ultimately extracts input-output pairs that will be converted into vector embeddings for model training.",
+      "source_chunks": [
+        "v09_c038"
+      ]
+    }
+  ],
+  "extracted_at": "2026-04-17T11:22:56.015886",
+  "model_used": "gemini-2.5-flash-lite",
+  "chunk_count": 38
+}
