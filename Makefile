@@ -1,8 +1,8 @@
-.PHONY: all fetch clean chunk extract validate generate build evaluate clean-output
+.PHONY: all fetch clean chunk extract validate generate build evaluate verify ci-check clean-output
 
 PIPELINE=cd pipeline &&
 
-all: fetch clean chunk extract validate generate build
+all: fetch clean chunk extract validate generate evaluate verify build
 
 fetch:
 	$(PIPELINE) python 1_fetch_transcripts.py
@@ -27,6 +27,14 @@ build:
 
 evaluate:
 	$(PIPELINE) python evaluate.py
+
+verify:
+	$(PIPELINE) python 7_verify_grounding.py
+
+ci-check:
+	$(PIPELINE) python validate_extractions.py && \
+	python evaluate.py && \
+	python 7_verify_grounding.py
 
 # Run first 3 videos only eval before full scale
 eval-subset:

@@ -12,6 +12,9 @@ retry_backoff_base: 2
 citation_coverage_threshold: 0.85
 chunk_utilization_threshold: 0.60
 manual_sample_size: 10
+eval_random_seed: 42
+grounding_min_support_ratio: 0.45
+max_prompt_chunks_per_call: 12
 
 eval_videos: 3
 

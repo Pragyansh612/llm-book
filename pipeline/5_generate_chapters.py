@@ -76,6 +76,27 @@ TITLE: {title}
 Write the full chapter now. Every sentence must cite at least one chunk ID. Return only the JSON object, no markdown fences."""
 
 
+def filter_extraction_for_chunks(extraction, chunk_ids):
+    chunk_ids = set(chunk_ids)
+    filtered = {"definitions": {}, "concepts": [], "code_snippets": [], "key_points": []}
+
+    for term, item in extraction.get("definitions", {}).items():
+        if chunk_ids.intersection(item.get("source_chunks", [])):
+            filtered["definitions"][term] = item
+
+    for key in ["concepts", "code_snippets", "key_points"]:
+        for item in extraction.get(key, []):
+            if chunk_ids.intersection(item.get("source_chunks", [])):
+                filtered[key].append(item)
+    return filtered
+
+
+def chunk_batches(chunks, batch_size):
+    if batch_size <= 0:
+        return [chunks]
+    return [chunks[i:i + batch_size] for i in range(0, len(chunks), batch_size)]
+
+
 def strip_fences(raw):
     raw = raw.strip()
     if raw.startswith("```"):
@@ -104,6 +125,46 @@ def call_generation_api(client, config, prompt):
     return json.loads(strip_fences(raw))
 
 
+def generate_chapter_with_batches(client, config, video_id, chapter_number, extraction, chunks, book_state, title):
+    max_prompt_chunks = config.get("max_prompt_chunks_per_call", 12)
+    batches = chunk_batches(chunks, max_prompt_chunks)
+
+    contents = []
+    citations_used = []
+    new_terms_defined = []
+    chapter_title = title
+
+    for idx, batch in enumerate(batches, start=1):
+        chunk_ids = [c["chunk_id"] for c in batch]
+        extraction_subset = filter_extraction_for_chunks(extraction, chunk_ids)
+        section_prompt = build_generation_prompt(
+            video_id=video_id,
+            chapter_number=chapter_number,
+            extraction=extraction_subset,
+            chunks=batch,
+            book_state=book_state,
+            title=f"{title} (section {idx}/{len(batches)})"
+        )
+        section_data = call_generation_api(client, config, section_prompt)
+
+        if section_data.get("title") and idx == 1:
+            chapter_title = section_data["title"]
+        content = section_data.get("content", "").strip()
+        if content:
+            contents.append(content)
+
+        citations_used.extend(section_data.get("citations_used", []))
+        new_terms_defined.extend(section_data.get("new_terms_defined", []))
+
+    return {
+        "chapter_number": chapter_number,
+        "title": chapter_title,
+        "content": "\n\n".join(contents).strip(),
+        "citations_used": sorted(set(citations_used)),
+        "new_terms_defined": sorted(set(new_terms_defined))
+    }
+
+
 def update_book_state(state, chapter_data, extraction, chapter_number, video_id, source_chunk):
     for term in chapter_data.get("new_terms_defined", []):
         if term not in state["terms_defined"]:
@@ -129,10 +190,36 @@ def update_book_state(state, chapter_data, extraction, chapter_number, video_id,
 
 
 def extract_citation_count(content):
-    sentences = re.split(r'(?<=[.!?])\s+', content)
+    sentences = [s for s in re.split(r'(?<=[.!?])\s+', content) if len(s.strip()) > 10]
     cited = sum(1 for s in sentences if re.search(r'\[v\d+_c\d+\]', s))
-    total = len([s for s in sentences if len(s.strip()) > 10])
+    total = len(sentences)
     return cited, total
+
+
+def find_uncited_sentences(content):
+    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', content) if len(s.strip()) > 20]
+    return [s for s in sentences if not re.search(r'\[v\d+_c\d+\]', s)]
+
+
+def chapter_meets_quality_gate(chapter_data, all_chunks, min_coverage):
+    content = chapter_data.get("content", "")
+    cited, total = extract_citation_count(content)
+    coverage = cited / total if total > 0 else 0
+    if coverage < min_coverage or coverage > 1:
+        return False, f"coverage={coverage:.3f}"
+
+    uncited = find_uncited_sentences(content)
+    if uncited:
+        return False, f"uncited_sentences={len(uncited)}"
+
+    known_chunk_ids = set(all_chunks.keys())
+    unknown_citations = [
+        cid for cid in chapter_data.get("citations_used", [])
+        if cid not in known_chunk_ids
+    ]
+    if unknown_citations:
+        return False, f"invalid_citations={len(unknown_citations)}"
+    return True, "ok"
 
 
 def repair_json(raw):
@@ -176,6 +263,7 @@ def main():
     client = genai.Client(api_key=api_key)
     video_ids = load_video_ids()
     all_chunks = load_all_chunks()
+    min_coverage = config.get("citation_coverage_threshold", 0.85)
     processed = skipped = failed = 0
 
     for chapter_number, video_id in enumerate(video_ids, start=1):
@@ -186,12 +274,15 @@ def main():
                 with open(out_path) as f:
                     existing = json.load(f)
                 jsonschema.validate(instance=existing, schema=schema)
-                print(f"[Ch{chapter_number:02d}] {video_id} — skip (valid)")
-                skipped += 1
-                continue
+                ok, reason = chapter_meets_quality_gate(existing, all_chunks, min_coverage)
+                if ok:
+                    print(f"[Ch{chapter_number:02d}] {video_id} — skip (valid + quality gate)")
+                    skipped += 1
+                    continue
+                print(f"[Ch{chapter_number:02d}] {video_id} — quality gate failed ({reason}), regenerating")
             except Exception:
                 print(f"[Ch{chapter_number:02d}] {video_id} — invalid, regenerating")
-                os.remove(out_path)
+            os.remove(out_path)
 
         extraction_path = os.path.join(STRUCTURED_DIR, f"{video_id}.json")
         if not os.path.exists(extraction_path):
@@ -210,13 +301,17 @@ def main():
 
         print(f"[Ch{chapter_number:02d}] {video_id} — {title[:55]}...")
 
-        prompt = build_generation_prompt(
-            video_id, chapter_number, extraction, chunks, book_state, title
-        )
-
         try:
-            chapter_data = call_generation_api(client, config, prompt)
-            chapter_data["chapter_number"] = chapter_number
+            chapter_data = generate_chapter_with_batches(
+                client=client,
+                config=config,
+                video_id=video_id,
+                chapter_number=chapter_number,
+                extraction=extraction,
+                chunks=chunks,
+                book_state=book_state,
+                title=title
+            )
 
             # Ensure required fields exist
             if "citations_used" not in chapter_data:
@@ -229,6 +324,21 @@ def main():
 
             cited, total_sentences = extract_citation_count(chapter_data["content"])
             coverage = cited / total_sentences if total_sentences > 0 else 0
+            if coverage > 1:
+                raise ValueError(f"Invalid citation coverage (>1): {coverage}")
+            uncited = find_uncited_sentences(chapter_data["content"])
+            if uncited:
+                raise ValueError(f"Chapter contains {len(uncited)} uncited substantive sentences")
+
+            known_chunk_ids = set(all_chunks.keys())
+            unknown_citations = sorted(
+                cid for cid in chapter_data.get("citations_used", [])
+                if cid not in known_chunk_ids
+            )
+            if unknown_citations:
+                raise ValueError(
+                    f"Chapter has invalid citation IDs: {unknown_citations[:5]}"
+                )
 
             chapter_data["_meta"] = {
                 "video_id": video_id,

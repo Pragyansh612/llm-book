@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import hashlib
 from datetime import datetime
 
 from utils import load_all_chunks, load_video_ids, format_timestamp
@@ -68,6 +69,14 @@ def build_preface(chapters, video_titles):
         preface += f"- **Chapter {num}**: {title}\n"
     preface += f"\n---\n\n*Generated: {datetime.now().strftime('%Y-%m-%d')}*\n\n"
     return preface
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(8192), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def main():
@@ -159,6 +168,28 @@ def main():
         else:
             print(f"pdflatex also failed: {result2.stderr[:300]}")
             print("Manuscript is at output/manuscript.md — convert manually if needed.")
+
+    # Build run manifest for reproducibility/auditing
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        capture_output=True, text=True
+    )
+    config_hash = sha256_file("config.yaml") if os.path.exists("config.yaml") else None
+    manifest = {
+        "generated_at": datetime.utcnow().isoformat(),
+        "git_commit": commit.stdout.strip() if commit.returncode == 0 else None,
+        "config_sha256": config_hash,
+        "artifacts": {}
+    }
+    for filename in os.listdir(OUTPUT_DIR):
+        path = os.path.join(OUTPUT_DIR, filename)
+        if os.path.isfile(path):
+            manifest["artifacts"][filename] = {
+                "size_bytes": os.path.getsize(path),
+                "sha256": sha256_file(path)
+            }
+    with open(os.path.join(OUTPUT_DIR, "run_manifest.json"), "w") as f:
+        json.dump(manifest, f, indent=2)
 
     print(f"\nDone. Chapters={len(chapters)} Citations={len(cited_chunks)}")
     print(f"Output files:")

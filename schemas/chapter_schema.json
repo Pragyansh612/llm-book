@@ -1,13 +1,15 @@
 {
   "type": "object",
-  "required": ["chapter_number", "title", "content", "citations_used"],
+  "required": ["chapter_number", "title", "content", "citations_used", "new_terms_defined"],
+  "additionalProperties": true,
   "properties": {
     "chapter_number": {"type": "integer"},
     "title": {"type": "string"},
     "content": {"type": "string"},
     "citations_used": {
       "type": "array",
-      "items": {"type": "string"}
+      "items": {"type": "string"},
+      "uniqueItems": true
     },
     "new_terms_defined": {
       "type": "array",

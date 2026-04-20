@@ -1,0 +1,3929 @@
+{
+  "generated_at": "2026-04-20T08:52:29.796711",
+  "grounding_min_support_ratio": 0.45,
+  "chapters_checked": 43,
+  "total_violations": 599,
+  "pass": false,
+  "chapter_reports": [
+    {
+      "chapter_number": 1,
+      "sentences_checked": 18,
+      "violations": [
+        {
+          "sentence_index": 4,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c002] This series intends to bridge that gap by guiding you through the process of building an LLM entirely from scratch.",
+          "citations": [
+            "v01_c002"
+          ],
+          "support_ratio": 0.3636,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 5,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c002] The goal is to equip you with the knowledge and confidence to understand these powerful models thoroughly.",
+          "citations": [
+            "v01_c002"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 6,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c011] \n\nTo appreciate the current advancements, consider the state of natural language processing decades ago; for instance, the ELIZA chatbot from the 1960s, designed to act as a therapist, demonstrated very limited conversational capabilities.",
+          "citations": [
+            "v01_c011"
+          ],
+          "support_ratio": 0.0455,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 7,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c003] [v01_c004] In contrast, modern LLMs like GPT are exceptionally powerful and sophisticated, capable of providing detailed and useful responses to complex queries.",
+          "citations": [
+            "v01_c003",
+            "v01_c004"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 10,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c005] [v01_c006] This increasing availability of information through open-source models makes it an opportune time to learn about their inner workings.",
+          "citations": [
+            "v01_c005",
+            "v01_c006"
+          ],
+          "support_ratio": 0.4286,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 12,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c006] The global generative AI job market is projected to experience substantial growth in the coming years.",
+          "citations": [
+            "v01_c006"
+          ],
+          "support_ratio": 0.1,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 13,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c007] Many existing online resources focus on building applications on top of LLMs rather than teaching the fundamental process of constructing an LLM from the ground up.",
+          "citations": [
+            "v01_c007"
+          ],
+          "support_ratio": 0.1765,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 14,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c007] [v01_c008] This series will reference Sebastian Raschka's book as a guide.",
+          "citations": [
+            "v01_c007",
+            "v01_c008"
+          ],
+          "support_ratio": 0.0,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 15,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c009] The content will be delivered through approximately 35 to 60 videos, transforming the book's material into accessible video lectures.",
+          "citations": [
+            "v01_c009"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 16,
+          "type": "unsupported_claim",
+          "sentence": "[v01_c009] [v01_c010] All videos in this series will be provided completely free of charge.",
+          "citations": [
+            "v01_c009",
+            "v01_c010"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "sentences_checked": 30,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the fundamental concepts of Large Language Models (LLMs)."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the philosophy of understanding LLMs from a foundational level, we will cover:\n\n*   The definition and core components of an LLM."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The significance of the term \"large\" in LLMs."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The evolution from earlier Natural Language Processing (NLP) models to modern LLMs."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The architectural innovation behind LLMs."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   The relationship between AI, Machine Learning, Deep Learning, and LLMs."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "*   The diverse applications of LLMs."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "In contrast, modern LLMs are broad and capable of performing a wide range of generic tasks, making their applications far more extensive than those of earlier models [v02_c009, v02_c010]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "The secret sauce behind the effectiveness of LLMs is the Transformer architecture [v02_c010, v02_c011]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "missing_citation",
+          "sentence": "Generative AI can be thought of as a mixture of LLMs and deep learning, as it deals with various media modalities beyond text, such as images, audio, and video [v02_c017, v02_c018]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "sentences_checked": 34,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the two fundamental stages of building Large Language Models (LLMs): pre-training and fine-tuning."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational concepts of LLMs and their capabilities discussed in previous chapters, we will cover:\n\n*   The concept and purpose of pre-training."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The data and computational resources required for pre-training."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The evolution of pre-training tasks and their emergent capabilities."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The necessity and process of fine-tuning."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   The different types of fine-tuning and their applications."
+        },
+        {
+          "sentence_index": 10,
+          "type": "missing_citation",
+          "sentence": "LLMs are trained on a huge and diverse set of data [v03_c002, v03_c003]."
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "Initially, LLMs were trained for the task of word completion, where the model predicts the next word in a sequence [v03_c004, v03_c005]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "A surprising outcome of training on such extensive data for this seemingly simple task was that LLMs could perform a wide range of other tasks without specific training [v03_c005, v03_c006]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "Pre-trained models are also referred to as foundational models [v03_c011, v03_c013]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "Pre-training is an unsupervised learning task, often called auto-regression, and is performed on raw text, which is text without any labeling information [v03_c014, v03_c016]."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "The steps in building an LLM thus involve collecting huge amounts of data, pre-training the LLM, and then fine-tuning it on specific tasks [v03_c013, v03_c014]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "This process allows for the creation of LLMs better suited for specific applications or domains [v03_c008, v03_c009]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "Companies like SK Telecom, Harvey (a legal AI tool), and JP Morgan Chase utilize fine-tuning for their specialized applications [v03_c009, v03_c010, v03_c011]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "missing_citation",
+          "sentence": "Fine-tuning is typically performed on a labeled dataset [v03_c014, v03_c018]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "This labeled data can take various forms."
+        },
+        {
+          "sentence_index": 33,
+          "type": "missing_citation",
+          "sentence": "For classification tasks, a labeled dataset includes text and associated labels, like classifying emails as spam or not spam [v03_c017, v03_c018]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "Fine-tuning is essential for production-level applications and for models trained specifically on a company's proprietary data [v03_c017, v03_c019]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "sentences_checked": 38,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the Transformer architecture."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the concepts of pre-training and fine-tuning from the previous chapter, we will cover: the historical context of the Transformer, its core components, and key mechanisms like tokenization, vector embeddings, and self-attention."
+        },
+        {
+          "sentence_index": 5,
+          "type": "unsupported_claim",
+          "sentence": "This seminal paper has garnered over 100,000 citations, highlighting its significant impact on the field [v04_c002].",
+          "citations": [
+            "v04_c002"
+          ],
+          "support_ratio": 0.3846,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 6,
+          "type": "unsupported_claim",
+          "sentence": "The GPT architecture, which forms the foundation of models like ChatGPT, is heavily based on the Transformer architecture, though not identical to the original proposal [v04_c003].",
+          "citations": [
+            "v04_c003"
+          ],
+          "support_ratio": 0.4375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "When the Transformer architecture was first proposed, its primary application was for machine translation tasks, such as converting English text into German or French [v04_c003, v04_c004]."
+        },
+        {
+          "sentence_index": 8,
+          "type": "unsupported_claim",
+          "sentence": "Tasks like text completion, which are now predominant for models like GPT, were not the initial focus [v04_c003].",
+          "citations": [
+            "v04_c003"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "Tokenization is the process of breaking down sentences into smaller units, such as words or tokens [v04_c005, v04_c006]."
+        },
+        {
+          "sentence_index": 16,
+          "type": "unsupported_claim",
+          "sentence": "This is necessary because entire sentences cannot be directly fed into the model; they must be segmented [v04_c005].",
+          "citations": [
+            "v04_c005"
+          ],
+          "support_ratio": 0.2727,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "Each unique token is then assigned a unique ID [v04_c012, v04_c013]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "Following tokenization, the next step is vector embedding [v04_c007, v04_c008]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "In this stage, tokens are converted into vectorized representations [v04_c007, v04_c008]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "These vector embeddings capture the semantic meaning between words, allowing the model to understand relationships and context [v04_c009, v04_c013, v04_c025]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "The Transformer architecture is fundamentally composed of two main blocks: the encoder and the decoder [v04_c014, v04_c025, v04_c026]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "The decoder's main purpose is to generate the output text using these embedding vectors and any partial output it has already received [v04_c014, v04_c025]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "Conversely, GPT models, such as those used in ChatGPT, consist solely of the decoder block and do not have an encoder [v04_c014, v04_c022, v04_c027]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "missing_citation",
+          "sentence": "A core component of the Transformer is the self-attention mechanism [v04_c015, v04_c016]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "This mechanism enables the model to determine the importance of different words or tokens in relation to each other [v04_c015, v04_c016]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "By allowing the model to weigh the significance of various words, self-attention helps capture long-range dependencies within the text [v04_c016, v04_c017, v04_c026]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "missing_citation",
+          "sentence": "This capability is crucial for accurately predicting the next word in a sequence, as it considers the broader context from preceding words or even entire sentences [v04_c016, v04_c017, v04_c026]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "There are distinct differences between models like BERT and GPT, stemming from their architectural variations [v04_c019, v04_c020, v04_c026, v04_c027]."
+        },
+        {
+          "sentence_index": 32,
+          "type": "missing_citation",
+          "sentence": "BERT, which stands for Bidirectional Encoder Representations from Transformers, is designed to predict hidden words within a sentence by masking some words and attempting to reconstruct them, processing the sentence from both left-to-right and right-to-left directions (bidirectional) [v04_c018, v04_c019, v04_c021]."
+        },
+        {
+          "sentence_index": 33,
+          "type": "missing_citation",
+          "sentence": "In contrast, GPT (Generative Pre-trained Transformers) focuses on generating new text by predicting the next word in a sequence, processing information primarily from left to right [v04_c018, v04_c020, v04_c027]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "It is also essential to clarify the relationship between Transformers and LLMs [v04_c022, v04_c023, v04_c024, v04_c027]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "While most modern LLMs are built upon the Transformer architecture, not all Transformers are LLMs; Transformers can be applied to other domains like computer vision [v04_c022, v04_c023]."
+        },
+        {
+          "sentence_index": 36,
+          "type": "missing_citation",
+          "sentence": "Furthermore, not all LLMs necessarily use the Transformer architecture; some LLMs might be based on recurrent or convolutional neural network architectures [v04_c023, v04_c024]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "sentences_checked": 42,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the inner workings and evolution of the Generative Pre-trained Transformer (GPT) series, focusing on GPT-3."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on our understanding of Transformer architecture and pre-training, we will cover:\n\n*   The historical progression from Transformers to GPT models."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The core concepts of generative pre-training and unsupervised learning."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The GPT architecture and its differences from the original Transformer."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The advancements introduced in GPT-2 and GPT-3, including parameter scale."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Key capabilities like zero-shot, one-shot, and few-shot learning."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "*   The concept of emergent behavior in large language models."
+        },
+        {
+          "sentence_index": 11,
+          "type": "missing_citation",
+          "sentence": "However, the subsequent GPT architecture, standing for Generative Pre-trained Transformer, notably omitted the encoder, relying solely on a decoder [v05_c002, v05_c018]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "unsupported_claim",
+          "sentence": "The core idea is that labeled data is scarce, making it challenging to train models adequately [v05_c002].",
+          "citations": [
+            "v05_c002"
+          ],
+          "support_ratio": 0.2,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "This is a form of self-supervised learning because the labels are derived from the data itself, eliminating the need for manual labeling [v05_c003, v05_c021]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "unsupported_claim",
+          "sentence": "This sequential prediction continues, with the output of one step serving as the input for the next [v05_c019].",
+          "citations": [
+            "v05_c019"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "Fine-tuning involves training on a much narrower and specific dataset to enhance performance for production-level tasks [v05_c016, v05_c032]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "unsupported_claim",
+          "sentence": "GPT-3 demonstrated remarkable capabilities in generalization, particularly through zero-shot, one-shot, and few-shot learning [v05_c007].",
+          "citations": [
+            "v05_c007"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 39,
+          "type": "missing_citation",
+          "sentence": "An important concept observed in large models like GPT-3 is emergent behavior, which is the ability of a model to perform tasks it was not explicitly trained to do [v05_c029, v05_c032]."
+        },
+        {
+          "sentence_index": 40,
+          "type": "unsupported_claim",
+          "sentence": "This phenomenon highlights the unexpected capabilities that can arise as models scale in size and are trained on vast amounts of data [v05_c029].",
+          "citations": [
+            "v05_c029"
+          ],
+          "support_ratio": 0.1667,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 42,
+          "type": "missing_citation",
+          "sentence": "While the underlying principles of Transformer architecture and generative pre-training are widely understood, the specific implementations and datasets used for models like GPT-3 are often proprietary."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "sentences_checked": 24,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the stages involved in building a large language model (LLM) from scratch."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "**Data Preparation and Sampling**\n\nWithin data preparation and sampling, we will first cover tokenization, which involves breaking down sentences into individual tokens, where a token is a unit of a sentence [v06_c003, v06_c004]."
+        },
+        {
+          "sentence_index": 9,
+          "type": "missing_citation",
+          "sentence": "Finally, we will learn how to construct batches of data from a large dataset for efficient training [v06_c004, v06_c005]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "**LLM Architecture**\n\nFinally, we will examine the LLM architecture, including how to stack different layers and where to position the attention head [v06_c003, v06_c005]."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "### Stage Two: Pre-training\n\nStage two is dedicated to pre-training the large language model on an underlying unlabeled dataset to create a foundational model [v06_c006, v06_c007, v06_c009]."
+        },
+        {
+          "sentence_index": 16,
+          "type": "unsupported_claim",
+          "sentence": "This involves writing the code to train the LLM architecture that has been constructed [v06_c005].",
+          "citations": [
+            "v06_c005"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 17,
+          "type": "unsupported_claim",
+          "sentence": "The training procedure includes breaking down the dataset into epochs, computing gradients, and updating parameters [v06_c006].",
+          "citations": [
+            "v06_c006"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "### Stage Three: Fine-tuning\n\nStage three involves fine-tuning the pre-trained large language model for specific applications using labeled data [v06_c007, v06_c008]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "This stage enables the development of specialized applications such as building a text classifier (e.g., spam detection) or a chatbot that answers queries [v06_c007, v06_c008]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "During pre-training on unlabeled data, the model develops emergent properties, meaning it can perform tasks like text classification, translation, and summarization, even though it was only trained to predict the next word [v06_c009, v06_c013]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "The evolution of GPT models, from GPT in 2018 to GPT-4, showcases the rapid advancement in LLM capabilities [v06_c012, v06_c013]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "sentences_checked": 43,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the fundamental process of tokenization and build a tokenizer from scratch."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational concepts of data preparation for LLMs introduced in previous stages, we will cover:\n\n*   The definition and importance of tokenization."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The steps involved in preparing input text for LLMs."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Implementing tokenization using Python and regular expressions."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Creating a vocabulary and assigning token IDs."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Understanding special tokens like UNK, BOS, EOS, and padding tokens."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "*   Implementing encoder and decoder methods for tokenization."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "Tokenization is the crucial first step in the data preparation pipeline for LLMs [v07_c001, v07_c002]."
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "Input text is not fed directly into an LLM; it must first be tokenized into individual tokens [v07_c003, v07_c005]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "After tokenization, these tokens are converted into token IDs [v07_c003, v07_c004]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "The final step before feeding data into the LLM is converting these token IDs into vector embeddings, a topic for a separate lecture [v07_c003, v07_c005]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "The first step is to split the text into individual word and subword tokens [v07_c003, v07_c004]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "The second step is converting these tokens into token IDs [v07_c003, v07_c004]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "To implement tokenization, we can use Python's built-in 're' library, which allows us to split text into tokens using regular expressions [v07_c009, v07_c010, v07_c011, v07_c014, v07_c015]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "Decisions must be made about handling whitespace; it can be removed to reduce computational requirements, or kept if the model is sensitive to text structure, such as in programming code where indentation is significant [v07_c012, v07_c013]."
+        },
+        {
+          "sentence_index": 32,
+          "type": "unsupported_claim",
+          "sentence": "A vocabulary is created by collecting all unique tokens from the pre-processed text [v07_c045].",
+          "citations": [
+            "v07_c045"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "When encountering a word not present in the vocabulary, an unknown token, often represented as 'UNK', is used [v07_c031, v07_c046]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "Special tokens are also important in tokenization [v07_c041, v07_c046]."
+        },
+        {
+          "sentence_index": 43,
+          "type": "missing_citation",
+          "sentence": "For demonstration purposes, we will use the book \"The Verdict\" by Edith Wharton, published around 1908, as our dataset [v07_c005, v07_c006]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "sentences_checked": 36,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore Byte Pair Encoding (BPE) as a sophisticated tokenization scheme crucial for modern LLMs."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on our understanding of tokenization from previous chapters, we will cover:\n\n*   The limitations of word-based and character-based tokenization."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The principles of subword-based tokenization."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   How Byte Pair Encoding (BPE) works as a subword tokenization algorithm."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The application of BPE in LLMs like GPT-2 and GPT-3."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Practical implementation of BPE tokenization using the `tiktoken` library."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "Byte Pair Encoding (BPE) is a vital subword tokenization algorithm that powers modern LLMs such as GPT-2 and GPT-3 [v08_c001, v08_c002]."
+        },
+        {
+          "sentence_index": 8,
+          "type": "unsupported_claim",
+          "sentence": "While often not deeply explained, understanding BPE is essential for comprehending how these models process text [v08_c001].",
+          "citations": [
+            "v08_c001"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "A significant drawback of this approach is the problem of out-of-vocabulary (OOV) words \u2013 words not present in the model's vocabulary [v08_c003, v08_c004]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "unsupported_claim",
+          "sentence": "When an LLM encounters an OOV word during inference, it struggles to process it, often leading to errors [v08_c004].",
+          "citations": [
+            "v08_c004"
+          ],
+          "support_ratio": 0.25,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "For the sentence \"my hobby is playing cricket\", the tokens would be 'm', 'y', ' ', 'h', 'o', 'b', 'b', 'y', etc."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "This strategy aims to capture root word meanings while efficiently handling rare words [v08_c008, v08_c009]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "The core principles of subword-based tokenization are: 1."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "Frequently used words should ideally remain as single tokens."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "Byte Pair Encoding (BPE) is a prominent subword tokenization algorithm that originated as a data compression technique in 1994 [v08_c011, v08_c012]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "The BPE algorithm works by iteratively scanning the data and replacing the most frequent pair of consecutive bytes (or characters/subwords) with a new, unused byte (or symbol) [v08_c012, v08_c013, v08_c014]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "unsupported_claim",
+          "sentence": "This process continues until a desired vocabulary size is reached or no more frequent pairs can be found [v08_c015].",
+          "citations": [
+            "v08_c015"
+          ],
+          "support_ratio": 0.3636,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "In the context of LLMs, BPE merges frequent character sequences to form subword tokens, effectively capturing common word stems and affixes, such as recognizing \"old\" and \"est\" within \"oldest\" [v08_c019, v08_c020, v08_c021, v08_c022, v08_c023, v08_c024, v08_c025]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "This ensures that common words are represented as single tokens, while rare or unknown words are broken down into known subword units, thus solving the OOV problem [v08_c016, v08_c034]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "This vocabulary includes a special \"end of text\" token, which is assigned the highest token ID, 50,256 [v08_c031, v08_c033]."
+        },
+        {
+          "sentence_index": 32,
+          "type": "unsupported_claim",
+          "sentence": "We can utilize the `tiktoken` library, developed by OpenAI, to work with BPE tokenizers [v08_c029].",
+          "citations": [
+            "v08_c029"
+          ],
+          "support_ratio": 0.125,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "Conversely, token IDs can be decoded back into human-readable text using the `decode` method: `decoded_text = tokenizer.decode(token_ids)` [v08_c030, v08_c033]."
+        },
+        {
+          "sentence_index": 36,
+          "type": "missing_citation",
+          "sentence": "The \"end of text\" token is a special token used to delineate entire documents or signify the conclusion of a text segment [v08_c030, v08_c031, v08_c033]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "sentences_checked": 49,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the creation of input-target data pairs for training Large Language Models (LLMs)."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the concepts of tokenization from previous chapters, we will cover:\n\n*   The nature of input-target pairs in LLMs."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The auto-regressive and self-supervised learning paradigms."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Implementing a data loader with a sliding window approach."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Understanding context size, vocabulary, and batch processing."
+        },
+        {
+          "sentence_index": 9,
+          "type": "unsupported_claim",
+          "sentence": "Unlike classification or regression tasks where inputs and outputs are explicitly defined, LLMs utilize a specific technique for pair creation [v09_c002].",
+          "citations": [
+            "v09_c002"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "This iterative process continues, where the output of one iteration becomes an input for the next [v09_c003, v09_c004, v09_c005]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "A vocabulary is essentially a dictionary that maps tokens into token IDs [v09_c008, v09_c009]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "The context length determines how many words are provided as input for the model's prediction [v09_c011, v09_c012]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "unsupported_claim",
+          "sentence": "We can also create multiple prediction tasks from a single pair [v09_c013].",
+          "citations": [
+            "v09_c013"
+          ],
+          "support_ratio": 0.1429,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 30,
+          "type": "missing_citation",
+          "sentence": "When creating these pairs, we can use a sliding window approach with a specified stride [v09_c014, v09_c025]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "unsupported_claim",
+          "sentence": "The stride determines how much the window slides forward after creating a pair [v09_c025].",
+          "citations": [
+            "v09_c025"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 34,
+          "type": "unsupported_claim",
+          "sentence": "If the stride is 2, the first pair remains X=[1, 2, 3, 4], Y=[2, 3, 4, 5] [v09_c015].",
+          "citations": [
+            "v09_c015"
+          ],
+          "support_ratio": 0.25,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 36,
+          "type": "missing_citation",
+          "sentence": "This sliding window approach allows us to generate multiple input-target pairs from a single sequence of tokens [v09_c014, v09_c015]."
+        },
+        {
+          "sentence_index": 40,
+          "type": "missing_citation",
+          "sentence": "When creating batches of data, the batch size determines how many such input-target pairs are processed at once before the model's parameters are updated [v09_c030, v09_c037]."
+        },
+        {
+          "sentence_index": 42,
+          "type": "unsupported_claim",
+          "sentence": "We can implement a custom PyTorch `Dataset` class to handle this data loading [v09_c019].",
+          "citations": [
+            "v09_c019"
+          ],
+          "support_ratio": 0.0,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 43,
+          "type": "unsupported_claim",
+          "sentence": "This class would typically override `__len__` to return the total number of samples and `__getitem__` to fetch a single input-target pair [v09_c020].",
+          "citations": [
+            "v09_c020"
+          ],
+          "support_ratio": 0.1333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 44,
+          "type": "unsupported_claim",
+          "sentence": "The `__getitem__` method would extract a slice of the tokenized text based on the context length and stride to create the input and target tensors [v09_c021].",
+          "citations": [
+            "v09_c021"
+          ],
+          "support_ratio": 0.2,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 46,
+          "type": "unsupported_claim",
+          "sentence": "The `idx` would be incremented by the stride in each step [v09_c023].",
+          "citations": [
+            "v09_c023"
+          ],
+          "support_ratio": 0.0,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 47,
+          "type": "unsupported_claim",
+          "sentence": "This custom `Dataset` can then be wrapped in a PyTorch `DataLoader` [v09_c024].",
+          "citations": [
+            "v09_c024"
+          ],
+          "support_ratio": 0.1667,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 48,
+          "type": "missing_citation",
+          "sentence": "The `DataLoader` handles batching, shuffling, and parallel loading using the specified `batch_size` and `num_workers` [v09_c030, v09_c037]."
+        },
+        {
+          "sentence_index": 49,
+          "type": "missing_citation",
+          "sentence": "This setup efficiently prepares the input-target pairs for training the LLM [v09_c007, v09_c024]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "sentences_checked": 28,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore token embeddings."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the concepts of tokenization and the overall LLM workflow, we will cover:\n\n*   The necessity of token embeddings beyond simple token IDs."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   How token embeddings capture semantic relationships in language."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The mechanics of creating and using token embeddings in LLMs."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "The typical workflow for LLMs involves several stages: first, the input text is broken down into tokens through a process called tokenization [v10_c001, v10_c002]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "Similarly, for text, we need to exploit the fact that words carry meanings and that some words are closer in meaning to others, such as \"cat\" and \"kitten\" or \"dog\" and \"puppy\" [v10_c005, v10_c006]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "sentences_checked": 37,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the crucial role of positional embeddings in Large Language Models (LLMs)."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on our understanding of token embeddings from the previous chapter, we will cover:\n\n*   The necessity of positional information in sequence data."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   Different approaches to positional embedding, including absolute and relative methods."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   How positional embeddings are combined with token embeddings to form input embeddings."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   A practical implementation of positional embeddings."
+        },
+        {
+          "sentence_index": 6,
+          "type": "unsupported_claim",
+          "sentence": "We begin by revisiting the process of preparing text for LLMs [v11_c001].",
+          "citations": [
+            "v11_c001"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 11,
+          "type": "unsupported_claim",
+          "sentence": "However, relying solely on token embeddings presents a significant limitation: it fails to capture the order of tokens within a sequence [v11_c003].",
+          "citations": [
+            "v11_c003"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "The token 'cat' appears in both sentences, and its token ID would be converted into the same vector representation regardless of its position [v11_c003, v11_c004]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "unsupported_claim",
+          "sentence": "This is where positional encoding, or positional embedding, becomes essential [v11_c005].",
+          "citations": [
+            "v11_c005"
+          ],
+          "support_ratio": 0.1667,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "This injection of positional information, along with semantic meaning, is vital for LLMs to understand the order and relationships between tokens, leading to more accurate predictions [v11_c005, v11_c011]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "There are primarily two approaches to positional embedding: absolute and relative [v11_c006, v11_c010]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "Absolute positional embedding assigns a unique embedding for each position in the input sequence, which is then added to the token's embedding to convey its exact location [v11_c006, v11_c007, v11_c008]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "For example, the first token will have a specific positional embedding added, the second token will have a different one, and so on, up to the maximum sequence length [v11_c007, v11_c008]."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "In contrast, relative positional embedding focuses on the relative distance or the distance between the tokens rather than their absolute position [v11_c009, v11_c010]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "unsupported_claim",
+          "sentence": "This approach can sometimes generalize better to sequences of varying lengths [v11_c010].",
+          "citations": [
+            "v11_c010"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 28,
+          "type": "unsupported_claim",
+          "sentence": "Absolute positional encoding is generally preferred for sequence generation tasks [v11_c011].",
+          "citations": [
+            "v11_c011"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "The final embeddings that are fed into the LLM are known as input embeddings [v11_c008, v11_c009, v11_c032]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "This combination ensures that the model receives information about both the semantic meaning of a token and its position within the sequence [v11_c008, v11_c009]."
+        },
+        {
+          "sentence_index": 32,
+          "type": "missing_citation",
+          "sentence": "To implement this, we can utilize the `torch.nn.embedding` module [v11_c016, v11_c032]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "This tensor of positions is then passed through an embedding layer, similar to how token IDs are processed, to obtain positional embeddings [v11_c027, v11_c028]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "These positional embeddings are then added to the token embeddings [v11_c031, v11_c032]."
+        },
+        {
+          "sentence_index": 36,
+          "type": "missing_citation",
+          "sentence": "This addition can be performed using broadcasting operations if the shapes of the token embeddings and positional embeddings are compatible [v11_c029, v11_c030, v11_c031]."
+        },
+        {
+          "sentence_index": 37,
+          "type": "unsupported_claim",
+          "sentence": "The resulting sum forms the input embeddings that are fed into the subsequent layers of the LLM [v11_c032].",
+          "citations": [
+            "v11_c032"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "sentences_checked": 53,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the data preprocessing pipeline for Large Language Models (LLMs)."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational stages of LLM development, we will cover:\n\n*   The definition and importance of data preprocessing."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The four fundamental steps of data processing for LLMs."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   An in-depth look at tokenization, including word-based tokenization."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The creation and significance of token embeddings."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   The role of positional embeddings."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "*   The calculation of input embeddings."
+        },
+        {
+          "sentence_index": 36,
+          "type": "unsupported_claim",
+          "sentence": "However, simple word-based tokenization using whitespace splitting can lead to issues like punctuation being part of a word token and whitespace characters becoming separate tokens, which is undesirable for LLMs [v12_c006].",
+          "citations": [
+            "v12_c006"
+          ],
+          "support_ratio": 0.4091,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 37,
+          "type": "unsupported_claim",
+          "sentence": "To improve tokenization, it's recommended to split on punctuation and special characters and avoid treating whitespace characters as separate tokens [v12_c007].",
+          "citations": [
+            "v12_c007"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "sentences_checked": 21,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the attention mechanism."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous chapters covering data preparation and LLM architecture, we will cover: the motivation behind the attention mechanism, its role in handling long-term dependencies, and an overview of different types of attention."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "The attention mechanism is described as the engine that drives the power of large language models (LLMs) [v13_c001, v13_c002]."
+        },
+        {
+          "sentence_index": 9,
+          "type": "missing_citation",
+          "sentence": "The attention mechanism allows the LLM to understand which words are most relevant to a particular subject or action, even across long distances in the text [v13_c003, v13_c004]."
+        },
+        {
+          "sentence_index": 10,
+          "type": "unsupported_claim",
+          "sentence": "Historically, sequence models like Recurrent Neural Networks (RNNs) have struggled with capturing these long-term dependencies [v13_c005].",
+          "citations": [
+            "v13_c005"
+          ],
+          "support_ratio": 0.2667,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "However, the decoder typically has no access to previous hidden states, leading to a loss of context, especially in long and complex sentences [v13_c015, v13_c017]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "The final hidden state of the RNN encoder becomes a bottleneck, making it difficult to retain all necessary information [v13_c017, v13_c019]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "missing_citation",
+          "sentence": "This limitation means that RNNs struggle to capture longer dependencies, such as the relationship between \"cat\" and \"jumped\" in the example sentence [v13_c018, v13_c019]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "This contrasts with the word-by-word translation approach, which often fails because word order and meaning can shift significantly between languages [v13_c008, v13_c009]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "unsupported_claim",
+          "sentence": "To build a comprehensive understanding of attention, a sequential approach is recommended, starting with simpler forms before moving to more complex ones [v13_c005].",
+          "citations": [
+            "v13_c005"
+          ],
+          "support_ratio": 0.1333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "The series of lectures on attention will cover simplified self-attention, followed by self-attention which introduces trainable weights, and then causal attention, which is particularly relevant for generative tasks like predicting the next word [v13_c005, v13_c006]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 14,
+      "sentences_checked": 40,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the mathematical foundations and a simplified implementation of the attention mechanism."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous lecture's intuition behind attention and the limitations of recurrent neural networks, we will cover: a simplified self-attention mechanism without trainable weights, the calculation of attention scores, and the derivation of context vectors."
+        },
+        {
+          "sentence_index": 14,
+          "type": "unsupported_claim",
+          "sentence": "This contextual information is crucial for tasks like predicting the next word in a sequence [v14_c003].",
+          "citations": [
+            "v14_c003"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 31,
+          "type": "unsupported_claim",
+          "sentence": "The key vectors are used to calculate the attention scores by comparing them with the query vector [v14_c012].",
+          "citations": [
+            "v14_c012"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 32,
+          "type": "unsupported_claim",
+          "sentence": "The value vectors contain the actual information that will be aggregated based on the attention weights [v14_c013].",
+          "citations": [
+            "v14_c013"
+          ],
+          "support_ratio": 0.1111,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 34,
+          "type": "unsupported_claim",
+          "sentence": "This results in a set of scores, where each score indicates the relevance of a particular key (and its associated word) to the query [v14_c015].",
+          "citations": [
+            "v14_c015"
+          ],
+          "support_ratio": 0.3571,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 36,
+          "type": "unsupported_claim",
+          "sentence": "The softmax function ensures that the attention weights are positive and sum up to one, representing a probability distribution over the input tokens [v14_c021].",
+          "citations": [
+            "v14_c021"
+          ],
+          "support_ratio": 0.4286,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 37,
+          "type": "unsupported_claim",
+          "sentence": "These normalized attention weights signify how much attention should be paid to each input token when constructing the context vector for the query token [v14_c021].",
+          "citations": [
+            "v14_c021"
+          ],
+          "support_ratio": 0.2941,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 38,
+          "type": "unsupported_claim",
+          "sentence": "Finally, the context vector (Z) is computed as a weighted sum of the value vectors (V), where the weights are the calculated attention weights [v14_c022].",
+          "citations": [
+            "v14_c022"
+          ],
+          "support_ratio": 0.0833,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 39,
+          "type": "unsupported_claim",
+          "sentence": "This process effectively aggregates information from the input sequence, prioritizing tokens that are more relevant to the query, as determined by the attention weights [v14_c022].",
+          "citations": [
+            "v14_c022"
+          ],
+          "support_ratio": 0.0714,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 40,
+          "type": "unsupported_claim",
+          "sentence": "The resulting context vector provides a richer, context-aware representation of the query token [v14_c004].",
+          "citations": [
+            "v14_c004"
+          ],
+          "support_ratio": 0.2222,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 15,
+      "sentences_checked": 27,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the implementation of the self-attention mechanism with trainable weights."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational understanding of self-attention from the previous lecture, we will cover: the role of query, key, and value matrices, the calculation of attention scores and weights using these matrices, the computation of context vectors, and the implementation of a self-attention class in PyTorch."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "In the previous lecture, we implemented a simplified self-attention mechanism without trainable weights [v15_c001, v15_c004]."
+        },
+        {
+          "sentence_index": 9,
+          "type": "missing_citation",
+          "sentence": "The context vector for a given query was found by multiplying each value vector by its corresponding attention weight and summing these products [v15_c003, v15_c036]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "Finally, the context vector is calculated as a weighted sum of the value vectors, using the computed attention weights [v15_c003, v15_c036]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 16,
+      "sentences_checked": 32,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the causal self-attention mechanism."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the self-attention mechanism with trainable weights, we will cover:\n\n*   The concept of causal attention and its relation to masked attention."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The process of calculating attention scores, weights, and context vectors."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Implementing causal attention and handling potential data leakage."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Efficient implementation strategies and handling batches."
+        },
+        {
+          "sentence_index": 10,
+          "type": "unsupported_claim",
+          "sentence": "This richer representation is crucial for improving the accuracy of next-word predictions [v16_c003].",
+          "citations": [
+            "v16_c003"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "The next step involves computing attention scores by multiplying the queries matrix with the transpose of the keys matrix [v16_c004, v16_c005]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "These attention scores are then converted into attention weights by dividing by the square root of the key dimension and applying the softmax function [v16_c005, v16_c006]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "In the context of self-attention, this means masking out attention weights above the diagonal in the attention score matrix [v16_c009, v16_c010]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "unsupported_claim",
+          "sentence": "This masking ensures that a token at a specific position can only attend to tokens at positions less than or equal to its own position [v16_c011].",
+          "citations": [
+            "v16_c011"
+          ],
+          "support_ratio": 0.0,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "A naive implementation might involve calculating all attention scores first and then applying a mask."
+        },
+        {
+          "sentence_index": 22,
+          "type": "unsupported_claim",
+          "sentence": "This ensures that the softmax output for these positions becomes effectively zero [v16_c019].",
+          "citations": [
+            "v16_c019"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 28,
+          "type": "unsupported_claim",
+          "sentence": "This helps prevent overfitting [v16_c027].",
+          "citations": [
+            "v16_c027"
+          ],
+          "support_ratio": 0.0,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "When implementing causal attention, the class should be designed to handle multiple sentences or batches at once [v16_c029, v16_c030]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 17,
+      "sentences_checked": 39,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the Multi-Head Attention mechanism."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the concepts of self-attention and causal attention from previous lectures, we will cover:\n\n*   The fundamental idea behind multi-head attention."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The first approach to implementing multi-head attention by concatenating context vectors."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   A review of the causal attention mechanism as a foundation."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The process of computing attention scores and weights."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Modifications for causal attention."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "*   The calculation of context vectors."
+        },
+        {
+          "sentence_index": 8,
+          "type": "missing_citation",
+          "sentence": "*   Implementation details including batch processing."
+        },
+        {
+          "sentence_index": 9,
+          "type": "missing_citation",
+          "sentence": "*   The strategy for implementing multi-head attention by stacking attention heads."
+        },
+        {
+          "sentence_index": 10,
+          "type": "missing_citation",
+          "sentence": "*   The concatenation of context vectors from multiple heads."
+        },
+        {
+          "sentence_index": 11,
+          "type": "missing_citation",
+          "sentence": "*   The implementation of a multi-head attention wrapper class."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "Context vectors are a more enriched form of input embedding vectors because they encode information about how a word relates to other words in the sequence, unlike input embeddings which only capture semantic meaning [v17_c002, v17_c003]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "unsupported_claim",
+          "sentence": "This ensures that a token can only attend to tokens that appear before it in the sequence, preventing information leakage from future tokens [v17_c005].",
+          "citations": [
+            "v17_c005"
+          ],
+          "support_ratio": 0.25,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "To implement multi-head attention, we will create multiple instances of the causal self-attention mechanism, each with its own set of trainable weight matrices for queries, keys, and values [v17_c010, v17_c011]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 18,
+      "sentences_checked": 26,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore an efficient implementation of Multi-Head Attention."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational understanding of the self-attention mechanism, we will cover: the concept of multi-head attention with weight splits, input representation, output dimension and head configuration, weight matrix initialization, query, key, and value calculation, unrolling dimensions for heads, grouping by heads, attention score calculation, attention score matrix interpretation, and causal attention masking."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "For instance, if a model used 96 attention heads, it would require 96 multiplications to obtain the queries matrix, another 96 for the keys matrix, and 96 for the values matrix, which is inefficient [v18_c001, v18_c002]."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "The new approach, termed multi-head attention with weight splits, significantly reduces these initial matrix multiplications [v18_c002, v18_c003]."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "The input to the attention mechanism has three dimensions: batch size, the number of tokens, and the input dimension (D_in), where D_in represents the dimension of the vector embedding for each token [v18_c007, v18_c008]."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "Two crucial decisions are made when configuring multi-head attention: the output dimension (D_out) for each token's context vector, and the number of attention heads [v18_c008, v18_c009]."
+        },
+        {
+          "sentence_index": 8,
+          "type": "missing_citation",
+          "sentence": "The dimension of each attention head, known as head_dim, is calculated by dividing the output dimension (D_out) by the total number of heads [v18_c009, v18_c010]."
+        },
+        {
+          "sentence_index": 9,
+          "type": "missing_citation",
+          "sentence": "Trainable weight matrices (W_k, W_q, W_v) are initialized with dimensions D_in multiplied by D_out [v18_c010, v18_c011]."
+        },
+        {
+          "sentence_index": 11,
+          "type": "missing_citation",
+          "sentence": "To accommodate multiple heads, the last dimension (D_out) of the keys, queries, and values is unrolled."
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "This process expands the tensors from a 3D shape (batch, tokens, D_out) to a 4D shape (batch, tokens, num_heads, head_dim) [v18_c013, v18_c014, v18_c015, v18_c016]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "Subsequently, the dimensions are transposed to group the data by the number of heads rather than by the number of tokens, changing the tensor shape from (batch, num_heads, tokens, head_dim) to (batch, tokens, num_heads, head_dim) [v18_c017, v18_c018, v18_c019, v18_c020]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "missing_citation",
+          "sentence": "This grouping is essential for the parallel computation of attention scores for each head."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "Attention scores are computed by multiplying the queries matrix with the transpose of the keys matrix, ensuring that each head's queries are multiplied with the corresponding head's keys transpose [v18_c020, v18_c021, v18_c022]."
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "The resulting attention score matrix has dimensions (batch, num_heads, num_tokens, num_tokens) [v18_c022, v18_c023, v18_c024]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "Each block within this matrix, corresponding to a specific head, illustrates the attention scores between each token (row) and all other tokens (column) [v18_c023, v18_c024]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "For implementing causal attention, elements above the main diagonal in the attention scores matrix are set to negative infinity [v18_c025, v18_c026, v18_c029]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "This masking ensures that a token can only attend to itself and preceding tokens in the sequence [v18_c025, v18_c026, v18_c029]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "This consolidation, along with the weight splitting technique, streamlines the computation and reduces the number of initial matrix multiplications [v18_c003, v18_c005]."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "The larger initial weight matrices inherently include the head dimension, and the resulting queries, keys, and values are then split based on the number of heads [v18_c003, v18_c004]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 19,
+      "sentences_checked": 38,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the high-level architecture of Large Language Models (LLMs)."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational concepts of attention mechanisms and embeddings from previous chapters, we will cover:\n\n*   The stages of LLM development."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The components of a Transformer block."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The workflow from tokenization to output generation."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   A conceptual overview of a GPT model."
+        },
+        {
+          "sentence_index": 8,
+          "type": "missing_citation",
+          "sentence": "The attention mechanism is crucial as it serves as the fundamental building block for understanding LLMs and is at the heart of Transformers [v19_c001, v19_c002, v19_c006, v19_c007]."
+        },
+        {
+          "sentence_index": 11,
+          "type": "unsupported_claim",
+          "sentence": "The process begins with tokenizing input text, followed by generating token IDs [v19_c003].",
+          "citations": [
+            "v19_c003"
+          ],
+          "support_ratio": 0.2222,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 12,
+          "type": "unsupported_claim",
+          "sentence": "These token IDs are then converted into vector embeddings [v19_c003].",
+          "citations": [
+            "v19_c003"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "To visualize how these components fit together, a dummy GPT model architecture can be created [v19_c014, v19_c015, v19_c016]."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "The forward method of this GPT model is designed to take an input and produce the next word as output [v19_c015, v19_c016, v19_c017]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "unsupported_claim",
+          "sentence": "These embeddings are then processed by the Transformer block, and the output is decoded to predict the next word [v19_c017].",
+          "citations": [
+            "v19_c017"
+          ],
+          "support_ratio": 0.1818,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "For instance, the GPT-2 small model features 124 million parameters and 12 Transformer blocks, with a D-model (vector embedding size) of 768 [v19_c008, v19_c009, v19_c013]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 20,
+      "sentences_checked": 34,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore Layer Normalization in the LLM architecture."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the Transformer block, we will cover:\n\n*   The role and placement of Layer Normalization within the GPT architecture."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The reasons for using Layer Normalization, including stability and efficiency."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The mechanism of Layer Normalization."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The mathematical formulation and implementation details of Layer Normalization."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Comparison with Batch Normalization."
+        },
+        {
+          "sentence_index": 11,
+          "type": "missing_citation",
+          "sentence": "Layer normalization is strategically placed at multiple points within the Transformer block, appearing both before and after the multi-head attention layer [v20_c002, v20_c003]."
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "Furthermore, layer normalization is also applied outside the Transformer block, specifically before the final output layer [v20_c002, v20_c003]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "Layer normalization works by adjusting the outputs of a specific layer to have a mean of zero and a variance of one [v20_c008, v20_c009, v20_c010, v20_c011, v20_c014, v20_c015, v20_c017, v20_c020]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "This is achieved by subtracting the mean and dividing by the standard deviation (the square root of the variance) for each output [v20_c008, v20_c009, v20_c010, v20_c011, v20_c014, v20_c015, v20_c017, v20_c020]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "The layer normalization technique normalizes along the feature dimension (columns) and is independent of the batch size [v20_c026, v20_c027]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "This independence from batch size offers greater flexibility and stability, particularly in distributed training scenarios [v20_c026, v20_c027]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "unsupported_claim",
+          "sentence": "This occurs because as training progresses, the inputs to each layer can change, which complicates weight updates and slows down convergence [v20_c007].",
+          "citations": [
+            "v20_c007"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "Mathematically, layer normalization involves calculating the mean and variance of the inputs to a layer [v20_c010, v20_c011, v20_c014, v20_c015, v20_c017, v20_c020]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "missing_citation",
+          "sentence": "For each output, the mean is subtracted, and the result is divided by the square root of the variance [v20_c010, v20_c011, v20_c014, v20_c015, v20_c017, v20_c020]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "To prevent division by zero, a small constant, epsilon, is added to the variance before taking the square root [v20_c020, v20_c021]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "Following the normalization step, the output is then subjected to a scale and shift operation using two trainable parameters [v20_c019, v20_c020, v20_c021]."
+        },
+        {
+          "sentence_index": 32,
+          "type": "missing_citation",
+          "sentence": "In contrast to batch normalization, which normalizes across an entire batch and is dependent on batch size, layer normalization normalizes within a single data point's features and is independent of batch size [v20_c026, v20_c027]."
+        },
+        {
+          "sentence_index": 33,
+          "type": "missing_citation",
+          "sentence": "This makes layer normalization more suitable for scenarios with small batch sizes or when independence from batch size is crucial [v20_c026, v20_c027]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "Bessel's correction, a method used in variance calculation where n-1 is used instead of n, is also relevant in variance computation [v20_c022, v20_c023]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 21,
+      "sentences_checked": 43,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the GELU activation function and the feedforward neural network within the Transformer block."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on our understanding of the Transformer block architecture, we will cover:\n* The GELU activation function and its mathematical definition."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "* The limitations of the ReLU activation function."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "* The feedforward neural network architecture and its operation."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "* The advantages of the GELU activation function."
+        },
+        {
+          "sentence_index": 7,
+          "type": "unsupported_claim",
+          "sentence": "To understand the Transformer block, we must examine its constituent layers individually [v21_c002].",
+          "citations": [
+            "v21_c002"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 11,
+          "type": "unsupported_claim",
+          "sentence": "Upon closer inspection, the feedforward neural network within the Transformer block comprises linear layers and a GELU (Gaussian Error Linear Unit) activation function [v21_c002].",
+          "citations": [
+            "v21_c002"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 14,
+          "type": "unsupported_claim",
+          "sentence": "Before delving into GELU, it's beneficial to understand the ReLU activation function [v21_c003].",
+          "citations": [
+            "v21_c003"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 17,
+          "type": "unsupported_claim",
+          "sentence": "A drawback of ReLU is its non-differentiability at X=0 and the fact that it can lead to the \"dead neuron problem\" [v21_c004].",
+          "citations": [
+            "v21_c004"
+          ],
+          "support_ratio": 0.3,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 19,
+          "type": "unsupported_claim",
+          "sentence": "Understanding ReLU's limitations motivates the exploration of the GELU activation function [v21_c005].",
+          "citations": [
+            "v21_c005"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 21,
+          "type": "unsupported_claim",
+          "sentence": "Thus, GELU(X) = X * \u03a6(X) [v21_c005].",
+          "citations": [
+            "v21_c005"
+          ],
+          "support_ratio": 0.0,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 24,
+          "type": "unsupported_claim",
+          "sentence": "This approximation, denoted as GELU(X), is given by 0.5 * X * (1 + tanh(sqrt(2/\u03c0) * (X + 0.044 * X^3))) [v21_c006].",
+          "citations": [
+            "v21_c006"
+          ],
+          "support_ratio": 0.1429,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 25,
+          "type": "unsupported_claim",
+          "sentence": "The implementation of this approximation involves a forward pass calculation [v21_c008].",
+          "citations": [
+            "v21_c008"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 29,
+          "type": "unsupported_claim",
+          "sentence": "Experimental results with LLMs suggest that GELU generally performs better than ReLU [v21_c007].",
+          "citations": [
+            "v21_c007"
+          ],
+          "support_ratio": 0.2,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 34,
+          "type": "unsupported_claim",
+          "sentence": "This expansion is followed by the GELU activation function [v21_c010].",
+          "citations": [
+            "v21_c010"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 40,
+          "type": "missing_citation",
+          "sentence": "The sequential construction of these layers, including the linear transformations and the GELU activation, is a common implementation pattern [v21_c014, v21_c015, v21_c016]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 22,
+      "sentences_checked": 20,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore shortcut connections within LLM architectures."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the Transformer block, we will cover:\n\n* The purpose and mechanics of shortcut connections."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "* How they address the vanishing gradient problem."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "* Their implementation and impact on training."
+        },
+        {
+          "sentence_index": 10,
+          "type": "missing_citation",
+          "sentence": "When these gradients become extremely small, weight updates are minimal or cease altogether, leading to stagnant learning and delayed convergence, hindering the LLM's ability to learn effectively [v22_c003, v22_c004]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "This is achieved by adding the output of an earlier layer to the output of a later layer [v22_c005, v22_c006]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "missing_citation",
+          "sentence": "This addition introduces a '+1' term into the gradient calculation during the backward pass, ensuring that the gradient does not vanish [v22_c009, v22_c010]."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "The inclusion of shortcut connections helps stabilize training by ensuring a more consistent flow of gradients through the network's layers [v22_c010, v22_c021]."
+        },
+        {
+          "sentence_index": 16,
+          "type": "unsupported_claim",
+          "sentence": "Furthermore, using skip connections contributes to a smoother loss landscape, reducing the likelihood of getting stuck in local minima and making optimization easier [v22_c011].",
+          "citations": [
+            "v22_c011"
+          ],
+          "support_ratio": 0.4118,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 23,
+      "sentences_checked": 29,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the fundamental building block of LLMs: the Transformer block."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on our previous discussions of its individual components, we will cover: the structure and purpose of the Transformer block, a recap of multi-head attention, the role of layer normalization, the function of Dropout, the feedforward neural network with Jalu activation, and the implementation of shortcut connections."
+        },
+        {
+          "sentence_index": 15,
+          "type": "unsupported_claim",
+          "sentence": "This normalization serves two critical purposes: it stabilizes training by preventing exploding or vanishing gradients during backpropagation, and it mitigates the issue of internal covariate shift by ensuring that inputs to a layer maintain consistent distributions across training iterations [v23_c006].",
+          "citations": [
+            "v23_c006"
+          ],
+          "support_ratio": 0.4231,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 17,
+          "type": "unsupported_claim",
+          "sentence": "This technique improves generalization by preventing neurons from becoming overly reliant on specific inputs, forcing them to learn more robust representations [v23_c007].",
+          "citations": [
+            "v23_c007"
+          ],
+          "support_ratio": 0.3125,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 20,
+          "type": "unsupported_claim",
+          "sentence": "This expansion and contraction allows for the exploration of a richer parameter space and the discovery of better relationships between parameters [v23_c008].",
+          "citations": [
+            "v23_c008"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "This also helps in mitigating the vanishing gradient problem, where gradients become too small, halting the learning process [v23_c010, v23_c011]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "unsupported_claim",
+          "sentence": "This provides an alternative path for gradient flow during backpropagation, which helps to make gradient flow more stable and prevents the vanishing gradient problem [v23_c012].",
+          "citations": [
+            "v23_c012"
+          ],
+          "support_ratio": 0.0667,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 24,
+      "sentences_checked": 29,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the assembly of the complete GPT architecture, focusing on coding the entire GPT model and understanding its constituent building blocks."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous lectures where we developed individual components like Layer Normalization, the Feed-Forward Neural Network, and the Transformer Block, we will now integrate these pieces to form a functional GPT model."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "We will cover:\n* Assembling the GPT architecture from previously coded components."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "* Understanding the end-to-end workflow of the GPT model."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "* Implementing the final output layer to generate logits."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "* Running a 124 million parameter GPT-2 model locally."
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "Input text is first tokenized into input IDs [v24_c002, v24_c004]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "These input IDs are then converted into token embeddings, with an embedding size of 768 used for the smallest GPT-2 model [v24_c004, v24_c008, v24_c009]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "missing_citation",
+          "sentence": "Positional embeddings, also of size 768, are added to the token embeddings to create the input embeddings [v24_c004, v24_c010, v24_c011, v24_c012]."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "A Dropout layer is then applied to the input embeddings to help prevent overfitting [v24_c004, v24_c012, v24_c013, v24_c014, v24_c015]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "The Transformer block incorporates Layer Normalization, which normalizes the embedding values for each token to have a mean of zero and a variance of one, enhancing training stability [v24_c001, v24_c004, v24_c015, v24_c016, v24_c019]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "Within the Transformer block, the Masked Multi-Head Attention mechanism is central, converting embedding vectors into context vectors that determine the attention each token should pay to others [v24_c016, v24_c017, v24_c018]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "Shortcut connections are also utilized within the Transformer block to aid gradient flow and prevent vanishing gradients [v24_c001, v24_c018, v24_c019, v24_c020]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "Following the attention mechanism, a Feed-Forward Neural Network expands and contracts the dimensionality of the embeddings to allow for richer parameter exploration [v24_c001, v24_c019, v24_c020]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 25,
+      "sentences_checked": 25,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore how to generate text from the output tensor of a GPT model."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous lectures where the Transformer block and the entire GPT model were coded, we will cover: understanding the LLM text generation process, transforming the output tensor into next word predictions, and implementing this logic in code."
+        },
+        {
+          "sentence_index": 7,
+          "type": "unsupported_claim",
+          "sentence": "For example, if the model predicts \"a\" after \"hello I am\", the input for the next step becomes \"hello I am a\" [v25_c002].",
+          "citations": [
+            "v25_c002"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 17,
+          "type": "unsupported_claim",
+          "sentence": "For instance, with a `context size` of four, there are four rows in the output tensor, each representing a prediction task for each input token [v25_c007].",
+          "citations": [
+            "v25_c007"
+          ],
+          "support_ratio": 0.3571,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 26,
+      "sentences_checked": 35,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore measuring the LLM loss function."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the LLM architecture developed in previous chapters, we will cover: defining a loss function, understanding text generation and evaluation, and calculating cross-entropy loss."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "To recap text generation, we first specify a GPT configuration, which includes parameters like vocabulary size, context length, embedding dimension, number of attention heads, and the number of Transformer blocks [v26_c004, v26_c005]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "The logits are the output from the GPT model before normalization, consisting of tokens and for each token, a number of columns equal to the vocabulary size [v26_c006, v26_c015, v26_c018]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "The target tensor has the same number of rows as batches, but each row contains multiple values because for each input, there are multiple prediction tasks, such as predicting the next word after each word in the input sequence [v26_c007, v26_c008]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "After processing the input, the LLM generates predicted token IDs, which are the output token IDs [v26_c013, v26_c014, v26_c019]."
+        },
+        {
+          "sentence_index": 23,
+          "type": "unsupported_claim",
+          "sentence": "This is achieved by passing the input through the architecture, applying softmax, and extracting the index with the highest probability using the argmax function [v26_c019].",
+          "citations": [
+            "v26_c019"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 24,
+          "type": "unsupported_claim",
+          "sentence": "The target is the desired output, while the actual output is what the model currently produces [v26_c021].",
+          "citations": [
+            "v26_c021"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "The goal of training is to make the probabilities corresponding to the target indices as close to one as possible, ensuring the model's predicted tokens align with the target tokens [v26_c023, v26_c026, v26_c030]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "unsupported_claim",
+          "sentence": "For optimization and mathematical convenience, the logarithm of these probabilities is taken, and then the average of these logarithms is calculated [v26_c024].",
+          "citations": [
+            "v26_c024"
+          ],
+          "support_ratio": 0.3636,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "The negative of this average forms the negative log likelihood, which is equivalent to cross-entropy loss [v26_c024, v26_c025]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 27,
+      "sentences_checked": 55,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore evaluating LLM performance on real datasets."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "We also examined how to calculate the cross-entropy loss for an LLM [v27_c001, v27_c002]."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "In the prior lecture, we used simple examples with two inputs: \"every effort moves\" and \"I really like\" [v27_c001, v27_c002]."
+        },
+        {
+          "sentence_index": 11,
+          "type": "unsupported_claim",
+          "sentence": "The code provided will enable this for any dataset you choose [v27_c002].",
+          "citations": [
+            "v27_c002"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 15,
+          "type": "unsupported_claim",
+          "sentence": "The dataset contains approximately 20,000 characters [v27_c003].",
+          "citations": [
+            "v27_c003"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "First, we will convert this dataset into tokens using a subword-based tokenization scheme called Byte Pair Encoding (BPE) [v27_c003, v27_c004]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "In BPE, even individual characters or pairs of letters, like \"T\" or \"TH\", can be tokens [v27_c003, v27_c004]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "unsupported_claim",
+          "sentence": "The training loss alone is not sufficient; we need to evaluate how the LLM performs on unseen text [v27_c004].",
+          "citations": [
+            "v27_c004"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 23,
+          "type": "missing_citation",
+          "sentence": "We will use a simple split, reserving the first 90% of the data for training and the remaining 10% for validation [v27_c004, v27_c005]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "unsupported_claim",
+          "sentence": "This block utilizes multi-head attention to transform input embedding vectors into context vectors [v27_c012].",
+          "citations": [
+            "v27_c012"
+          ],
+          "support_ratio": 0.2727,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 37,
+          "type": "unsupported_claim",
+          "sentence": "This conversion ensures that the probabilities for each token sum to one, allowing us to identify the model's prediction based on the highest probability [v27_c015].",
+          "citations": [
+            "v27_c015"
+          ],
+          "support_ratio": 0.3571,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 39,
+          "type": "unsupported_claim",
+          "sentence": "We use the cross-entropy loss to quantify the difference between the LLM's predicted probabilities and the actual target values [v27_c016].",
+          "citations": [
+            "v27_c016"
+          ],
+          "support_ratio": 0.3077,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 41,
+          "type": "unsupported_claim",
+          "sentence": "The objective during training is to minimize this loss [v27_c018].",
+          "citations": [
+            "v27_c018"
+          ],
+          "support_ratio": 0.2,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 42,
+          "type": "missing_citation",
+          "sentence": "When processing inputs in batches, the logits tensors from each input are flattened and merged [v27_c018, v27_c019]."
+        },
+        {
+          "sentence_index": 51,
+          "type": "missing_citation",
+          "sentence": "When calculating the loss for a batch, the logits tensor is flattened and merged [v27_c018, v27_c019]."
+        },
+        {
+          "sentence_index": 55,
+          "type": "missing_citation",
+          "sentence": "The output logits are referred to as the output logits [v27_c032, v27_c033]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 28,
+      "sentences_checked": 47,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the implementation of the LLM pre-training loop."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the understanding of how to calculate training and validation losses from the previous chapter, we will cover:\n\n*   Data preparation for pre-training, including creating input and target pairs."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   Passing data through the LLM architecture to obtain output logits."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Calculating the loss using cross-entropy."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Implementing the backward pass and gradient descent for model updates."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Managing training epochs and handling potential overfitting."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "*   Exploring decoding strategies for generating text."
+        },
+        {
+          "sentence_index": 18,
+          "type": "unsupported_claim",
+          "sentence": "This shifting creates the target values that the LLM aims to predict [v28_c003].",
+          "citations": [
+            "v28_c003"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 29,
+          "type": "unsupported_claim",
+          "sentence": "This logit tensor is then flattened by merging the samples within the batch, resulting in a tensor with dimensions such as 8x50257 [v28_c005].",
+          "citations": [
+            "v28_c005"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "Specifically, we will use AdamW, a variation of Adam that incorporates weight decay [v28_c015, v28_c022]."
+        },
+        {
+          "sentence_index": 36,
+          "type": "missing_citation",
+          "sentence": "The process involves performing a backward pass to calculate the gradients of the loss with respect to the model parameters [v28_c008, v28_c009]."
+        },
+        {
+          "sentence_index": 41,
+          "type": "unsupported_claim",
+          "sentence": "During the optimization process, we need to consider various parameters, such as the learning rate, batch size, and the number of epochs, which are referred to as hyperparameters [v28_c023].",
+          "citations": [
+            "v28_c023"
+          ],
+          "support_ratio": 0.4118,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 42,
+          "type": "unsupported_claim",
+          "sentence": "These hyperparameters require tuning to achieve optimal performance [v28_c023].",
+          "citations": [
+            "v28_c023"
+          ],
+          "support_ratio": 0.1429,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 43,
+          "type": "unsupported_claim",
+          "sentence": "It is crucial to monitor the training and validation losses to detect potential issues like overfitting [v28_c025].",
+          "citations": [
+            "v28_c025"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 29,
+      "sentences_checked": 24,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore temperature scaling in Large Language Models (LLMs)."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous chapter's focus on training an LLM from scratch, we will cover: the concept of temperature scaling, its purpose in controlling output randomness, the underlying probabilistic sampling mechanisms, and the effect of temperature on probability distributions."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "Previously, the generated token was selected corresponding to the largest probability score, a method known as greedy decoding [v29_c002, v29_c006]."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "The main idea behind temperature scaling is to replace the argmax operation with probabilistic sampling [v29_c003, v29_c007]."
+        },
+        {
+          "sentence_index": 8,
+          "type": "missing_citation",
+          "sentence": "Instead of deterministically choosing the token with the highest probability, probabilistic sampling involves selecting the next token from a probability distribution, which introduces randomness and diversity into the generated text [v29_c003, v29_c007, v29_c008]."
+        },
+        {
+          "sentence_index": 11,
+          "type": "missing_citation",
+          "sentence": "The probability distribution used for this sampling is the multinomial probability distribution [v29_c004, v29_c005]."
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "This distribution is applicable when there are K possible mutually exclusive outcomes, each with a corresponding probability, such as the next token in a sequence where any token from the vocabulary is a possible outcome [v29_c004, v29_c005]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "Temperature scaling is a technique applied to the logits before they are converted into probabilities by the softmax function [v29_c002, v29_c010, v29_c011]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "missing_citation",
+          "sentence": "Logits are the raw output values from the model before the softmax function is applied [v29_c002, v29_c010, v29_c011, v29_c013, v29_c014, v29_c017]."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "The softmax function then converts these logits into a probability distribution where all values are between 0 and 1 and sum up to 1 [v29_c002, v29_c007, v29_c011, v29_c012, v29_c013, v29_c017]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "The temperature value modifies the shape of the probability distribution generated by the softmax function [v29_c011, v29_c012, v29_c013, v29_c014, v29_c015, v29_c016, v29_c017, v29_c018]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "When the temperature is low, for example, 0.1, the probability distribution becomes sharper, concentrating probability on the most likely tokens [v29_c013, v29_c015, v29_c017]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "Conversely, when the temperature is high, for instance, 5, the probability distribution flattens, giving more uniform probability to all tokens [v29_c014, v29_c016, v29_c017]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "Increasing the temperature leads to higher entropy, resulting in a more flattened and diffused probability distribution where tokens have more equal probabilities [v29_c016, v29_c017, v29_c018]."
+        },
+        {
+          "sentence_index": 23,
+          "type": "missing_citation",
+          "sentence": "Lowering the temperature leads to lower entropy, resulting in sharper distributions where one token is significantly more probable [v29_c016, v29_c017, v29_c018]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "In essence, temperature scaling allows for control over the randomness and diversity of the LLM's output by adjusting the probability distribution of the next token prediction [v29_c001, v29_c003, v29_c011, v29_c017, v29_c018]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 30,
+      "sentences_checked": 28,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore Top-K sampling as a strategy for LLM decoding."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the concepts of LLM decoding strategies and temperature scaling from previous discussions, we will cover: the naive decoding strategy, probabilistic sampling using multinomial distributions, the effects and limitations of temperature scaling, and the implementation and benefits of Top-K sampling."
+        },
+        {
+          "sentence_index": 10,
+          "type": "unsupported_claim",
+          "sentence": "It involves dividing the logits by a temperature value before applying the softmax function [v30_c003].",
+          "citations": [
+            "v30_c003"
+          ],
+          "support_ratio": 0.4444,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 15,
+          "type": "unsupported_claim",
+          "sentence": "To address this limitation, Top-K sampling is introduced [v30_c004].",
+          "citations": [
+            "v30_c004"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "Top-K sampling restricts the selection of the next token to only the top K most likely tokens, excluding all others [v30_c004, v30_c005]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "The implementation involves replacing the logits of tokens not within the top K with negative infinity before applying the softmax function [v30_c005, v30_c008, v30_c011, v30_c016]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "For instance, the `torch.where` function can be used to replace logits below a certain threshold with negative infinity [v30_c007, v30_c008]."
+        },
+        {
+          "sentence_index": 23,
+          "type": "missing_citation",
+          "sentence": "Top-K sampling is then applied, retaining only the K logits with the highest values and replacing others with negative infinity [v30_c009, v30_c015]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "Subsequently, the remaining logits are divided by the temperature, followed by the softmax function [v30_c009, v30_c016]."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "Finally, a token is sampled from the resulting multinomial distribution [v30_c009, v30_c016]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "These probabilistic decoding strategies, including Top-K sampling, are crucial for avoiding overfitting [v30_c014, v30_c015, v30_c016]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "missing_citation",
+          "sentence": "Because the sampling process is probabilistic, the LLM is less likely to memorize specific passages when predicting subsequent words [v30_c014, v30_c015, v30_c016]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 31,
+      "sentences_checked": 28,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the essential techniques for saving and loading PyTorch model weights."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on our previous work in pre-training and fine-tuning LLMs, we will cover:\n\n*   The importance of saving and loading model weights."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   Using `torch.save` and `model.state_dict`."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Loading model weights into a new model instance."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Saving and loading optimizer states."
+        },
+        {
+          "sentence_index": 7,
+          "type": "unsupported_claim",
+          "sentence": "This process is particularly important when dealing with the massive scale of LLMs that we have been building [v31_c001].",
+          "citations": [
+            "v31_c001"
+          ],
+          "support_ratio": 0.3636,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "To do this, they would first create an instance of the GPT model class and then use `model.load_state_dict(torch.load('model.pth'))` [v31_c004, v31_c005]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "Beyond just model parameters, it is also necessary to save the state of the optimizer, especially for adaptive optimizers like Adam or AdamW [v31_c005, v31_c006]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "These optimizers maintain historical data, such as past gradients and squared gradients, which are essential for resuming training effectively [v31_c005, v31_c006]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 32,
+      "sentences_checked": 36,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore loading pre-trained OpenAI GPT-2 weights into our custom GPT architecture."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational GPT model and pre-training loop developed in previous chapters, we will cover:\n\n*   Understanding the GPT architecture and its components."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The process of downloading and preparing OpenAI's GPT-2 weights."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Integrating these pre-trained weights into our PyTorch implementation."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Examining the structure of the model's parameters."
+        },
+        {
+          "sentence_index": 6,
+          "type": "unsupported_claim",
+          "sentence": "We begin by acknowledging the progress made in the series, including defining loss functions, implementing the LLM pre-training loop, and integrating decoding strategies like temperature scaling and top-k sampling to mitigate overfitting [v32_c001].",
+          "citations": [
+            "v32_c001"
+          ],
+          "support_ratio": 0.25,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "While our previous attempts at training generated text that lacked coherence due to small datasets, this lecture aims to significantly improve text generation quality by leveraging OpenAI's publicly released GPT-2 weights [v32_c001, v32_c002]."
+        },
+        {
+          "sentence_index": 8,
+          "type": "missing_citation",
+          "sentence": "OpenAI has made these weights available, which is crucial as training such models can cost millions of dollars [v32_c002, v32_c003]."
+        },
+        {
+          "sentence_index": 10,
+          "type": "missing_citation",
+          "sentence": "We also install the `tqdm` library to monitor download progress [v32_c003, v32_c004]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "However, simply downloading these files is insufficient; pre-processing steps are required to extract parameters and format them for integration with our GPT architecture [v32_c004, v32_c005]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "The model configuration, often found in a file like `config.json` or `hparams.json`, specifies key parameters of the GPT-2 model [v32_c007, v32_c008, v32_c009]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "These include the vocabulary size, which for GPT-2 is 50257, and the context size, typically 1024 for the smallest model, determining the maximum number of positions for which positional embeddings are needed [v32_c008, v32_c013]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "The embedding dimension is consistently 768, meaning each token ID is converted into a 768-dimensional vector [v32_c008, v32_c013]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "unsupported_claim",
+          "sentence": "The vocabulary mapping is essential, where each token ID corresponds to a specific token [v32_c008].",
+          "citations": [
+            "v32_c008"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "The `params` dictionary contains weights for various layers of the Transformer architecture [v32_c010, v32_c011, v32_c012, v32_c014, v32_c015, v32_c016, v32_c017]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "missing_citation",
+          "sentence": "This includes weights for the token embeddings, positional embeddings, and multiple Transformer blocks [v32_c010, v32_c013, v32_c014]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "Each Transformer block comprises multi-head attention, a feed-forward neural network, and layer normalization [v32_c011, v32_c012, v32_c014, v32_c015, v32_c016, v32_c017]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "The multi-head attention mechanism uses queries, keys, and values to process the input sequence [v32_c011, v32_c014, v32_c015]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "missing_citation",
+          "sentence": "The feed-forward network consists of an expansion and contraction phase [v32_c012, v32_c016]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "Layer normalization, including its trainable scale and shift parameters, is applied to stabilize training [v32_c012, v32_c017]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "The `params` dictionary is structured to hold these weights, with specific keys corresponding to different parts of the model, such as `transformer.wte` for token embeddings and `transformer.wpe` for positional embeddings [v32_c018, v32_c019, v32_c020]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "The weights for the Transformer blocks are nested under `transformer.h`, with each block indexed sequentially [v32_c018, v32_c020]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 33,
+      "sentences_checked": 41,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the process of LLM fine-tuning."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the pre-training stage of LLMs, we will cover:\n\n*   The necessity and definition of fine-tuning."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   Practical examples and categories of fine-tuning."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   An introduction to parameter-efficient fine-tuning methods."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   A workflow for classification fine-tuning using a practical dataset."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "Examples include classifying emails as spam or not spam, or performing sentiment classification (e.g., angry, sad, happy) [v33_c007, v33_c008]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "missing_citation",
+          "sentence": "Methods like LoRA (Low-Rank Adaptation) achieve this by fine-tuning two smaller matrices that approximate a larger weight matrix, instead of fine-tuning all weights [v33_c009, v33_c010]."
+        },
+        {
+          "sentence_index": 32,
+          "type": "missing_citation",
+          "sentence": "Let's walk through a classification fine-tuning workflow using the SMS Spam Collection Dataset [v33_c010, v33_c011]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "The workflow includes downloading the dataset, pre-processing it, creating data loaders, initializing an LLM, loading pre-trained weights, modifying the model for fine-tuning, implementing evaluation utilities, fine-tuning the model, evaluating it, and finally using it on new data [v33_c011, v33_c018]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "Pre-processing involves dataset balancing and label encoding [v33_c014, v33_c015]."
+        },
+        {
+          "sentence_index": 36,
+          "type": "missing_citation",
+          "sentence": "Dataset balancing means making the number of instances in each class equal; for the SMS spam dataset, this involves subsampling the 'ham' (non-spam) class to match the number of 'spam' instances [v33_c014, v33_c018]."
+        },
+        {
+          "sentence_index": 38,
+          "type": "missing_citation",
+          "sentence": "The data is then split into training (70%), validation (10%), and testing (20%) sets [v33_c015, v33_c016, v33_c017]."
+        },
+        {
+          "sentence_index": 39,
+          "type": "missing_citation",
+          "sentence": "Model augmentation for classification involves modifying the end of a pre-trained LLM architecture with an additional neural network layer that has a softmax output to enable classification tasks [v33_c018, v33_c019]."
+        },
+        {
+          "sentence_index": 41,
+          "type": "missing_citation",
+          "sentence": "'Ham' refers to no spam messages [v33_c012, v33_c013]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 34,
+      "sentences_checked": 47,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the creation and utilization of data loaders for classification fine-tuning tasks."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the concepts of fine-tuning and data preprocessing from previous chapters, we will cover:\n\n*   The process of preparing data for classification tasks."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   Implementing custom PyTorch Dataset classes."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Configuring and using PyTorch DataLoaders for efficient data handling."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Understanding batch dimensions and calculating the number of batches."
+        },
+        {
+          "sentence_index": 9,
+          "type": "unsupported_claim",
+          "sentence": "In the previous lecture, we downloaded and preprocessed the email dataset [v34_c002].",
+          "citations": [
+            "v34_c002"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 18,
+          "type": "unsupported_claim",
+          "sentence": "PyTorch provides `Dataset` and `DataLoader` classes that facilitate these operations [v34_c003].",
+          "citations": [
+            "v34_c003"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 23,
+          "type": "unsupported_claim",
+          "sentence": "Alternatively, shorter sequences can be padded to match a target length [v34_c006].",
+          "citations": [
+            "v34_c006"
+          ],
+          "support_ratio": 0.4286,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 24,
+          "type": "unsupported_claim",
+          "sentence": "Tokenization is the process of converting text into numerical representations, specifically token IDs [v34_c007].",
+          "citations": [
+            "v34_c007"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 28,
+          "type": "unsupported_claim",
+          "sentence": "To handle varying lengths, we will pad sequences with a special padding token or truncate them to a maximum length [v34_c009].",
+          "citations": [
+            "v34_c009"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 30,
+          "type": "unsupported_claim",
+          "sentence": "We will implement a custom PyTorch `Dataset` class to manage this process [v34_c010].",
+          "citations": [
+            "v34_c010"
+          ],
+          "support_ratio": 0.4286,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "This class will handle loading the data, performing tokenization, and applying padding or truncation [v34_c011, v34_c012, v34_c013, v34_c014]."
+        },
+        {
+          "sentence_index": 32,
+          "type": "unsupported_claim",
+          "sentence": "The `__init__` method will initialize the dataset with the file path, tokenizer, maximum sequence length, and padding token ID [v34_c011].",
+          "citations": [
+            "v34_c011"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 33,
+          "type": "unsupported_claim",
+          "sentence": "The `__len__` method will return the total number of samples in the dataset [v34_c012].",
+          "citations": [
+            "v34_c012"
+          ],
+          "support_ratio": 0.0,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "The `__getitem__` method will be responsible for retrieving a single data sample, tokenizing the text, padding or truncating it to the `max_len`, and returning the encoded input tensor and the corresponding label tensor [v34_c013, v34_c014]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "unsupported_claim",
+          "sentence": "Once the `Dataset` is defined, we can instantiate a `DataLoader` [v34_c010].",
+          "citations": [
+            "v34_c010"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 36,
+          "type": "unsupported_claim",
+          "sentence": "The `DataLoader` will then be used to iterate over the dataset in batches [v34_c010].",
+          "citations": [
+            "v34_c010"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 40,
+          "type": "missing_citation",
+          "sentence": "Each batch will typically have two dimensions: the batch size and the sequence length [v34_c017, v34_c018]."
+        },
+        {
+          "sentence_index": 41,
+          "type": "unsupported_claim",
+          "sentence": "For example, an input batch might have dimensions `[batch_size, sequence_length]`, and a target batch would have similar dimensions [v34_c017].",
+          "citations": [
+            "v34_c017"
+          ],
+          "support_ratio": 0.4167,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 43,
+          "type": "missing_citation",
+          "sentence": "This helps in understanding the training or evaluation process duration."
+        },
+        {
+          "sentence_index": 46,
+          "type": "unsupported_claim",
+          "sentence": "In another scenario, the target pair might consist of zeros and ones, corresponding to the classification labels [v34_c021].",
+          "citations": [
+            "v34_c021"
+          ],
+          "support_ratio": 0.2727,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 35,
+      "sentences_checked": 31,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore adapting a pre-trained LLM for classification tasks."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous chapters where we discussed LLM architecture and pre-training, we will cover: initializing a model with pre-trained weights, modifying the architecture for classification, and implementing a fine-tuning strategy."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "Instead of pre-training a model from scratch, which requires significant computational resources, we will load pre-trained GPT-2 weights into our model architecture [v35_c004, v35_c005]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "The base configuration for GPT-2 includes a vocabulary size of 50257, a context length of 1024, a dropout rate of 0, and a query-key-value bias term set to True, which are retained when loading pre-trained weights [v35_c006, v35_c007]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "unsupported_claim",
+          "sentence": "If text messages exceed the context length, tokens beyond this limit are removed [v35_c007].",
+          "citations": [
+            "v35_c007"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "The parameters dictionary, obtained after downloading GPT-2 parameters, contains keys for token embeddings, positional embeddings, parameters for each Transformer block, and the final normalization layer's scale and shift parameters [v35_c007, v35_c008]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "To adapt a pre-trained LLM for classification, the original output layer, which predicts the next token, is replaced with a smaller output layer [v35_c012, v35_c013]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "This new layer maps to the number of classes required for the classification task, such as two classes for spam/not spam [v35_c013, v35_c017, v35_c018]."
+        },
+        {
+          "sentence_index": 23,
+          "type": "missing_citation",
+          "sentence": "This modification is referred to as adding a 'classification head' [v35_c013, v35_c014, v35_c019, v35_c020]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "When fine-tuning, it's not always necessary to update all layers [v35_c014, v35_c015]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "A strategy is to fine-tune only the classification head, the final Transformer block, and the final layer normalization module, while freezing the rest of the parameters [v35_c014, v35_c016, v35_c019, v35_c020]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "For classification tasks, the output from the last token is used because it incorporates attention scores from all previous tokens, thus containing the maximum information from the sentence [v35_c016, v35_c017]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "To fine-tune specific parts of a pre-trained model, other parameters are frozen by setting their 'requires_grad' attribute to False, preventing updates during training [v35_c019, v35_c020]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "missing_citation",
+          "sentence": "The new layers, like the classification head, will have 'requires_grad' set to True by default, making them trainable [v35_c019, v35_c020]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 36,
+      "sentences_checked": 41,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the implementation of the training loop for a fine-tuned LLM used for spam classification."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous chapters where we prepared the data and modified the model architecture, we will cover calculating classification loss and accuracy, implementing the backward pass for parameter updates, and completing the fine-tuning project."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "To address this, the data was balanced such that both the 'no spam' and 'spam' categories contained 747 messages each [v36_c001, v36_c002]."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "Following data balancing, data loaders were implemented to batch the dataset into inputs and targets [v36_c001, v36_c002]."
+        },
+        {
+          "sentence_index": 12,
+          "type": "unsupported_claim",
+          "sentence": "The target tensors contain binary labels: 0 for 'no spam' and 1 for 'spam' [v36_c002].",
+          "citations": [
+            "v36_c002"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 16,
+          "type": "missing_citation",
+          "sentence": "When an input text message is processed, the model generates an output for each token, with each output consisting of two values [v36_c003, v36_c004]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "For instance, if the outputs are [0.99, 0.01], index 0 (no spam) is predicted; if the outputs are [0.01, 0.99], index 1 (spam) is predicted [v36_c005, v36_c006]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "unsupported_claim",
+          "sentence": "Alternatively, the `argmax` function can be directly applied to the raw outputs to determine the predicted class label [v36_c006].",
+          "citations": [
+            "v36_c006"
+          ],
+          "support_ratio": 0.3636,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 23,
+          "type": "missing_citation",
+          "sentence": "Classification accuracy is calculated by comparing the model's predictions with the actual target labels across the dataset [v36_c007, v36_c008]."
+        },
+        {
+          "sentence_index": 24,
+          "type": "missing_citation",
+          "sentence": "This involves iterating through batches, obtaining predictions using `argmax` on the model's outputs, and then calculating the ratio of correctly predicted samples to the total number of samples [v36_c008, v36_c009, v36_c010]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "For classification tasks, categorical cross-entropy loss is commonly used [v36_c011, v36_c012]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "missing_citation",
+          "sentence": "PyTorch's `torch.nn.functional.cross_entropy` function can be used for this calculation [v36_c013, v36_c014]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "The model's output, which are the logits, are passed directly to this function, and it internally applies the softmax and computes the loss [v36_c014, v36_c015]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "missing_citation",
+          "sentence": "Backpropagation is the process of calculating the gradient of the loss function with respect to the model's trainable weights [v36_c015, v36_c016]."
+        },
+        {
+          "sentence_index": 31,
+          "type": "missing_citation",
+          "sentence": "This gradient is then used by an optimization algorithm, such as AdamW, to update the weights and minimize the loss [v36_c019, v36_c022]."
+        },
+        {
+          "sentence_index": 34,
+          "type": "missing_citation",
+          "sentence": "Within each epoch, the model iterates through batches of training data, performs a forward pass to get predictions, calculates the loss, and then performs a backward pass to compute gradients [v36_c018, v36_c019]."
+        },
+        {
+          "sentence_index": 36,
+          "type": "missing_citation",
+          "sentence": "Periodically, the model's performance is evaluated on a validation set to monitor progress and detect overfitting [v36_c020, v36_c021]."
+        },
+        {
+          "sentence_index": 39,
+          "type": "unsupported_claim",
+          "sentence": "Finally, after training, the model is evaluated on a separate test set, which it has not encountered during training, to provide an unbiased estimate of its generalization performance [v36_c020].",
+          "citations": [
+            "v36_c020"
+          ],
+          "support_ratio": 0.2632,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 40,
+          "type": "invalid_citation",
+          "sentence": "This entire process constitutes the fine-tuning of the LLM for the specific task of spam classification [v33].",
+          "citations": [
+            "v33"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 37,
+      "sentences_checked": 31,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore instruction fine-tuning for LLMs."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on our previous work with pre-training and classification-based fine-tuning, we will cover: the motivation behind instruction fine-tuning, its applications in real-world scenarios, different prompt styles, and the process of formatting instruction datasets."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "A base pre-trained model might lack knowledge of the company's specific policies and products, making it difficult to answer user queries accurately [v37_c003, v37_c004]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "This style uses a specific prompt structure that includes a general instruction text, followed by the specific instruction and input [v37_c010, v37_c008]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "missing_citation",
+          "sentence": "The `format_input` function demonstrates how to construct this prompt, including a base instruction text and then incorporating the specific instruction and input from the data entry [v37_c008, v37_c010]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "unsupported_claim",
+          "sentence": "It also handles cases where the input field might be missing using `.get()` [v37_c008].",
+          "citations": [
+            "v37_c008"
+          ],
+          "support_ratio": 0.2,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 38,
+      "sentences_checked": 32,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the process of organizing data into training batches for instruction fine-tuning."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the concepts of pre-training and fine-tuning from previous chapters, we will cover:\n\n*   Recapping instruction fine-tuning and data formatting."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   Understanding the process of batching data."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Tokenizing data and handling sequence lengths."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Constructing target token IDs for training."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Implementing data batching in code."
+        },
+        {
+          "sentence_index": 9,
+          "type": "unsupported_claim",
+          "sentence": "The dataset used contains instruction and output pairs, where some pairs include an input, while others have the instruction and the response directly [v38_c001].",
+          "citations": [
+            "v38_c001"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 12,
+          "type": "missing_citation",
+          "sentence": "This style involves constructing a prompt that includes the instruction, input (if provided), and the desired response [v38_c002, v38_c003]."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "The data is then partitioned into training, testing, and validation sets, typically with 85% for training, 10% for testing, and 5% for validation [v38_c003, v38_c004]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "unsupported_claim",
+          "sentence": "The next step, and the focus of this chapter, is batching the dataset [v38_c004].",
+          "citations": [
+            "v38_c004"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "Batching involves converting multiple data samples into a single batch, where each sample is represented numerically [v38_c005, v38_c006]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "A tokenizer, such as the Byte Pair Encoder used by OpenAI, takes a sentence and converts it into a sequence of token IDs [v38_c007, v38_c008]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "These padding tokens extend the sequence up to the length of the longest sequence in the batch [v38_c008, v38_c009]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "For models like GPT-2, the vocabulary size is 50257, and the token ID 50256 represents the end-of-text token, which signifies the end of a text sample [v38_c009, v38_c010]."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "This rightward shift is performed because the model is engaged in a next token prediction task [v38_c012, v38_c013]."
+        },
+        {
+          "sentence_index": 29,
+          "type": "missing_citation",
+          "sentence": "By using this ignore index, the padding tokens are excluded from the loss calculation, making the training process more efficient [v38_c015, v38_c016]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 39,
+      "sentences_checked": 27,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the creation and functionality of data loaders for instruction fine-tuning."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the previous steps of dataset download, formatting, and batching, we will cover: the role of data loaders in efficient batch access, the process of creating input-target pairs for next token prediction, handling padding and the ignore index, and integrating device transfer within data loaders."
+        },
+        {
+          "sentence_index": 8,
+          "type": "missing_citation",
+          "sentence": "The process involves formatting data using a prompt template, such as the Alpaca format, which converts instructions, inputs, and outputs into prompts for the LLM [v39_c002, v39_c004]."
+        },
+        {
+          "sentence_index": 12,
+          "type": "unsupported_claim",
+          "sentence": "The goal is for the LLM to learn to segregate instructions and inputs from the response it needs to predict [v39_c005].",
+          "citations": [
+            "v39_c005"
+          ],
+          "support_ratio": 0.1111,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "Data batching involves several components: formatting data using a prompt template (like Alpaca), tokenizing the formatted data, adjusting token lengths within a batch (padding), creating target pairs by shifting inputs, and replacing padding tokens with -100 [v39_c004, v39_c005, v39_c006]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "Data loaders wrap an iterable around a dataset, allowing sequential and efficient access to batches, which is crucial for training large models and simplifies accessing input-target pairs [v39_c001, v39_c007, v39_c013]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "A batch from a data loader typically has a shape like [batch_size, sequence_length], for instance, 8x61 indicates a batch of 8 samples, each with 61 tokens [v39_c013, v39_c014, v39_c015]."
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "The sequence length can vary between batches as it's determined by the longest sequence within that specific batch [v39_c014, v39_c015, v39_c016]."
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "This allows device transfer to happen as a background process, preventing the GPU from being blocked during model training [v39_c009, v39_c010]."
+        },
+        {
+          "sentence_index": 26,
+          "type": "missing_citation",
+          "sentence": "The dataset is typically split into training, testing, and validation sets, with a common split being 85% for training, 10% for testing, and 5% for validation [v39_c012, v39_c013]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 40,
+      "sentences_checked": 24,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the process of loading pre-trained LLM weights for instruction fine-tuning."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "In the pre-training phase, parameters are trained on a vast amount of data, bringing the model to a knowledgeable state [v40_c002, v40_c004]."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "Loading a pre-trained LLM involves initializing the trainable weights of an LLM architecture with values obtained from a pre-trained model, rather than starting from random initialization [v40_c001, v40_c002, v40_c003, v40_c004, v40_c008]."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "When OpenAI released GPT-2 weights, they provided them for multiple models with varying parameter sizes: 124 million, 155.8 million, 345 million, and 774 million [v40_c002, v40_c003, v40_c005]."
+        },
+        {
+          "sentence_index": 11,
+          "type": "missing_citation",
+          "sentence": "By reusing pre-trained weights, the model begins from a much more knowledgeable state instead of random initialization, which significantly reduces the computational time and resources needed for training or fine-tuning [v40_c003, v40_c004]."
+        },
+        {
+          "sentence_index": 14,
+          "type": "missing_citation",
+          "sentence": "This specific configuration has a context size of 1024, 24 Transformer blocks, and 16 attention heads per block [v40_c005, v40_c007, v40_c011]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "We set the dropout rate to zero and the query, key, value bias to true, which means bias terms will be initialized along with the weight matrices [v40_c005, v40_c006]."
+        },
+        {
+          "sentence_index": 18,
+          "type": "missing_citation",
+          "sentence": "To load these weights, we first import the `download_and_load_gpt2` function, which downloads and pre-processes the GPT-2 parameters from seven files into a `params` dictionary [v40_c007, v40_c008]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "unsupported_claim",
+          "sentence": "This dictionary organizes weights for Transformer blocks, token embeddings, positional embeddings, and the final normalization layer, making them easily accessible [v40_c008].",
+          "citations": [
+            "v40_c008"
+          ],
+          "support_ratio": 0.1333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 20,
+          "type": "missing_citation",
+          "sentence": "The `params` dictionary is then used in conjunction with the `load_weights_into_GPT` function to map these downloaded parameters into the constructed GPT model architecture, assigning the pre-trained values to the corresponding trainable parameters [v40_c008, v40_c009]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "unsupported_claim",
+          "sentence": "Users can select different GPT-2 model sizes based on their hardware capabilities; for instance, GPT-2 small (124 million parameters) is suitable for lower-spec machines, while larger models are recommended for systems with GPU access [v40_c009].",
+          "citations": [
+            "v40_c009"
+          ],
+          "support_ratio": 0.36,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "Before proceeding with fine-tuning, the performance of the pre-trained LLM can be evaluated on validation tasks by comparing its output to the expected response [v40_c009, v40_c010]."
+        },
+        {
+          "sentence_index": 23,
+          "type": "unsupported_claim",
+          "sentence": "This evaluation helps gauge how far the model is from the desired outcome, even without specific training on the task [v40_c010].",
+          "citations": [
+            "v40_c010"
+          ],
+          "support_ratio": 0.3846,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 41,
+      "sentences_checked": 37,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the process of fine-tuning a pre-trained LLM to follow instructions."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the pre-trained LLM architecture developed in previous chapters, we will cover:\n\n*   The three stages of LLM fine-tuning."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The training loop and loss function for instruction fine-tuning."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The role of hyperparameters and evaluation during fine-tuning."
+        },
+        {
+          "sentence_index": 18,
+          "type": "unsupported_claim",
+          "sentence": "This foundational knowledge is crucial before fine-tuning on a specific dataset [v41_c003].",
+          "citations": [
+            "v41_c003"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 22,
+          "type": "missing_citation",
+          "sentence": "The training loop iterates through each batch of the dataset, calculates loss gradients, resets gradients, performs a backward pass to compute gradients with respect to parameters, and updates parameters using an optimizer [v41_c004, v41_c007, v41_c008]."
+        },
+        {
+          "sentence_index": 27,
+          "type": "missing_citation",
+          "sentence": "We will use a gradient descent-based optimizer, such as AdamW, which combines Adam with weight decay [v41_c008, v41_c009]."
+        },
+        {
+          "sentence_index": 28,
+          "type": "unsupported_claim",
+          "sentence": "AdamW tracks gradients and squared gradients to prevent local minima and accelerate convergence, and it is predominantly used in machine learning [v41_c008].",
+          "citations": [
+            "v41_c008"
+          ],
+          "support_ratio": 0.2308,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 35,
+          "type": "missing_citation",
+          "sentence": "A starting context is provided to evaluate generated responses during training [v41_c010, v41_c011]."
+        },
+        {
+          "sentence_index": 36,
+          "type": "unsupported_claim",
+          "sentence": "This context is typically an example from the validation set to monitor the model's progress on a known task [v41_c011].",
+          "citations": [
+            "v41_c011"
+          ],
+          "support_ratio": 0.4,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 37,
+          "type": "unsupported_claim",
+          "sentence": "Training LLMs can be time-consuming, especially on basic hardware like a CPU with limited RAM [v41_c012].",
+          "citations": [
+            "v41_c012"
+          ],
+          "support_ratio": 0.3636,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 42,
+      "sentences_checked": 39,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore the crucial stage of evaluating fine-tuned LLMs."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the fine-tuning process completed in the previous chapter, we will cover:\n\n*   The stages of an instruction fine-tuning project."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   Challenges in LLM evaluation."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   Methods for evaluating instruction fine-tuned LLMs."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   Practical implementation of response extraction."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   Using Ollama for local LLM inference."
+        },
+        {
+          "sentence_index": 13,
+          "type": "missing_citation",
+          "sentence": "For fine-tuning, a GPT-2 model with 355 million weights was loaded as a foundational base [v42_c002, v42_c003]."
+        },
+        {
+          "sentence_index": 15,
+          "type": "missing_citation",
+          "sentence": "However, it was noted that increasing the epochs to two or more can significantly improve the quality of the LLM's output [v42_c002, v42_c003, v42_c008]."
+        },
+        {
+          "sentence_index": 17,
+          "type": "missing_citation",
+          "sentence": "For instance, when asked to convert an active sentence to passive, the fine-tuned model responded with \"The meal is prepared by the chef every day,\" which is an improvement over random answers, though not the exact ground truth of \"The meal is cooked by the chef every day\" [v42_c003, v42_c004]."
+        },
+        {
+          "sentence_index": 19,
+          "type": "missing_citation",
+          "sentence": "We need to compare sentences and establish a scoring system to determine performance [v42_c004, v42_c005]."
+        },
+        {
+          "sentence_index": 21,
+          "type": "missing_citation",
+          "sentence": "The first step in evaluation is to extract and save the responses generated by the fine-tuned LLM for every input in the test dataset [v42_c005, v42_c006]."
+        },
+        {
+          "sentence_index": 25,
+          "type": "missing_citation",
+          "sentence": "A prominent benchmark is MMLU, which stands for Measuring Massive Multitask Language Understanding [v42_c009, v42_c010]."
+        },
+        {
+          "sentence_index": 30,
+          "type": "unsupported_claim",
+          "sentence": "To implement the extraction of responses, we can use a function that queries the model [v42_c023].",
+          "citations": [
+            "v42_c023"
+          ],
+          "support_ratio": 0.4286,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 31,
+          "type": "unsupported_claim",
+          "sentence": "Tools like Ollama allow you to run LLMs on your laptop [v42_c021].",
+          "citations": [
+            "v42_c021"
+          ],
+          "support_ratio": 0.375,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 32,
+          "type": "missing_citation",
+          "sentence": "Using Ollama, you can load a model and then use a `query_model` function to pass prompts and receive responses [v42_c021, v42_c023]."
+        },
+        {
+          "sentence_index": 35,
+          "type": "unsupported_claim",
+          "sentence": "For saving the extracted responses, a JSON file named `response.json` can be utilized to store the input, the ground truth answer, and the LLM's generated response [v42_c036].",
+          "citations": [
+            "v42_c036"
+          ],
+          "support_ratio": 0.2,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 36,
+          "type": "unsupported_claim",
+          "sentence": "This structured data facilitates subsequent analysis and scoring [v42_c036].",
+          "citations": [
+            "v42_c036"
+          ],
+          "support_ratio": 0.3333,
+          "min_required": 0.45
+        },
+        {
+          "sentence_index": 37,
+          "type": "missing_citation",
+          "sentence": "It's important to distinguish between different fine-tuning techniques."
+        },
+        {
+          "sentence_index": 39,
+          "type": "unsupported_claim",
+          "sentence": "The MMLU benchmark is also referred to as MLU in some contexts [v42_c035].",
+          "citations": [
+            "v42_c035"
+          ],
+          "support_ratio": 0.2857,
+          "min_required": 0.45
+        }
+      ]
+    },
+    {
+      "chapter_number": 43,
+      "sentences_checked": 39,
+      "violations": [
+        {
+          "sentence_index": 1,
+          "type": "missing_citation",
+          "sentence": "In this chapter, we explore a summary of the LLM building process."
+        },
+        {
+          "sentence_index": 2,
+          "type": "missing_citation",
+          "sentence": "Building on the foundational concepts covered in previous chapters, we will cover:\n\n*   The overall philosophy and stages of building an LLM."
+        },
+        {
+          "sentence_index": 3,
+          "type": "missing_citation",
+          "sentence": "*   The data pre-processing pipeline."
+        },
+        {
+          "sentence_index": 4,
+          "type": "missing_citation",
+          "sentence": "*   The attention mechanism and its role."
+        },
+        {
+          "sentence_index": 5,
+          "type": "missing_citation",
+          "sentence": "*   The Transformer block and LLM architecture."
+        },
+        {
+          "sentence_index": 6,
+          "type": "missing_citation",
+          "sentence": "*   The pre-training and fine-tuning stages."
+        },
+        {
+          "sentence_index": 7,
+          "type": "missing_citation",
+          "sentence": "*   LLM training and evaluation."
+        },
+        {
+          "sentence_index": 31,
+          "type": "unsupported_claim",
+          "sentence": "It includes a normalization layer, multi-head attention, dropout, shortcut connections, and a feedforward neural network [v43_c007].",
+          "citations": [
+            "v43_c007"
+          ],
+          "support_ratio": 0.25,
+          "min_required": 0.45
+        }
+      ]
+    }
+  ]
+}

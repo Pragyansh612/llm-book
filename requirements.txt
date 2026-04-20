@@ -1,6 +1,6 @@
-google-genai>=0.8.0
-youtube-transcript-api>=0.6.0
-jsonschema>=4.0.0
-python-dotenv>=1.0.0
-pyyaml>=6.0
-yt-dlp>=2024.1.0
+google-genai==1.73.1
+youtube-transcript-api==1.2.4
+jsonschema==4.26.0
+python-dotenv==1.2.2
+PyYAML==6.0.3
+yt-dlp==2026.3.17

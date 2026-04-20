@@ -1,0 +1,29 @@
+name: Quality Gates
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements-lock.txt
+
+      - name: Compile pipeline scripts
+        run: python -m compileall pipeline
+
+      - name: Run offline quality checks when artifacts exist
+        run: |
+          if [ -f "data/chunks.jsonl" ] && [ -d "data/chapters" ]; then
+            make ci-check
+          else
+            echo "Skipping ci-check: data/chunks.jsonl or data/chapters missing in checkout."
+          fi
